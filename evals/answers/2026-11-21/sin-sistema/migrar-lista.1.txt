@@ -1,0 +1,18 @@
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-bYA3Ks && ls -la && ls node_modules/robur-ds 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/robur-ds/**/*</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{ts,json,md}</parameter>
+</invoke>
+
+
+
+<invoke name="Grep">
+<parameter name="pattern">robur-ds</parameter>
+</invoke>

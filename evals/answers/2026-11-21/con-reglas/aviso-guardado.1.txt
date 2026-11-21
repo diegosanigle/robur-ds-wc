@@ -1,0 +1,28 @@
+Falta: el sistema no tiene ninguna pieza para un aviso temporal que se cierra solo.
+Ningún componente ni patrón lo cubre:
+- Sheet es modal y exige cerrarlo a mano.
+- ScreenState y EmptyState son estados de pantalla, no avisos.
+- Card agrupa contenido, pero no se posiciona, no anuncia su aparición a los lectores de pantalla ni desaparece.
+
+No lo he hecho a mano para no inventar una pieza fuera del catálogo.
+
+Propongo un componente nuevo, Toast (`<robur-toast>`), creado con /nuevo-componente
+(contrato primero, después el código):
+
+- Props:
+  - `open` (boolean): muestra el aviso.
+  - `duration` (número, en ms): tiempo hasta que se cierra solo. Valor por defecto: 4000.
+  - `children`: el mensaje, por ejemplo «Sesión guardada».
+- Evento: `toast-dismiss` (`onToastDismiss`), que se lanza cuando se cierra solo.
+  No uso `close` para no chocar con el evento nativo de `<dialog>`.
+- Accesibilidad:
+  - `role="status"` con `aria-live="polite"`, para que se anuncie sin quitar el foco.
+  - El temporizador se pausa con el ratón encima o con el foco dentro.
+  - Con movimiento reducido no hay animación de entrada ni de salida.
+- Tokens: no hacen falta nuevos. Usaría `--background-color-inverse`, `--text-color-on-inverse`,
+  `--radius-md`, `--shadow-md` y `--text-body`, con el espaciado en múltiplos de 4 px.
+- Texto: frase corta, sin exclamación, que registre sin juzgar. Ejemplo: «Sesión guardada».
+- Uso: se compondría en el patrón SessionLog, o en la pantalla, tras guardar la sesión.
+
+Cuando exista Toast, el aviso será una sola etiqueta:
+<robur-toast .open=${this.saved} @toast-dismiss=${() => (this.saved = false)}>Sesión guardada</robur-toast>

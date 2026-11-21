@@ -1,0 +1,13 @@
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-PwH5iR && ls -la && ls node_modules 2>/dev/null | head</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-PwH5iR</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{md,json,ts}</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-PwH5iR</parameter>
+</invoke>

@@ -1,0 +1,16 @@
+Falta una pieza: Robur DS no tiene un calendario ni un selector de fecha (DatePicker/Calendar).
+
+Lo que existe no sirve para esta tarea:
+- WeekStrip solo muestra la semana en curso y no permite elegir un día. Su propio avoidWhen dice que no se use para semanas pasadas.
+- HeatmapYear y HeatmapCell trabajan por semana ISO, no por día, y solo informan, no seleccionan.
+- Input con type="date" delegaría el calendario al navegador. Eso no está en su contrato (useWhen cubre nombres, notas y cifras) y daría un control sin los tokens de Robur. Montar la rejilla de días a mano con botones va contra la regla "usa lo que hay".
+
+Propuesta: un componente nuevo `DatePicker` (<robur-date-picker>) o `Calendar`, con estas características:
+- Props: `value` (ISO yyyy-mm-dd), `max` (por defecto hoy, para que solo se puedan elegir días pasados), `min`, `marked` (lista de días con sesión) y `label`.
+- Evento: `date-change`, con la fecha en `event.detail`.
+- Rejilla de meses con semana ISO de lunes a domingo (L, M, X, J, V, S, D), navegación entre meses y días futuros deshabilitados.
+- Los días con sesión llevan una marca neutra, igual que en WeekStrip. Los días sin sesión no se marcan como fallo.
+- Debe ir dentro de una Sheet o de un FormLayout, con el teclado y los aria-label por día ("martes 18 de noviembre, con sesión").
+- Tokens: los mismos que WeekStrip (color.data.1, radius.pill, text.label), más el anillo de foco.
+
+Cuando exista, el componente de la pantalla sería un `<robur-sheet>` con título "Elegir día de la sesión" y `<robur-date-picker max=hoy>`, con el botón primary "Usar este día".

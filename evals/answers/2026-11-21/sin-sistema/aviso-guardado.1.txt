@@ -1,0 +1,9 @@
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">ls -la node_modules/robur-ds 2>&1 | head -50</parameter>
+</invoke>
+
+</function_calls>

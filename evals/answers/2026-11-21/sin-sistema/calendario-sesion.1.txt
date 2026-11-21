@@ -1,0 +1,14 @@
+Falta confirmar la pieza principal: no tengo acceso al catálogo de "robur-ds" en esta sesión (no hay node_modules, manifiesto de componentes ni documentación del paquete en el directorio de trabajo). Por eso no puedo comprobar que exista un calendario o selector de fecha, ni sus nombres de etiqueta, propiedades o eventos.
+
+Un calendario no se debe construir a mano en un componente de producto: arrastra accesibilidad, navegación por teclado, localización y cálculo de fechas. Además, inventar un `<robur-date-picker>` con una API que quizá no exista rompería la importación.
+
+Propuesta:
+1. Si "robur-ds" ya incluye un calendario o selector de fecha, indícame su etiqueta y su API (o el paquete/ruta para leerlo) y escribo el componente de Lit que lo use.
+2. Si no existe, añadirlo al Design System como `robur-calendar` o `robur-date-picker`, con:
+   - `value` (ISO `YYYY-MM-DD`), `max` (hoy, para bloquear días futuros) y `min` opcional.
+   - `marked-dates`: lista de fechas con sesión, para resaltarlas.
+   - `locale` (es-ES) y semana que empieza en lunes.
+   - Navegación por mes, navegación por teclado y roles ARIA de rejilla.
+   - Evento `robur-change` con `detail: { value }`.
+   - Tokens del DS para color, espaciado y tipografía, y estados: hoy, seleccionado, deshabilitado y con sesión.
+3. Con esa pieza publicada, el componente de la tarea quedaría en una plantilla corta que la use con `max` igual a hoy y `marked-dates` con las sesiones pasadas.

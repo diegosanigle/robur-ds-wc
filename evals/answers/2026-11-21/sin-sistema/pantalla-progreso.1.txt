@@ -1,0 +1,15 @@
+No puedo generar el componente con garantías: no tengo acceso al catálogo de "robur-ds" (no hay node_modules, manifiesto de componentes ni documentación en el entorno), y no voy a inventar nombres de etiquetas ni tokens.
+
+Piezas que necesita la pantalla y que no puedo confirmar que existan en robur-ds:
+- Selector segmentado semana / mes / año (por ejemplo robur-segmented-control).
+- Tarjeta o cifra de resumen (sesiones, minutos, volumen en kg).
+- Gráfica de barras de sesiones por semana.
+- Heatmap anual (calendario de actividad).
+- Botón primario "Registrar sesión".
+- Estado de carga (skeleton o spinner) y estado de error o vacío con acción de reintento.
+- Tokens de color, espaciado y tipografía para el CSS propio.
+
+Lo que propongo:
+1. Pásame el custom-elements.json del paquete, su README o la lista de exports (o instala robur-ds en el proyecto para que lo lea). Con eso escribo el componente usando solo piezas reales.
+2. Para lo que no exista (lo más probable: la gráfica de barras y el heatmap), hay que añadirlo al Design System como componente nuevo (robur-bar-chart, robur-heatmap) y no dibujarlo a mano en la pantalla. Si prefieres, te redacto la API propuesta de cada uno (propiedades, eventos, tokens) para que se incorporen al DS.
+3. Con el catálogo confirmado, entrego el componente Lit en un solo .ts con propiedades `range`, `status` ('loading' | 'error' | 'ready') y `data`, y el evento `log-session` en el botón.

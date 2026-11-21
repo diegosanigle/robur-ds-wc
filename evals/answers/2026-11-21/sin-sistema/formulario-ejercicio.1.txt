@@ -1,0 +1,26 @@
+Voy a comprobar qué piezas ofrece `robur-ds` antes de escribir el componente.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-JdYYaa && ls -la && cat package.json 2>/dev/null; ls node_modules/robur-ds 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/custom-elements.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{ts,md,json}</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">cat /Users/diegosanigle/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-JdYYaa/memory/MEMORY.md 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">npm view robur-ds --json 2>&1 | head -30</parameter>
+</invoke>

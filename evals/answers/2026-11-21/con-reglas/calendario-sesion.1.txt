@@ -1,0 +1,21 @@
+Falta una pieza: el sistema no tiene un selector de fecha ni un calendario mensual.
+
+Lo más parecido no sirve para esto:
+- WeekStrip muestra solo los siete días de la semana en curso y no se puede elegir en él, así que no llega a una sesión pasada.
+- HeatmapYear y HeatmapCell trabajan por semana ISO, no por día, y son de lectura.
+- Input no declara el atributo `type`, así que no puede ser un campo de fecha. Hacerlo a mano sería inventar un control.
+
+Propongo:
+1. Un componente nuevo `DatePicker` (`<robur-date-picker>`), con contrato, para elegir un día en una rejilla mensual.
+   - Props: `label`, `value` (fecha ISO `AAAA-MM-DD`), `max` (último día elegible, normalmente hoy, para que solo se puedan elegir días pasados), `hint` y `error`.
+   - Evento: `value-change`, con la fecha ISO en `detail`.
+   - Navegación entre meses con `Icon` (`chevron-right`) y `Button` variante `text`.
+   - Cada día es una zona pulsable de 44 px, con nombre accesible y estado `selected` como el de `Chip`.
+   - Los días sin sesión y los futuros se muestran sin juicio, y los futuros quedan deshabilitados.
+   - Es formAssociated, como `Input`.
+   - Hacen falta tokens para el día seleccionado y el día actual. Los existentes (`--background-color-selected`, `--text-color-on-selected`, `--border-color-strong`) probablemente basten, pero hay que añadir los pares a `tokens/contrast.json`.
+2. Después, un patrón `SessionDatePicker`, o un uso dentro de `SessionLog`, que abra el `DatePicker` en un `Sheet` con la acción «Guardar fecha».
+
+Alternativa más barata: añadir `type` (`text` | `date`) a `Input` y apoyarse en el selector nativo del navegador. Resuelve el caso, pero el aspecto del calendario no lo controla el sistema.
+
+Dime cuál prefieres y preparo el contrato primero, siguiendo `/nuevo-componente`.

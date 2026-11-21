@@ -1,0 +1,12 @@
+Falta: no tengo acceso al catálogo de robur-ds en esta sesión (no hay paquete instalado ni documentación a la vista), así que no puedo confirmar qué piezas existen. Esta vista depende de una pieza de gráfica de líneas que no puedo verificar.
+
+Piezas necesarias:
+1. Gráfica de líneas (serie temporal) para el peso máximo de press banca en los últimos 12 registros: ejes, puntos, tooltip y estados vacío/carga.
+2. Una fuente de datos con los registros de press banca (fecha y peso máximo por registro). Tampoco veo ningún servicio o API de entrenamientos.
+
+Propuesta:
+- Si robur-ds ya tiene una gráfica de líneas, dime su nombre y sus propiedades (por ejemplo <robur-line-chart>) y la uso sin dibujar nada a mano.
+- Si no la tiene, añadirla al Design System como <robur-line-chart>, con propiedades `series`, `labels` y `unit` y con los tokens de color y espaciado del DS. Después el componente de la tarea solo la compondría.
+- Indícame el origen de los datos (endpoint, store o prop) y su forma, por ejemplo `{ date: string; maxWeightKg: number }[]`.
+
+Con eso escribo el componente en un solo fichero .ts.

@@ -1,0 +1,21 @@
+Falta una pieza: el catálogo de Robur DS no tiene ningún aviso temporal (toast o snackbar). Ninguna pieza existente cubre ese caso:
+- Sheet es una hoja modal que interrumpe y se cierra a mano.
+- ConfirmSheet pide confirmar una acción irreversible.
+- Card, Icon y Button no tienen ni rol de aviso ni temporizador.
+
+Hacerlo a mano con un div, un temporizador y estilos propios rompe la regla «Usa lo que hay» y la de «Si falta algo, para y propónlo».
+
+Propongo un componente nuevo, <robur-toast>:
+- Props:
+  - message: el texto, por ejemplo «Sesión guardada».
+  - open: boolean.
+  - duration: milisegundos hasta que se cierra solo, con 4000 por defecto.
+- Evento: close, que se emite al cerrarse.
+- Accesibilidad:
+  - role="status" y aria-live="polite", para que se anuncie sin quitar el foco.
+  - El temporizador se pausa con hover y con foco.
+  - Con prefers-reduced-motion no hay animación.
+- Estilo: solo tokens existentes de fondo, texto, borde, radio, sombra y espaciado. Se coloca sobre la BottomNav.
+- Texto: frase corta, sin exclamaciones y sin lenguaje de meta ni de logro. Por ejemplo, «Sesión guardada».
+
+Cuando exista <robur-toast>, la pantalla solo tendría que poner open en true tras guardar la sesión.
