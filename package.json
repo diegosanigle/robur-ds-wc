@@ -7,7 +7,7 @@
     "dev": "npm run storybook",
     "tokens": "node scripts/build-tokens.mjs",
     "cem": "cem analyze --config custom-elements-manifest.config.mjs",
-    "check": "node scripts/build-tokens.mjs && npm run cem && node scripts/build-catalog.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-evals.mjs",
+    "check": "node scripts/build-tokens.mjs && npm run cem && node scripts/build-catalog.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs",
     "build": "npm run tokens && npm run cem && tsc && vite build",
     "storybook": "npm run tokens && npm run cem && storybook dev -p 6009",
     "build-storybook": "npm run tokens && npm run cem && storybook build",
@@ -19,6 +19,7 @@
     "docs:dev": "npm run cem && node scripts/build-docs.mjs && vitepress dev site",
     "mcp:data": "npm run cem && node scripts/build-mcp-data.mjs",
     "mcp": "node scripts/check-mcp.mjs",
+    "mcp:remote": "node scripts/check-mcp-remote.mjs",
     "evals": "node evals/run.mjs",
     "metrics": "npm run cem && node scripts/metrics.mjs"
   },
