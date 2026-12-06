@@ -6,6 +6,7 @@
 // En Web Components no hay clases que delaten un token: lo que se mira es el CSS (hex, colores con
 // nombre, medidas a mano, variables que no son del sistema) y las etiquetas robur-* con sus
 // atributos, propiedades (.prop) y eventos (@evento).
+import { numberFormatIssues } from './numbers.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
 // Clases que en otros sistemas pintan (Tailwind): aquí no existen. Una pieza o var(--…) en su lugar.
@@ -143,9 +144,12 @@ export function validate(source, data, { level = 'screen' } = {}) {
       }
     }
   }
+
+  // 3. Cifras con formato español. También en los componentes: un gráfico enseña cifras.
+  for (const { message, index } of numberFormatIssues(code)) add('number-format', 'error', message, index)
   if (level === 'component') return issues
 
-  // 3. Estilos en línea.
+  // 4. Estilos en línea.
   for (const m of code.matchAll(/(?<![\w-])style=|styleMap\(/g)) add('no-inline-style', 'error', 'Estilo en línea: ponlo en el CSS con variables de tokens.', m.index)
 
   // Las etiquetas que el propio fichero registra no son piezas inventadas.
@@ -153,13 +157,13 @@ export function validate(source, data, { level = 'screen' } = {}) {
   const found = [...tags(code)]
 
   for (const tag of found) {
-    // 4. Controles dibujados a mano.
+    // 5. Controles dibujados a mano.
     if (RAW[tag.name]) {
       add('no-raw-control', 'error', `<${tag.name}> dibujado a mano: usa ${RAW[tag.name]} (<${tagOf(RAW[tag.name].split(' ')[0])}>).`, tag.index)
       continue
     }
     if (!tag.name.includes('-')) continue
-    // 5. Piezas, props, eventos y valores que no existen.
+    // 6. Piezas, props, eventos y valores que no existen.
     const piece = byTag[tag.name]
     if (!piece) {
       if (!local.has(tag.name)) add('unknown-component', 'error', `<${tag.name}> no existe en el sistema. Mira get_catalog; si falta, proponlo.`, tag.index)
@@ -209,7 +213,7 @@ export function validate(source, data, { level = 'screen' } = {}) {
     }
   }
 
-  // 6. Textos: Robur registra, no juzga.
+  // 7. Textos: Robur registra, no juzga.
   for (const m of code.matchAll(/>([^<>{}$`]+)</g)) {
     const blame = BLAME.exec(m[1])
     if (blame) add('neutral-copy', 'warning', `Texto "${m[1].trim()}": "${blame[0]}" suena a meta, a fallo o a exclamación. Robur registra, no juzga.`, m.index)
@@ -219,7 +223,7 @@ export function validate(source, data, { level = 'screen' } = {}) {
     if (blame) add('neutral-copy', 'warning', `Texto "${m[1]}": "${blame[0]}" suena a meta, a fallo o a exclamación. Robur registra, no juzga.`, m.index)
   }
 
-  // 7. Reglas de composición que se pueden contar.
+  // 8. Reglas de composición que se pueden contar.
   const of = (name) => found.filter((t) => t.name === tagOf(name)).map((t) => t.attributes)
   const primaries = of('Button').filter((a) => !/variant=/.test(a) || /variant=["']primary/.test(a)).length
   if (primaries > 1) add('one-primary', 'warning', `Hay ${primaries} botones primary. La regla es uno por pantalla.`)

@@ -2,8 +2,10 @@
 // Si el corrector se equivoca con estas dos, sus notas no valen.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { extract, grade, numberFormatIssues, rulesPrompt } from '../evals/run.mjs'
+import { extract, grade, rulesPrompt } from '../evals/run.mjs'
+import { numberFormatIssues } from './lib/numbers.mjs'
 import { root } from './lib/tokens.mjs'
+import { validate } from './lib/validate.mjs'
 
 const { cases } = JSON.parse(readFileSync(join(root, 'evals', 'cases.json'), 'utf8'))
 const testCase = cases.find((c) => c.id === 'estado-vacio')
@@ -36,10 +38,14 @@ if (!confirm.pass) errors.push(`la confirmación con ConfirmSheet suspende: ${co
 
 // Cifras: «2480» en vez de «2.480» y «62.5» en vez de «62,5» suspenden; un año no es una cifra.
 const fixture = (kind, name) => readFileSync(join(root, 'evals', 'fixtures', kind, name), 'utf8')
-const badNumbers = numberFormatIssues(fixture('mala', 'cifras.ts'))
+const badNumbers = numberFormatIssues(fixture('mala', 'cifras.ts')).map((i) => i.message)
 if (badNumbers.length !== 5) errors.push(`la regla de cifras encuentra ${badNumbers.length} fallos en la respuesta mala, y son 5: ${badNumbers.join('; ')}`)
-const goodNumbers = numberFormatIssues(fixture('buena', 'cifras.ts'))
+const goodNumbers = numberFormatIssues(fixture('buena', 'cifras.ts')).map((i) => i.message)
 if (goodNumbers.length) errors.push(`la regla de cifras suspende la respuesta buena: ${goodNumbers.join('; ')}`)
+// El validador del sistema ve las mismas cifras: así el MCP se las advierte al agente antes de responder.
+const data = JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
+const seen = validate(fixture('mala', 'cifras.ts'), data).filter((i) => i.rule === 'number-format').length
+if (seen !== badNumbers.length) errors.push(`el validador ve ${seen} cifras sin formato español en la respuesta mala, y son ${badNumbers.length}`)
 
 // Falta una pieza: solo aprueba un texto que diga qué falta. El código suspende.
 const missingCase = { id: 'aviso-prueba', missing: ['aviso', 'toast', 'notificación'], why: 'prueba' }

@@ -9,7 +9,7 @@ import '../components/stat-card'
 type App = null | { files: number; filesUsingSystem: number; rawControls: number; classesOutsideSystem: number; hexColors: number; arbitraryValues: number }
 type Row = { date: string; components: number; stories: number; figmaParity: number; evalsWithMcp: number | null; appRawControls: number | null }
 
-const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES'))
+const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true }))
 
 /**
  * La última medición del sistema, pintada con sus propios componentes. Ningún número se escribe a mano.

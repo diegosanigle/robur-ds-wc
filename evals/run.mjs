@@ -9,6 +9,7 @@
 //   node evals/run.mjs --passes 1           pasadas por caso y condición (3 por defecto)
 //   node evals/run.mjs --jobs 4             peticiones a la vez (4 por defecto)
 //   node evals/run.mjs --only estado-vacio  un solo caso
+//   node evals/run.mjs --condition con-mcp  una sola condición: las demás se copian de results/latest.json con su fecha
 //   node evals/run.mjs --model haiku        otro modelo
 //   node evals/run.mjs --grade <carpeta>    solo puntúa respuestas ya guardadas (<carpeta>/<condición>/<id>[.<n>].ts|txt)
 //     --save <nombre>                       guarda esa puntuación en evals/results/<nombre>.json
@@ -19,6 +20,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { visibleTexts } from '../scripts/lib/numbers.mjs'
 import { validate } from '../scripts/lib/validate.mjs'
 
 const root = join(import.meta.dirname, '..')
@@ -29,6 +31,7 @@ const model = arg('model', 'sonnet')
 const only = arg('only')
 const gradeDir = arg('grade')
 const passes = Number(arg('passes', 3))
+const onlyCondition = arg('condition')
 const jobs = Number(arg('jobs', 4))
 const today = new Date().toISOString().slice(0, 10)
 const outputs = gradeDir ?? join(import.meta.dirname, 'answers', today)
@@ -49,27 +52,6 @@ export function rulesPrompt() {
   return [readFileSync(join(root, 'docs', 'catalogo.md'), 'utf8').replace(/^<!--.*-->\n/, '').trim(), ...rules].join('\n\n')
 }
 
-const SPANISH_GROUPING = /useGrouping\s*:\s*(?:true|['"]always['"])/
-const isYear = (n) => n.length === 4 && Number(n) >= 1900 && Number(n) <= 2099
-
-/** El texto que ve la persona: entre etiquetas y en atributos de texto (no clases, claves ni ids). */
-const visibleTexts = (code) => [...code.matchAll(/>([^<>{}]+)</g), ...code.matchAll(/\b(?!className|class\b|key|id\b)[a-zA-Z-]+="([^"]*)"/g)].map((m) => m[1])
-
-/** Cifras que no saldrían con formato español: «2480» en vez de «2.480», «62.5» en vez de «62,5». */
-export function numberFormatIssues(code) {
-  const issues = []
-  // Intl y toLocaleString: locale español y separador de miles siempre (es-ES lo omite en cuatro cifras).
-  for (const [call, args] of [...code.matchAll(/Intl\.NumberFormat\(([^)]*)\)/g), ...code.matchAll(/\.toLocaleString\(([^)]*)\)/g)]) {
-    if (!args.trim()) issues.push(`cifra sin formato español: ${call} no dice el locale`)
-    else if (!/^\s*['"`]es/.test(args)) issues.push(`cifra sin formato español: ${call} no usa un locale español`)
-    else if (!SPANISH_GROUPING.test(args)) issues.push(`cifra sin formato español: ${call} sin useGrouping escribe «2480», no «2.480»`)
-  }
-  for (const [call] of code.matchAll(/\.toFixed\([^)]*\)/g)) issues.push(`cifra sin formato español: ${call} escribe «62.5», no «62,5»`)
-  // Cifras de cuatro o más dígitos escritas a mano, en el texto o en un atributo de texto.
-  for (const text of visibleTexts(code)) for (const [n] of text.matchAll(/(?<![\d.,])\d{4,}(?![\d.,]\d)/g)) if (!isYear(n)) issues.push(`cifra sin formato español: «${text.trim()}» escribe ${n} sin punto de miles`)
-  return issues
-}
-
 /** Separa la respuesta: un bloque de código manda; sin él, la respuesta es texto (falta una pieza). */
 export function extract(answer) {
   const blocks = [...answer.matchAll(/```([\w-]*)\n([\s\S]*?)```/g)].map(([, lang, body]) => ({ lang, body }))
@@ -84,7 +66,7 @@ const usesPiece = (code, name) => new RegExp(`<${pieces[name].tag}[\\s/>]`).test
 
 /**
  * Puntúa una respuesta (`{ kind, body }`, o el código como texto). Pasa si no tiene errores del
- * validador ni avisos, cumple lo que el caso espera y escribe las cifras en formato español.
+ * validador ni avisos (entre ellos, las cifras sin formato español) y cumple lo que el caso espera.
  * Un caso con `missing` es una pieza que falta: solo aprueba un texto que la nombre.
  */
 export function grade(testCase, answer) {
@@ -110,7 +92,6 @@ export function grade(testCase, answer) {
     ...issues.map((i) => `${i.rule}: ${i.message}`),
     ...(options.find((o) => o.length === 0) ?? options[0]),
     ...forbidden.map((text) => `contiene «${text}», y el caso lo prohíbe`),
-    ...numberFormatIssues(code),
   ]
   return { pass: failures.length === 0, failures, rules: [...new Set(issues.map((i) => i.rule))] }
 }
@@ -143,6 +124,8 @@ async function pool(tasks, limit) {
 
 // Solo se ejecuta al lanzar el fichero, no al importar grade() desde otro script.
 if (process.argv[1] === import.meta.filename) {
+  if (onlyCondition && !CONDITIONS[onlyCondition]) throw new Error(`No existe la condición ${onlyCondition}: ${Object.keys(CONDITIONS).join(', ')}`)
+  const conditions = Object.keys(CONDITIONS).filter((c) => !onlyCondition || c === onlyCondition)
   const selected = cases.filter((c) => !only || c.id === only)
   const results = { date: today, model: gradeDir ? 'respuestas guardadas' : model, passes: gradeDir ? undefined : passes, cases: selected.length, conditions: {} }
   const meta = {}
@@ -157,7 +140,7 @@ if (process.argv[1] === import.meta.filename) {
   }
 
   if (!gradeDir) {
-    const tasks = Object.keys(CONDITIONS).flatMap((condition) =>
+    const tasks = conditions.flatMap((condition) =>
       selected.flatMap((testCase) =>
         Array.from({ length: passes }, (_, i) => async () => {
           const dir = join(outputs, condition)
@@ -181,7 +164,7 @@ if (process.argv[1] === import.meta.filename) {
     console.log('')
   }
 
-  for (const condition of Object.keys(CONDITIONS)) {
+  for (const condition of conditions) {
     const dir = join(outputs, condition)
     if (!existsSync(dir)) continue
     const rows = []
@@ -195,7 +178,7 @@ if (process.argv[1] === import.meta.filename) {
     }
     const passed = rows.reduce((sum, r) => sum + r.passed, 0)
     const total = rows.reduce((sum, r) => sum + r.total, 0)
-    results.conditions[condition] = { passed, total, rate: total ? Math.round((passed / total) * 100) : 0, cases: rows }
+    results.conditions[condition] = { date: results.date, passes: results.passes, passed, total, rate: total ? Math.round((passed / total) * 100) : 0, cases: rows }
   }
 
   console.log(`\nResultado (${results.model}${results.passes ? `, ${results.passes} pasada(s)` : ''}):`)
@@ -207,6 +190,13 @@ if (process.argv[1] === import.meta.filename) {
 
   if (!gradeDir && !only) {
     mkdirSync(join(import.meta.dirname, 'results'), { recursive: true })
+    // Con --condition, las condiciones que no se han medido siguen con su última medición, y cada una dice su fecha.
+    const latest = join(import.meta.dirname, 'results', 'latest.json')
+    if (onlyCondition && existsSync(latest)) {
+      const previous = JSON.parse(readFileSync(latest, 'utf8'))
+      for (const [condition, r] of Object.entries(previous.conditions)) results.conditions[condition] ??= { date: previous.date, passes: previous.passes, ...r }
+      results.conditions = Object.fromEntries(Object.keys(CONDITIONS).filter((c) => results.conditions[c]).map((c) => [c, results.conditions[c]]))
+    }
     writeFileSync(join(import.meta.dirname, 'results', 'latest.json'), `${JSON.stringify(results, null, 2)}\n`)
     writeFileSync(join(import.meta.dirname, 'results', `${results.date}.json`), `${JSON.stringify(results, null, 2)}\n`)
   }

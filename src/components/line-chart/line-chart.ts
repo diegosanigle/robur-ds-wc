@@ -4,7 +4,7 @@ import { styleMap } from 'lit/directives/style-map.js'
 import { base } from '../../styles/shared'
 import '../card'
 
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 /**
  * Gráfica de línea en una tarjeta: cómo cambia una cifra registro a registro.

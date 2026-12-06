@@ -1,0 +1,15 @@
+Falta una pieza: el catálogo de Robur DS no tiene un aviso temporal (toast o snackbar), es decir, un mensaje breve que aparece solo y desaparece tras unos segundos.
+
+Las piezas más cercanas no sirven:
+- Sheet es modal, se ancla abajo y bloquea la pantalla. Un aviso de confirmación no debe interrumpir.
+- ConfirmSheet pide confirmar una acción irreversible, y aquí no hay nada que confirmar.
+- Card, Icon y Button se podrían combinar a mano. Eso sería inventar un componente sin contrato, sin accesibilidad definida y sin tokens propios, y las reglas del sistema lo prohíben.
+
+Propongo añadir el componente Toast (<robur-toast>):
+- Props: message (texto), open (boolean), duration (ms, por defecto unos 4000) y variant ("success" | "neutral").
+- Evento: close, que se emite al desaparecer.
+- Accesibilidad: role="status" con aria-live="polite", para que se anuncie sin quitar el foco. Debe pausarse al pasar el ratón o al enfocarlo.
+- Posición: anclado abajo, sobre BottomNav, con los tokens de superficie, radio y sombra del sistema.
+- Texto de ejemplo: «Sesión guardada». Es una frase corta, sin exclamación y sin lenguaje de meta.
+
+Cuando exista Toast, el componente de Lit solo tendría que renderizar <robur-toast> y abrirlo tras guardar la sesión.

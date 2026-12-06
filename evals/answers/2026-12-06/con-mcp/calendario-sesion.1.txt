@@ -1,0 +1,20 @@
+Falta una pieza: no hay un selector de fecha ni un calendario mensual en Robur DS.
+
+Lo más cercano no sirve para esta tarea:
+- WeekStrip muestra solo los siete días de la semana en curso, así que no llega a sesiones pasadas.
+- Input y Select son de texto y de lista. Escribir una fecha a mano o elegirla de una lista larga de días sería un parche, no un calendario.
+- HeatmapYear agrupa por semana ISO, no por día.
+
+No dibujo la rejilla del calendario a mano porque el sistema no lo permite.
+
+Propongo añadir un componente nuevo, <robur-date-picker>.
+- Rejilla mensual con navegación entre meses (anterior y siguiente).
+- Un día seleccionable. Props: value (ISO yyyy-mm-dd), min, max y locale="es".
+- Evento date-change, con la fecha en event.detail.
+- Los días futuros aparecen deshabilitados por defecto, porque aquí solo se eligen sesiones pasadas.
+- Los días con sesión llevan una marca, igual que en WeekStrip.
+- La semana empieza en lunes y los textos van en español.
+- Uso previsto: dentro de <robur-sheet> o de <robur-form-layout>, como campo de «Fecha de la sesión».
+- Hacen falta tokens para el estado del día seleccionado, el día de hoy y el día deshabilitado, o reutilizar los de Chip.
+
+Cuando exista el componente, escribo la pantalla con él.

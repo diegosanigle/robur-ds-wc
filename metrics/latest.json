@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-12-06",
   "system": {
     "components": 18,
     "patterns": 5,
@@ -13,7 +13,7 @@
     "contracts": 100,
     "documentedProps": 100,
     "figmaParity": 100,
-    "figmaSnapshotAgeDays": 5
+    "figmaSnapshotAgeDays": 20
   },
   "accessibility": {
     "contrastPairs": 64,
@@ -24,7 +24,7 @@
     }
   },
   "evals": {
-    "date": "2026-11-21",
+    "date": "2026-12-06",
     "model": "sonnet",
     "sin-sistema": {
       "passed": 1,
@@ -37,9 +37,9 @@
       "rate": 58
     },
     "con-mcp": {
-      "passed": 10,
+      "passed": 12,
       "total": 12,
-      "rate": 83
+      "rate": 100
     }
   },
   "app": null

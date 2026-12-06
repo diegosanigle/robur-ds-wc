@@ -4,7 +4,7 @@ import { styleMap } from 'lit/directives/style-map.js'
 import { base } from '../../styles/shared'
 import '../card'
 
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 /**
  * Gráfica de barras en una tarjeta: una cifra por periodo, con su valor encima.

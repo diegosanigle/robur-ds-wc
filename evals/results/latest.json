@@ -1,10 +1,12 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-12-06",
   "model": "sonnet",
   "passes": 1,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
+      "date": "2026-11-21",
+      "passes": 1,
       "passed": 1,
       "total": 12,
       "rate": 8,
@@ -214,6 +216,8 @@
       ]
     },
     "con-reglas": {
+      "date": "2026-11-21",
+      "passes": 1,
       "passed": 7,
       "total": 12,
       "rate": 58,
@@ -420,9 +424,11 @@
       ]
     },
     "con-mcp": {
-      "passed": 10,
+      "date": "2026-12-06",
+      "passes": 1,
+      "passed": 12,
       "total": 12,
-      "rate": 83,
+      "rate": 100,
       "cases": [
         {
           "id": "estado-vacio",
@@ -435,7 +441,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0490817
+              "cost": 0.0486712
             }
           ]
         },
@@ -449,8 +455,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 7,
-              "cost": 0.09738350000000001
+              "turns": 6,
+              "cost": 0.08558589999999999
             }
           ]
         },
@@ -465,24 +471,22 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.047061
+              "cost": 0.0570292
             }
           ]
         },
         {
           "id": "resumen-semana",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
               "answer": "resumen-semana.1.ts",
-              "pass": false,
-              "failures": [
-                "cifra sin formato español: Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }) sin useGrouping escribe «2480», no «2.480»"
-              ],
+              "pass": true,
+              "failures": [],
               "rules": [],
-              "turns": 8,
-              "cost": 0.07756389999999999
+              "turns": 5,
+              "cost": 0.06282019999999999
             }
           ]
         },
@@ -497,7 +501,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0602769
+              "cost": 0.05951229999999999
             }
           ]
         },
@@ -511,8 +515,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 7,
-              "cost": 0.0810708
+              "turns": 6,
+              "cost": 0.0664941
             }
           ]
         },
@@ -527,7 +531,7 @@
               "failures": [],
               "rules": [],
               "turns": 2,
-              "cost": 0.0330141
+              "cost": 0.032901799999999995
             }
           ]
         },
@@ -541,8 +545,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 4,
-              "cost": 0.0465258
+              "turns": 2,
+              "cost": 0.031988
             }
           ]
         },
@@ -557,7 +561,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0479682
+              "cost": 0.0477285
             }
           ]
         },
@@ -571,25 +575,23 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 5,
-              "cost": 0.0476233
+              "turns": 6,
+              "cost": 0.0625424
             }
           ]
         },
         {
           "id": "pantalla-progreso",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
               "answer": "pantalla-progreso.1.ts",
-              "pass": false,
-              "failures": [
-                "cifra sin formato español: Intl.NumberFormat('es-ES') sin useGrouping escribe «2480», no «2.480»"
-              ],
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 12,
-              "cost": 0.1273701
+              "cost": 0.12096880000000002
             }
           ]
         },
@@ -604,12 +606,11 @@
               "failures": [],
               "rules": [],
               "turns": 8,
-              "cost": 0.0733858
+              "cost": 0.0720722
             }
           ]
         }
       ]
     }
-  },
-  "graded": "evals/answers/2026-11-21"
+  }
 }
