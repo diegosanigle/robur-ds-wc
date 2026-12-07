@@ -22,6 +22,22 @@
     "El nombre del ejercicio es la etiqueta de la casilla.",
     "El estado completado lo dice la casilla, no solo el color de fondo."
   ],
+  "behavior": {
+    "states": {
+      "default": "Fondo de superficie y la casilla vacía.",
+      "completed": "Fondo de acción suave y la casilla marcada; el nombre no se tacha."
+    },
+    "interaction": [
+      "Al marcar o desmarcar la casilla, avisa con el nuevo estado.",
+      "Los campos de registro siguen editables con el ejercicio marcado o sin marcar."
+    ],
+    "edgeContent": [
+      "Un nombre largo parte en varias líneas; nunca se corta.",
+      "Sin campos de registro, la fila es solo la casilla.",
+      "Un cuarto campo pasaría a otra fila: por eso el máximo es tres."
+    ],
+    "errors": ["Los errores de las cifras los muestra cada Input, en su campo."]
+  },
   "figma": {
     "props": {
       "name": { "via": "Checkbox.label" },

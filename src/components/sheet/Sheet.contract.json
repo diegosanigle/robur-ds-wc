@@ -39,6 +39,22 @@
     "Al cerrar, el foco vuelve al elemento que la abrió.",
     "title es obligatorio y da nombre al diálogo."
   ],
+  "behavior": {
+    "states": {
+      "closed": "No se ve ni ocupa sitio.",
+      "open": "Anclada abajo, sobre un fondo oscurecido; el resto de la pantalla no responde."
+    },
+    "interaction": [
+      "Al abrirse, el foco va al botón Cerrar.",
+      "Al cerrarse, de cualquiera de las tres maneras, avisa a la pantalla.",
+      "Aparece y desaparece sin animación."
+    ],
+    "edgeContent": [
+      "Un contenido más alto que la pantalla se desplaza dentro de la hoja.",
+      "Un título largo parte en varias líneas; el botón Cerrar sigue a su derecha."
+    ],
+    "errors": ["No tiene estado de error: si algo falla, lo dice su contenido."]
+  },
   "figma": {
     "props": {
       "open": { "omit": "En Figma la hoja se dibuja siempre abierta." },

@@ -34,6 +34,17 @@
     "Cada celda dice su semana y sus sesiones: el dato no depende del color.",
     "La leyenda es decorativa para lectores de pantalla, porque cada celda ya da su dato."
   ],
+  "behavior": {
+    "states": {
+      "default": "La rejilla de trece columnas con la leyenda debajo, a la derecha."
+    },
+    "interaction": [
+      "Al pulsar una celda, avisa con su número de semana.",
+      "Sin onWeekSelect, las celdas siguen siendo botones pero no hacen nada."
+    ],
+    "edgeContent": ["Con 53 semanas, la última abre una quinta fila con una sola celda."],
+    "errors": ["No tiene estado de error: cada semana llega con su cifra, también con 0."]
+  },
   "figma": {
     "props": {
       "year": { "omit": "Solo es el nombre accesible." },

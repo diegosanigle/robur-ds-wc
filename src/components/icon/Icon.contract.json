@@ -36,6 +36,14 @@
     "Sin label es decorativo: lleva aria-hidden y el nombre lo da el texto de al lado.",
     "Con label es una imagen con nombre (role=\"img\")."
   ],
+  "behavior": {
+    "states": {
+      "default": "El trazo, del color del texto que lo rodea."
+    },
+    "interaction": ["No es interactivo: si hay que pulsarlo, va dentro de un Button con texto."],
+    "edgeContent": ["Solo dibuja los iconos del juego, en tamaño sm, md o lg."],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "label": { "omit": "Solo es el nombre accesible." }

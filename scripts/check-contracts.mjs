@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { cssOf, cssProblems, tokensIn } from './lib/css.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { declarationOf, propsFromCode } from './lib/wc-meta.mjs'
+import { checkBehavior } from './lib/specs.mjs'
 
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'states', 'tokens', 'composes', 'rules', 'accessibility']
 const errors = []
@@ -24,6 +25,8 @@ for (const { name, slug, file } of components) {
 
   for (const key of REQUIRED) if (!(key in contract)) fail(`al contrato le falta "${key}"`)
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
+  // Comportamiento: una frase por estado, y qué pasa al pulsar, con contenido límite y al fallar.
+  for (const message of checkBehavior(contract)) fail(message)
 
   // Nomenclatura: la clase y la etiqueta salen del nombre del contrato.
   if (!code.includes(`export class Robur${name} `)) fail(`la clase no se llama Robur${name}`)

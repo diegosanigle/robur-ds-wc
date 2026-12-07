@@ -32,6 +32,22 @@
     "Con onSelect, la zona del título es un botón de al menos 44 px de alto cuyo nombre es el título y el detalle.",
     "Las acciones son botones aparte, cada uno con su texto."
   ],
+  "behavior": {
+    "states": {
+      "default": "Título y detalle a la izquierda, la cifra a la derecha.",
+      "pressed": "Con onSelect, mientras se pulsa, la fila se encoge un poco (99 %).",
+      "focus": "Con onSelect, llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+      "Con onSelect, pulsar la zona del título abre su detalle; sin acciones, lleva una flecha a la derecha.",
+      "Pulsar una acción no abre el detalle.",
+      "Sin onSelect, la fila no responde al pulsar."
+    ],
+    "edgeContent": [
+      "Un título o un detalle largos parten en varias líneas; la cifra y las acciones se quedan a la derecha."
+    ],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "onSelect": { "values": ["false", "true"] },

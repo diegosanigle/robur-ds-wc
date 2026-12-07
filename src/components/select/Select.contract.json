@@ -47,6 +47,26 @@
     "Con error lleva aria-invalid.",
     "La flecha es decorativa: el control ya se anuncia como desplegable."
   ],
+  "behavior": {
+    "states": {
+      "default": "Borde de control, fondo de superficie y la flecha a la derecha.",
+      "focus": "Borde del color de acción y un anillo suave alrededor.",
+      "error": "Borde y mensaje en el color de peligro.",
+      "disabled": "Al 50 % de opacidad; no se puede abrir."
+    },
+    "interaction": [
+      "Al pulsarlo se abre la lista del sistema operativo; en el móvil, la suya.",
+      "Al elegir una opción, avisa a la pantalla."
+    ],
+    "edgeContent": [
+      "Una opción más larga que el campo no se ve entera con el campo cerrado; en la lista abierta, sí.",
+      "Con placeholder, la primera opción es la vacía y se puede volver a ella."
+    ],
+    "errors": [
+      "El campo no valida por sí mismo: el error lo pone y lo quita la pantalla.",
+      "Mientras hay error, el mensaje de error sustituye a la ayuda."
+    ]
+  },
   "figma": {
     "props": {
       "options": { "omit": "La lista la dibuja el sistema operativo: no existe en Figma." },

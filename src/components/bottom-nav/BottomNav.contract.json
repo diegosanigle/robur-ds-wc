@@ -31,6 +31,23 @@
     "Cada enlace mide al menos 44 × 44 px.",
     "Los iconos son decorativos: el nombre lo da el texto."
   ],
+  "behavior": {
+    "states": {
+      "default": "Icono y texto apagados.",
+      "current": "Fondo de página y texto principal: la sección en la que estás.",
+      "pressed": "Mientras se pulsa, se encoge al 95 %.",
+      "focus": "Llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+      "Cada sección es un enlace: al pulsarla, la app va a su dirección.",
+      "Pulsar la sección actual vuelve a la misma dirección."
+    ],
+    "edgeContent": [
+      "Las secciones se reparten el ancho, con el mismo hueco entre ellas.",
+      "Un texto largo parte en varias líneas bajo el icono; nunca se corta."
+    ],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "label": { "omit": "Solo es el nombre accesible." },

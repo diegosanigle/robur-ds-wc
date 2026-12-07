@@ -75,6 +75,22 @@
     "Los datos están además en una tabla oculta: el lector de pantalla los lee sin depender del dibujo.",
     "Cada barra lleva su cifra escrita: no hace falta un tooltip."
    ],
+   "behavior": {
+    "states": {
+     "default": "Barras con su cifra encima y su etiqueta debajo."
+    },
+    "interaction": [
+     "No es interactiva: no responde al pulsar ni al pasar el ratón."
+    ],
+    "edgeContent": [
+     "Una barra a cero no se dibuja ni lleva cifra; su etiqueta sí aparece.",
+     "Si todas valen cero, el área queda vacía con las etiquetas debajo.",
+     "Una etiqueta que no cabe bajo su barra se corta con «…»."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "data": {
@@ -153,6 +169,25 @@
     "Cada enlace mide al menos 44 × 44 px.",
     "Los iconos son decorativos: el nombre lo da el texto."
    ],
+   "behavior": {
+    "states": {
+     "default": "Icono y texto apagados.",
+     "current": "Fondo de página y texto principal: la sección en la que estás.",
+     "pressed": "Mientras se pulsa, se encoge al 95 %.",
+     "focus": "Llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+     "Cada sección es un enlace: al pulsarla, la app va a su dirección.",
+     "Pulsar la sección actual vuelve a la misma dirección."
+    ],
+    "edgeContent": [
+     "Las secciones se reparten el ancho, con el mismo hueco entre ellas.",
+     "Un texto largo parte en varias líneas bajo el icono; nunca se corta."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "label": {
@@ -255,6 +290,26 @@
     "Con loading lleva aria-busy y no admite clics.",
     "El contenido es texto visible: no hay botones de solo icono en la v1."
    ],
+   "behavior": {
+    "states": {
+     "default": "Lista para pulsar.",
+     "pressed": "Mientras se pulsa, se encoge un poco (98 %).",
+     "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+     "disabled": "Al 50 % de opacidad; no responde a clics ni al teclado.",
+     "loading": "El texto pasa a «Guardando…», se ve como deshabilitado y no admite clics."
+    },
+    "interaction": [
+     "Al pulsarlo con el dedo, el ratón, Enter o Espacio, lanza su acción una vez.",
+     "No confirma nada por sí mismo: si la acción borra, la pantalla pide confirmación antes."
+    ],
+    "edgeContent": [
+     "Un texto largo parte en varias líneas y el botón crece en alto; nunca se corta.",
+     "Sin fullWidth, el ancho lo da el texto."
+    ],
+    "errors": [
+     "No tiene estado de error: si la acción falla, lo dice la pantalla y quita el loading."
+    ]
+   },
    "figma": {
     "props": {
      "fullWidth": {
@@ -354,6 +409,21 @@
    "accessibility": [
     "Es un contenedor sin rol: el orden de lectura es el del contenido."
    ],
+   "behavior": {
+    "states": {
+     "default": "Fondo de superficie, o el oscuro en inverse, sin borde ni sombra."
+    },
+    "interaction": [
+     "No es interactiva: si algo se pulsa, es un Button o una ListRow de dentro."
+    ],
+    "edgeContent": [
+     "Crece en alto con su contenido; el ancho lo da su contenedor.",
+     "Vacía solo se vería el fondo: no se usa sin contenido."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "children": "SLOT"
@@ -424,6 +494,24 @@
     "Es un input nativo: funciona con la barra espaciadora.",
     "El borde de la casilla cumple 3:1 contra su fondo."
    ],
+   "behavior": {
+    "states": {
+     "default": "Casilla vacía con el borde de control.",
+     "checked": "Casilla rellena con el color de acción y la marca blanca; el texto no se tacha.",
+     "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+     "disabled": "Al 50 % de opacidad; no se puede marcar."
+    },
+    "interaction": [
+     "Cada vez que se marca o se desmarca, avisa a la pantalla con el nuevo estado."
+    ],
+    "edgeContent": [
+     "Una etiqueta larga parte en varias líneas, siempre a la derecha de la casilla, que queda centrada en vertical.",
+     "La ayuda va debajo de la etiqueta, también en varias líneas si hace falta."
+    ],
+    "errors": [
+     "No tiene estado de error: si guardar la marca falla, lo dice la pantalla."
+    ]
+   },
    "figma": {
     "extra": [
      {
@@ -532,6 +620,25 @@
     "Altura mínima de 44 px.",
     "El estado se anuncia con aria-pressed, no solo con el color."
    ],
+   "behavior": {
+    "states": {
+     "default": "Borde y texto apagados: una opción sin elegir.",
+     "selected": "Fondo oscuro y texto claro: la opción elegida.",
+     "pressed": "Mientras se pulsa, se encoge al 95 %.",
+     "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+     "disabled": "Al 50 % de opacidad; no responde."
+    },
+    "interaction": [
+     "Al pulsarlo con el dedo, el ratón, Enter o Espacio, avisa a la pantalla; selected lo decide quien lo usa, no el chip.",
+     "En un grupo de selección única, elegir uno quita la selección del anterior: lo hace la pantalla."
+    ],
+    "edgeContent": [
+     "Si no cabe en su fila, el texto parte en dos líneas y el chip crece en alto; nunca se corta."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "children": "TEXT"
@@ -626,6 +733,24 @@
     "El nombre del ejercicio es la etiqueta de la casilla.",
     "El estado completado lo dice la casilla, no solo el color de fondo."
    ],
+   "behavior": {
+    "states": {
+     "default": "Fondo de superficie y la casilla vacía.",
+     "completed": "Fondo de acción suave y la casilla marcada; el nombre no se tacha."
+    },
+    "interaction": [
+     "Al marcar o desmarcar la casilla, avisa con el nuevo estado.",
+     "Los campos de registro siguen editables con el ejercicio marcado o sin marcar."
+    ],
+    "edgeContent": [
+     "Un nombre largo parte en varias líneas; nunca se corta.",
+     "Sin campos de registro, la fila es solo la casilla.",
+     "Un cuarto campo pasaría a otra fila: por eso el máximo es tres."
+    ],
+    "errors": [
+     "Los errores de las cifras los muestra cada Input, en su campo."
+    ]
+   },
    "figma": {
     "props": {
      "name": {
@@ -724,6 +849,24 @@
     "El dato no depende del color: cada celda lo dice en su aria-label («Semana 14, 3 sesiones»).",
     "Es un botón: al pulsarlo se abre el detalle de la semana en una Sheet."
    ],
+   "behavior": {
+    "states": {
+     "default": "El color del nivel de la semana, de heat-0 a heat-4; la semana actual, con un contorno.",
+     "pressed": "Mientras se pulsa, se encoge al 95 %.",
+     "focus": "Llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+     "Al pulsarla con el dedo, el ratón, Enter o Espacio, avisa a la pantalla."
+    ],
+    "edgeContent": [
+     "Más de cuatro sesiones se ven con el color del nivel 4.",
+     "Una semana de descanso solo lleva el borde discontinuo, aunque tenga sesiones.",
+     "Es cuadrada y su tamaño lo da la rejilla."
+    ],
+    "errors": [
+     "No tiene estado de error: sessions llega siempre, también con 0."
+    ]
+   },
    "figma": {
     "props": {
      "week": {
@@ -819,6 +962,21 @@
     "Cada celda dice su semana y sus sesiones: el dato no depende del color.",
     "La leyenda es decorativa para lectores de pantalla, porque cada celda ya da su dato."
    ],
+   "behavior": {
+    "states": {
+     "default": "La rejilla de trece columnas con la leyenda debajo, a la derecha."
+    },
+    "interaction": [
+     "Al pulsar una celda, avisa con su número de semana.",
+     "Sin onWeekSelect, las celdas siguen siendo botones pero no hacen nada."
+    ],
+    "edgeContent": [
+     "Con 53 semanas, la última abre una quinta fila con una sola celda."
+    ],
+    "errors": [
+     "No tiene estado de error: cada semana llega con su cifra, también con 0."
+    ]
+   },
    "figma": {
     "props": {
      "year": {
@@ -905,6 +1063,20 @@
     "Sin label es decorativo: lleva aria-hidden y el nombre lo da el texto de al lado.",
     "Con label es una imagen con nombre (role=\"img\")."
    ],
+   "behavior": {
+    "states": {
+     "default": "El trazo, del color del texto que lo rodea."
+    },
+    "interaction": [
+     "No es interactivo: si hay que pulsarlo, va dentro de un Button con texto."
+    ],
+    "edgeContent": [
+     "Solo dibuja los iconos del juego, en tamaño sm, md o lg."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "label": {
@@ -994,6 +1166,26 @@
     "Con error lleva aria-invalid.",
     "El borde del campo cumple 3:1 contra su fondo."
    ],
+   "behavior": {
+    "states": {
+     "default": "Borde de control y fondo de superficie.",
+     "focus": "Borde del color de acción y un anillo suave alrededor.",
+     "error": "Borde y mensaje en el color de peligro.",
+     "disabled": "Al 50 % de opacidad; no se puede escribir."
+    },
+    "interaction": [
+     "Al pulsar la etiqueta, el foco va al campo.",
+     "Con numeric, el móvil abre el teclado numérico con decimales."
+    ],
+    "edgeContent": [
+     "Un texto más largo que el campo se desplaza dentro de él; el campo no crece.",
+     "Una etiqueta o un mensaje largos parten en varias líneas."
+    ],
+    "errors": [
+     "El campo no valida por sí mismo: el error lo pone y lo quita la pantalla.",
+     "Mientras hay error, el mensaje de error sustituye a la ayuda."
+    ]
+   },
    "figma": {
     "extra": [
      {
@@ -1137,6 +1329,22 @@
     "Es una figura con nombre: el título visible, repetido en aria-label.",
     "Los datos están además en una tabla oculta: el lector de pantalla los lee sin depender del dibujo."
    ],
+   "behavior": {
+    "states": {
+     "default": "Una línea con un punto por registro; el máximo y el mínimo a la derecha, y la primera y la última fecha debajo."
+    },
+    "interaction": [
+     "No es interactiva: no responde al pulsar ni al pasar el ratón."
+    ],
+    "edgeContent": [
+     "Con un solo registro, un punto en el centro y una sola fecha.",
+     "Si todos los valores son iguales, la línea queda plana en el centro.",
+     "Sin registros, la tarjeta solo muestra el título."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "data": {
@@ -1224,6 +1432,24 @@
     "Con onSelect, la zona del título es un botón de al menos 44 px de alto cuyo nombre es el título y el detalle.",
     "Las acciones son botones aparte, cada uno con su texto."
    ],
+   "behavior": {
+    "states": {
+     "default": "Título y detalle a la izquierda, la cifra a la derecha.",
+     "pressed": "Con onSelect, mientras se pulsa, la fila se encoge un poco (99 %).",
+     "focus": "Con onSelect, llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+     "Con onSelect, pulsar la zona del título abre su detalle; sin acciones, lleva una flecha a la derecha.",
+     "Pulsar una acción no abre el detalle.",
+     "Sin onSelect, la fila no responde al pulsar."
+    ],
+    "edgeContent": [
+     "Un título o un detalle largos parten en varias líneas; la cifra y las acciones se quedan a la derecha."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "onSelect": {
@@ -1327,6 +1553,26 @@
     "Con error lleva aria-invalid.",
     "La flecha es decorativa: el control ya se anuncia como desplegable."
    ],
+   "behavior": {
+    "states": {
+     "default": "Borde de control, fondo de superficie y la flecha a la derecha.",
+     "focus": "Borde del color de acción y un anillo suave alrededor.",
+     "error": "Borde y mensaje en el color de peligro.",
+     "disabled": "Al 50 % de opacidad; no se puede abrir."
+    },
+    "interaction": [
+     "Al pulsarlo se abre la lista del sistema operativo; en el móvil, la suya.",
+     "Al elegir una opción, avisa a la pantalla."
+    ],
+    "edgeContent": [
+     "Una opción más larga que el campo no se ve entera con el campo cerrado; en la lista abierta, sí.",
+     "Con placeholder, la primera opción es la vacía y se puede volver a ella."
+    ],
+    "errors": [
+     "El campo no valida por sí mismo: el error lo pone y lo quita la pantalla.",
+     "Mientras hay error, el mensaje de error sustituye a la ayuda."
+    ]
+   },
    "figma": {
     "props": {
      "options": {
@@ -1450,6 +1696,24 @@
     "Al cerrar, el foco vuelve al elemento que la abrió.",
     "title es obligatorio y da nombre al diálogo."
    ],
+   "behavior": {
+    "states": {
+     "closed": "No se ve ni ocupa sitio.",
+     "open": "Anclada abajo, sobre un fondo oscurecido; el resto de la pantalla no responde."
+    },
+    "interaction": [
+     "Al abrirse, el foco va al botón Cerrar.",
+     "Al cerrarse, de cualquiera de las tres maneras, avisa a la pantalla.",
+     "Aparece y desaparece sin animación."
+    ],
+    "edgeContent": [
+     "Un contenido más alto que la pantalla se desplaza dentro de la hoja.",
+     "Un título largo parte en varias líneas; el botón Cerrar sigue a su derecha."
+    ],
+    "errors": [
+     "No tiene estado de error: si algo falla, lo dice su contenido."
+    ]
+   },
    "figma": {
     "props": {
      "open": {
@@ -1550,6 +1814,21 @@
     "color.data.1 solo cumple contraste como texto grande: no reducir la cifra por debajo de text-h1.",
     "La unidad es texto pequeño: usa el color de texto secundario, nunca el de la cifra."
    ],
+   "behavior": {
+    "states": {
+     "default": "La etiqueta en mayúsculas arriba y la cifra grande debajo, con su unidad al lado."
+    },
+    "interaction": [
+     "No es interactiva: no responde al pulsar ni al pasar el ratón."
+    ],
+    "edgeContent": [
+     "Una cifra larga no se corta ni se reduce: si no cabe con su unidad, la unidad pasa a la línea siguiente.",
+     "Una etiqueta larga parte en varias líneas."
+    ],
+    "errors": [
+     "No tiene estado de error: value llega siempre con una cifra, también «0»."
+    ]
+   },
    "figma": {},
    "tag": "robur-stat-card",
    "attributes": {
@@ -1632,6 +1911,24 @@
     "Solo la pestaña activa entra en el orden de tabulación.",
     "Altura mínima de 44 px."
    ],
+   "behavior": {
+    "states": {
+     "default": "Texto apagado sobre el fondo del grupo.",
+     "selected": "Fondo oscuro y texto claro: la pestaña activa.",
+     "pressed": "Mientras se pulsa, se encoge al 95 %.",
+     "focus": "Solo la pestaña activa recibe el foco con Tab; muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+     "Al pulsar una pestaña, avisa con su valor; la activa la decide la pantalla.",
+     "El contenido de debajo cambia sin animación."
+    ],
+    "edgeContent": [
+     "Todas las pestañas miden lo mismo: una etiqueta larga parte en dos líneas."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "label": {
@@ -1708,6 +2005,20 @@
     "Es una lista de siete elementos; cada uno dice el día entero y si tuvo sesión («martes, con sesión, hoy»).",
     "El círculo y la inicial son decorativos: el dato está en el texto oculto, no en el color."
    ],
+   "behavior": {
+    "states": {
+     "default": "Siete días en fila: círculo relleno con marca si hubo sesión y vacío si no; hoy, con un contorno."
+    },
+    "interaction": [
+     "No es interactiva: no responde al pulsar ni al pasar el ratón."
+    ],
+    "edgeContent": [
+     "Una semana sin sesiones son siete círculos vacíos, sin aviso."
+    ],
+    "errors": [
+     "No tiene estado de error."
+    ]
+   },
    "figma": {
     "props": {
      "days": {
@@ -2918,8 +3229,8 @@
   "**Usa lo que hay.** Antes de escribir interfaz, busca en el catálogo un patrón; si no lo hay, componentes. Nunca un `<button>`, un `<input>` o un estilo propio para algo que ya existe: se usa su etiqueta, `<robur-button>` o `<robur-input>`.",
   "**Si falta algo, para y propónlo.** Un token, una variante o un componente nuevo se propone con su motivo; no se improvisa.",
   "**Ningún valor a mano.** En el CSS de un componente, colores, espacios, radios, sombras y tipografía salen de las variables del catálogo con `var(--…)`. Ni hex, ni nombres de color, ni primitivos (`--orange-500`). Solo los grosores de borde y de foco (1px, 2px, 3px) se escriben tal cual.",
-  "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés.",
-  "**Lo generado no se edita:** `src/styles/tokens.css`, `custom-elements.json`, `docs/catalogo.md`, `figma/library.json`, `figma/code-connect/` y `site/`.",
+  "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.",
+  "**Lo generado no se edita:** `src/styles/tokens.css`, `custom-elements.json`, `docs/catalogo.md`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json` y `site/`.",
   "**Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.",
   "Texto de la interfaz en español. Código y nombres de props en inglés."
  ],

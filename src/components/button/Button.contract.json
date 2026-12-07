@@ -45,6 +45,24 @@
     "Con loading lleva aria-busy y no admite clics.",
     "El contenido es texto visible: no hay botones de solo icono en la v1."
   ],
+  "behavior": {
+    "states": {
+      "default": "Lista para pulsar.",
+      "pressed": "Mientras se pulsa, se encoge un poco (98 %).",
+      "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+      "disabled": "Al 50 % de opacidad; no responde a clics ni al teclado.",
+      "loading": "El texto pasa a «Guardando…», se ve como deshabilitado y no admite clics."
+    },
+    "interaction": [
+      "Al pulsarlo con el dedo, el ratón, Enter o Espacio, lanza su acción una vez.",
+      "No confirma nada por sí mismo: si la acción borra, la pantalla pide confirmación antes."
+    ],
+    "edgeContent": [
+      "Un texto largo parte en varias líneas y el botón crece en alto; nunca se corta.",
+      "Sin fullWidth, el ancho lo da el texto."
+    ],
+    "errors": ["No tiene estado de error: si la acción falla, lo dice la pantalla y quita el loading."]
+  },
   "figma": {
     "props": {
       "fullWidth": { "omit": "En Figma es el ancho «Fill» de la instancia." },

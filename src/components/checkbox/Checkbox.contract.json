@@ -32,6 +32,20 @@
     "Es un input nativo: funciona con la barra espaciadora.",
     "El borde de la casilla cumple 3:1 contra su fondo."
   ],
+  "behavior": {
+    "states": {
+      "default": "Casilla vacía con el borde de control.",
+      "checked": "Casilla rellena con el color de acción y la marca blanca; el texto no se tacha.",
+      "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+      "disabled": "Al 50 % de opacidad; no se puede marcar."
+    },
+    "interaction": ["Cada vez que se marca o se desmarca, avisa a la pantalla con el nuevo estado."],
+    "edgeContent": [
+      "Una etiqueta larga parte en varias líneas, siempre a la derecha de la casilla, que queda centrada en vertical.",
+      "La ayuda va debajo de la etiqueta, también en varias líneas si hace falta."
+    ],
+    "errors": ["No tiene estado de error: si guardar la marca falla, lo dice la pantalla."]
+  },
   "figma": {
     "extra": [
       {

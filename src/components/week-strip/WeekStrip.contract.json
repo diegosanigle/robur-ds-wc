@@ -28,6 +28,14 @@
     "Es una lista de siete elementos; cada uno dice el día entero y si tuvo sesión («martes, con sesión, hoy»).",
     "El círculo y la inicial son decorativos: el dato está en el texto oculto, no en el color."
   ],
+  "behavior": {
+    "states": {
+      "default": "Siete días en fila: círculo relleno con marca si hubo sesión y vacío si no; hoy, con un contorno."
+    },
+    "interaction": ["No es interactiva: no responde al pulsar ni al pasar el ratón."],
+    "edgeContent": ["Una semana sin sesiones son siete círculos vacíos, sin aviso."],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "days": { "omit": "Son las siete instancias de .WeekDay que hay dentro." }

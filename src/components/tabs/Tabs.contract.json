@@ -31,6 +31,20 @@
     "Solo la pestaña activa entra en el orden de tabulación.",
     "Altura mínima de 44 px."
   ],
+  "behavior": {
+    "states": {
+      "default": "Texto apagado sobre el fondo del grupo.",
+      "selected": "Fondo oscuro y texto claro: la pestaña activa.",
+      "pressed": "Mientras se pulsa, se encoge al 95 %.",
+      "focus": "Solo la pestaña activa recibe el foco con Tab; muestra el contorno de foco del navegador."
+    },
+    "interaction": [
+      "Al pulsar una pestaña, avisa con su valor; la activa la decide la pantalla.",
+      "El contenido de debajo cambia sin animación."
+    ],
+    "edgeContent": ["Todas las pestañas miden lo mismo: una etiqueta larga parte en dos líneas."],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "label": { "omit": "Solo es el nombre accesible." },

@@ -33,6 +33,17 @@
     "Dentro de una tarjeta inverse, el texto secundario usa text-on-inverse-muted."
   ],
   "accessibility": ["Es un contenedor sin rol: el orden de lectura es el del contenido."],
+  "behavior": {
+    "states": {
+      "default": "Fondo de superficie, o el oscuro en inverse, sin borde ni sombra."
+    },
+    "interaction": ["No es interactiva: si algo se pulsa, es un Button o una ListRow de dentro."],
+    "edgeContent": [
+      "Crece en alto con su contenido; el ancho lo da su contenedor.",
+      "Vacía solo se vería el fondo: no se usa sin contenido."
+    ],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": { "children": "SLOT" }
   }

@@ -14,6 +14,14 @@ const safe = (text) => String(text).replaceAll('<', '&lt;')
 const esc = (text) => safe(text).replaceAll('|', '\\|')
 const list = (items) => items.map((i) => `- ${safe(i)}`).join('\n')
 
+// El comportamiento del contrato: lo mismo que diseño lee y propone en la spec de Figma.
+const behavior = (item) =>
+  item.behavior
+    ? `\n## Comportamiento\n\n### Estados\n\n${Object.entries(item.behavior.states).map(([s, text]) => `- \`${s}\`: ${safe(text)}`).join('\n')}\n\n### Interacción\n\n${list(item.behavior.interaction)}\n\n### Contenido límite\n\n${list(item.behavior.edgeContent)}\n\n### Errores\n\n${list(item.behavior.errors)}\n`
+    : item.states
+      ? `\n## Estados\n\n${item.states.map((s) => `\`${s}\``).join(' · ')}\n`
+      : ''
+
 function page(item) {
   const suffix = item.kind === 'pattern' ? 'pattern' : 'contract'
   const shown = item.stories.filter((s) => s.name !== 'Interaccion')
@@ -80,7 +88,7 @@ ${list(item.rules)}
 ## Accesibilidad
 
 ${list(item.accessibility)}
-${item.states ? `\n## Estados\n\n${item.states.map((s) => `\`${s}\``).join(' · ')}\n` : ''}${
+${behavior(item)}${
     item.tokens ? `\n## Tokens\n\n${item.tokens.map((t) => `\`${t}\``).join(' · ')}\n` : ''
   }${item.composes?.length || item.components?.length ? `\n## Usa\n\n${(item.composes ?? item.components).map((c) => `[${c}](/componentes/${c})`).join(' · ')}\n` : ''}
 ${figma}

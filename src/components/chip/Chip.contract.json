@@ -32,6 +32,21 @@
   "composes": [],
   "rules": ["Texto de una o dos palabras.", "En un grupo de selección única, solo un chip está selected."],
   "accessibility": ["Altura mínima de 44 px.", "El estado se anuncia con aria-pressed, no solo con el color."],
+  "behavior": {
+    "states": {
+      "default": "Borde y texto apagados: una opción sin elegir.",
+      "selected": "Fondo oscuro y texto claro: la opción elegida.",
+      "pressed": "Mientras se pulsa, se encoge al 95 %.",
+      "focus": "Llega con Tab y muestra el contorno de foco del navegador.",
+      "disabled": "Al 50 % de opacidad; no responde."
+    },
+    "interaction": [
+      "Al pulsarlo con el dedo, el ratón, Enter o Espacio, avisa a la pantalla; selected lo decide quien lo usa, no el chip.",
+      "En un grupo de selección única, elegir uno quita la selección del anterior: lo hace la pantalla."
+    ],
+    "edgeContent": ["Si no cabe en su fila, el texto parte en dos líneas y el chip crece en alto; nunca se corta."],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": { "children": "TEXT" },
     "extra": [

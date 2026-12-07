@@ -42,6 +42,26 @@
     "Con error lleva aria-invalid.",
     "El borde del campo cumple 3:1 contra su fondo."
   ],
+  "behavior": {
+    "states": {
+      "default": "Borde de control y fondo de superficie.",
+      "focus": "Borde del color de acción y un anillo suave alrededor.",
+      "error": "Borde y mensaje en el color de peligro.",
+      "disabled": "Al 50 % de opacidad; no se puede escribir."
+    },
+    "interaction": [
+      "Al pulsar la etiqueta, el foco va al campo.",
+      "Con numeric, el móvil abre el teclado numérico con decimales."
+    ],
+    "edgeContent": [
+      "Un texto más largo que el campo se desplaza dentro de él; el campo no crece.",
+      "Una etiqueta o un mensaje largos parten en varias líneas."
+    ],
+    "errors": [
+      "El campo no valida por sí mismo: el error lo pone y lo quita la pantalla.",
+      "Mientras hay error, el mensaje de error sustituye a la ayuda."
+    ]
+  },
   "figma": {
     "extra": [
       {

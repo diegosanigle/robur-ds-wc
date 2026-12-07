@@ -35,6 +35,20 @@
     "El dato no depende del color: cada celda lo dice en su aria-label («Semana 14, 3 sesiones»).",
     "Es un botón: al pulsarlo se abre el detalle de la semana en una Sheet."
   ],
+  "behavior": {
+    "states": {
+      "default": "El color del nivel de la semana, de heat-0 a heat-4; la semana actual, con un contorno.",
+      "pressed": "Mientras se pulsa, se encoge al 95 %.",
+      "focus": "Llega con Tab y muestra el contorno de foco del navegador."
+    },
+    "interaction": ["Al pulsarla con el dedo, el ratón, Enter o Espacio, avisa a la pantalla."],
+    "edgeContent": [
+      "Más de cuatro sesiones se ven con el color del nivel 4.",
+      "Una semana de descanso solo lleva el borde discontinuo, aunque tenga sesiones.",
+      "Es cuadrada y su tamaño lo da la rejilla."
+    ],
+    "errors": ["No tiene estado de error: sessions llega siempre, también con 0."]
+  },
   "figma": {
     "props": {
       "week": { "omit": "No cambia el aspecto: solo el nombre accesible." },

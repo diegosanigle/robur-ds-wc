@@ -18,7 +18,7 @@ Trabaja en dos fases y **para entre una y otra**.
 2. Escribe `src/components/<nombre>/<Nombre>.contract.json` (carpeta en kebab-case) con todos los campos: `name`,
    `description`, `useWhen`, `avoidWhen` (cada frase dice qué usar en su lugar), `props`,
    `extends` si hereda de un elemento nativo, `states`, `tokens`, `composes`, `rules`,
-   `accessibility` y `figma`. En `props`, los eventos se anotan como props función con el
+   `accessibility`, `behavior` (una frase por estado, y qué pasa al pulsar, con contenido límite y al fallar) y `figma`. En `props`, los eventos se anotan como props función con el
    prefijo `on` en camelCase (`completed-change` es `onCompletedChange`) y el slot como
    `children`. Las propiedades que son atributos del elemento nativo no se anotan.
 3. Comprueba que los tokens que necesitas existen en `docs/catalogo.md`. Si falta alguno,
@@ -45,4 +45,4 @@ Trabaja en dos fases y **para entre una y otra**.
 ## Al terminar
 
 - Resume: ficheros creados, tokens añadidos y resultado de los tests.
-- Recuerda que falta llevarlo a Figma con `/sincronizar-figma`. No lo hagas sin que te lo pidan.
+- Recuerda que falta llevarlo a Figma con `/sincronizar-figma`, que escribe también su spec. No lo hagas sin que te lo pidan.

@@ -48,5 +48,16 @@
     "color.data.1 solo cumple contraste como texto grande: no reducir la cifra por debajo de text-h1.",
     "La unidad es texto pequeño: usa el color de texto secundario, nunca el de la cifra."
   ],
+  "behavior": {
+    "states": {
+      "default": "La etiqueta en mayúsculas arriba y la cifra grande debajo, con su unidad al lado."
+    },
+    "interaction": ["No es interactiva: no responde al pulsar ni al pasar el ratón."],
+    "edgeContent": [
+      "Una cifra larga no se corta ni se reduce: si no cabe con su unidad, la unidad pasa a la línea siguiente.",
+      "Una etiqueta larga parte en varias líneas."
+    ],
+    "errors": ["No tiene estado de error: value llega siempre con una cifra, también «0»."]
+  },
   "figma": {}
 }

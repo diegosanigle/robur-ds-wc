@@ -41,6 +41,18 @@
     "Los datos están además en una tabla oculta: el lector de pantalla los lee sin depender del dibujo.",
     "Cada barra lleva su cifra escrita: no hace falta un tooltip."
   ],
+  "behavior": {
+    "states": {
+      "default": "Barras con su cifra encima y su etiqueta debajo."
+    },
+    "interaction": ["No es interactiva: no responde al pulsar ni al pasar el ratón."],
+    "edgeContent": [
+      "Una barra a cero no se dibuja ni lleva cifra; su etiqueta sí aparece.",
+      "Si todas valen cero, el área queda vacía con las etiquetas debajo.",
+      "Una etiqueta que no cabe bajo su barra se corta con «…»."
+    ],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "data": { "omit": "Son las barras que hay dentro." }

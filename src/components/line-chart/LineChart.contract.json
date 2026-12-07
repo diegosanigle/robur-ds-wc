@@ -47,6 +47,18 @@
     "Es una figura con nombre: el título visible, repetido en aria-label.",
     "Los datos están además en una tabla oculta: el lector de pantalla los lee sin depender del dibujo."
   ],
+  "behavior": {
+    "states": {
+      "default": "Una línea con un punto por registro; el máximo y el mínimo a la derecha, y la primera y la última fecha debajo."
+    },
+    "interaction": ["No es interactiva: no responde al pulsar ni al pasar el ratón."],
+    "edgeContent": [
+      "Con un solo registro, un punto en el centro y una sola fecha.",
+      "Si todos los valores son iguales, la línea queda plana en el centro.",
+      "Sin registros, la tarjeta solo muestra el título."
+    ],
+    "errors": ["No tiene estado de error."]
+  },
   "figma": {
     "props": {
       "data": { "omit": "Son la línea y los puntos que hay dentro." }
