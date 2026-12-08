@@ -39,6 +39,16 @@ test('stampSince cambia next por la versión en piezas y props', () => {
   assert.equal(JSON.parse(text).props[0].since, '1.4.0')
 })
 
+test('stampSince también encuentra los contratos en carpetas con otro nombre (Angular y WC: confirm-sheet/)', () => {
+  const root = temp()
+  const dir = join(root, 'src', 'patterns', 'confirm-sheet')
+  mkdirSync(dir, { recursive: true })
+  const path = join(dir, 'ConfirmSheet.pattern.json')
+  writeFileSync(path, '{\n  "name": "ConfirmSheet",\n  "since": "next",\n  "props": []\n}\n')
+  assert.equal(stampSince(root, '1.4.0'), 1)
+  assert.equal(JSON.parse(readFileSync(path, 'utf8')).since, '1.4.0')
+})
+
 const d = (level, errors = []) => ({ level, changes: [], errors })
 
 test('verdict: sin etiqueta es la primera publicación', () => {

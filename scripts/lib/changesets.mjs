@@ -31,9 +31,11 @@ export function stampSince(root, version) {
   for (const [folder, suffix] of [['components', 'contract'], ['patterns', 'pattern']]) {
     const dir = join(root, 'src', folder)
     if (!existsSync(dir)) continue
-    for (const name of readdirSync(dir)) {
-      const path = join(dir, name, `${name}.${suffix}.json`)
-      if (!existsSync(path)) continue
+    // La carpeta se llama distinto según la tecnología (Button/, button/); el contrato, no.
+    for (const name of readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      const file = readdirSync(join(dir, name)).find((f) => f.endsWith(`.${suffix}.json`))
+      if (!file) continue
+      const path = join(dir, name, file)
       const text = readFileSync(path, 'utf8')
       const stamped = text.replace(/"since": "next"/g, () => (count++, `"since": "${version}"`))
       if (stamped !== text) writeFileSync(path, stamped)
