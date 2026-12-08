@@ -26,3 +26,6 @@ evals/outputs
 # Vercel: solo sirve el MCP por URL (api/mcp.mjs)
 .vercel
 .env*
+
+# Generado por npm run docs
+site/novedades.md

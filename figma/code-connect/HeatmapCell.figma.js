@@ -11,7 +11,7 @@ const current = instance.getEnum('current', { 'false': false, 'true': true })
 
 export default {
   example: figma.code`<robur-heatmap-cell${' .week=${week}' + ' sessions="' + sessions + '"' + (rest ? ' rest' : '') + (current ? ' current' : '')}></robur-heatmap-cell>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'HeatmapCell',
   metadata: { nestable: true },
 }

@@ -1,12 +1,14 @@
 // Genera la web de documentación en site/ a partir del código: contratos, comentarios de las
 // props, tokens y stories. Ninguna página se escribe a mano.
 // Uso: node scripts/build-docs.mjs
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { lifecycleNote } from './lib/lifecycle.mjs'
 import { components, patterns } from './lib/system.mjs'
 import { cssVariable, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
 
 const site = join(root, 'site')
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 // Los ejemplos en vivo son las stories publicadas: una sola fuente también para los ejemplos.
 const STORYBOOK = process.env.STORYBOOK_URL ?? 'https://diegosanigle.github.io/robur-ds-wc'
 // El texto de los contratos puede llevar etiquetas como <dialog>: se escapan para que no se interpreten.
@@ -57,7 +59,7 @@ ${
   return `<!-- GENERADO por scripts/build-docs.mjs. No editar a mano. -->
 # ${item.name}
 
-${safe(item.description)}
+${lifecycleNote(item, version)}${safe(item.description)}
 
 Etiqueta: \`<${item.tag}>\` · clase: \`${item.className}\`
 
@@ -168,12 +170,21 @@ for (const c of components) writeFileSync(join(site, 'componentes', `${c.name}.m
 for (const p of patterns) writeFileSync(join(site, 'patrones', `${p.name}.md`), page(p))
 writeFileSync(join(site, 'tokens.md'), tokensPage)
 writeFileSync(join(site, 'index.md'), index)
+// Novedades: el registro de cambios que escribe Changesets, tal cual.
+const changelog = join(root, 'CHANGELOG.md')
+writeFileSync(
+  join(site, 'novedades.md'),
+  `<!-- GENERADO por scripts/build-docs.mjs desde CHANGELOG.md. No editar a mano. -->\n${
+    existsSync(changelog) ? readFileSync(changelog, 'utf8').replace(/^# .*\n/, '# Novedades\n') : '# Novedades\n\nAún no hay versiones publicadas.\n'
+  }`,
+)
 writeFileSync(
   join(site, '.vitepress', 'sidebar.json'),
   JSON.stringify([
+    { text: 'Novedades', link: '/novedades' },
     { text: 'Fundamentos', items: [{ text: 'Tokens', link: '/tokens' }] },
     { text: 'Patrones', items: patterns.map((p) => ({ text: p.name, link: `/patrones/${p.name}` })) },
     { text: 'Componentes', items: components.map((c) => ({ text: c.name, link: `/componentes/${c.name}` })) },
   ]),
 )
-console.log(`Documentación: ${components.length + patterns.length + 2} páginas`)
+console.log(`Documentación: ${components.length + patterns.length + 3} páginas`)

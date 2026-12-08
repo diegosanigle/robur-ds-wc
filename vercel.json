@@ -3,9 +3,10 @@
   "framework": null,
   "buildCommand": "echo \"Sin build: solo se sirve api/mcp.mjs\"",
   "outputDirectory": "vercel-static",
+  "ignoreCommand": "node scripts/vercel-ignore.mjs",
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "mcp/data.json",
+      "includeFiles": "{mcp/data.json,package.json}",
       "maxDuration": 10
     }
   },

@@ -13,7 +13,7 @@ export default {
   example: figma.code`<robur-card${(variant !== 'surface' ? ' variant="' + variant + '"' : '') + (padding !== 'md' ? ' padding="' + padding + '"' : '')}>
   ${children}
 </robur-card>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'Card',
   metadata: { nestable: true },
 }

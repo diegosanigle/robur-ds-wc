@@ -1,0 +1,49 @@
+name: Versión
+
+# En cada push a main: si hay notas de cambio (.changeset/*.md), abre o actualiza la PR
+# «Versión» con el registro de cambios. Al fusionar esa PR, publica en npm, crea la etiqueta
+# vX.Y.Z y publica Storybook y la documentación de esa versión.
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # publicación de confianza en npm, sin token guardado
+  pages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-version compara con la última etiqueta
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - id: changesets
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          publish: npm run release
+          title: Versión
+          commit: Versión
+          createGithubReleases: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  storybook:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    uses: ./.github/workflows/storybook.yml

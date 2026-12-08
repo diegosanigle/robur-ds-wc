@@ -14,7 +14,7 @@ const placeholder = instance.getString('placeholder')
 
 export default {
   example: figma.code`<robur-input${' label="' + label + '"' + (hint ? ' hint="' + hint + '"' : '') + (error ? ' error="' + error + '"' : '') + (numeric ? ' numeric' : '') + (state === 'disabled' ? ' disabled' : '') + (placeholder ? ' placeholder="' + placeholder + '"' : '')}></robur-input>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'Input',
   metadata: { nestable: true },
 }

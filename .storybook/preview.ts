@@ -1,9 +1,11 @@
 import { setCustomElementsManifest, type Preview } from '@storybook/web-components-vite'
+import { html } from 'lit'
 import '../src/styles/index.css'
 // Registra todas las etiquetas <robur-*> antes de pintar cualquier story.
 import '../src/index'
 // El manifiesto (generado con npm run cem) da a Storybook las props, eventos y slots de cada etiqueta.
 import manifest from '../custom-elements.json'
+import { lifecycleBanner } from './lifecycle-banner'
 
 setCustomElementsManifest(manifest)
 
@@ -37,7 +39,7 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       document.documentElement.dataset.theme = context.globals.theme
-      return story()
+      return html`${lifecycleBanner(context.id)}${story()}`
     },
   ],
 }

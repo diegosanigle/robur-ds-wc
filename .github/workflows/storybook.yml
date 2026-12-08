@@ -1,9 +1,10 @@
 name: Publicar Storybook y documentación
 
+# En cada PR solo se comprueba y se construye. Se publica cuando sale una versión: lo llama
+# release.yml después de publicar en npm, para no enseñar piezas que aún no se pueden instalar.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -21,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-version compara con la última etiqueta publicada
       - uses: actions/setup-node@v7
         with:
           node-version: 24

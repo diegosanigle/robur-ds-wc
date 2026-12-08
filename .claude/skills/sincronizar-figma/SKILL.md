@@ -31,6 +31,10 @@ Ejecuta `npm test`. Si no pasa, para: no se sincroniza un sistema roto.
    `enum` y `boolean` son variantes; `string` es una propiedad de texto.
 3. Todo color, radio y espaciado va enlazado a una variable; todo texto, a un estilo de texto.
 4. Devuelve una captura del componente desde el mismo código y compárala con su story.
+5. Si el contrato marca la pieza como obsoleta (`deprecated`), en el mismo código pon al
+   principio de la descripción del componente de Figma: «Obsoleto: usa <replacement>.
+   Desaparece en la <removeIn>.» (sin sustituto: «Obsoleto. Desaparece en la <removeIn>.»).
+   Si deja de estar obsoleta, quita esa frase. No hagas una llamada aparte para esto.
 
 ## 4. Foto y comprobación
 

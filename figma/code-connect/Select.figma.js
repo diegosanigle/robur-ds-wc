@@ -14,7 +14,7 @@ const value = instance.getString('value')
 
 export default {
   example: figma.code`<robur-select${' label="' + label + '"' + ' .options=${options}' + (placeholder ? ' placeholder="' + placeholder + '"' : '') + (hint ? ' hint="' + hint + '"' : '') + (error ? ' error="' + error + '"' : '') + (state === 'disabled' ? ' disabled' : '') + (value ? ' value="' + value + '"' : '')}></robur-select>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'Select',
   metadata: { nestable: true },
 }

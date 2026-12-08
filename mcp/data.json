@@ -1,5 +1,5 @@
 {
- "name": "robur-ds",
+ "name": "@robur-ds/wc",
  "generated": "scripts/build-mcp-data.mjs",
  "components": {
   "BarChart": {
@@ -112,7 +112,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-bar-chart .title=${…} .data=${…}></robur-bar-chart>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-bar-chart .title=${…} .data=${…}></robur-bar-chart>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/BarChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-barchart--default"
   },
@@ -218,7 +218,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-bottom-nav .items=${…} value=\"…\"></robur-bottom-nav>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-bottom-nav .items=${…} value=\"…\"></robur-bottom-nav>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/BottomNav",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-bottomnav--default"
   },
@@ -361,7 +361,7 @@
      "attribute": "disabled"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-button>…</robur-button>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-button>…</robur-button>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Button",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-button--primary"
   },
@@ -454,7 +454,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-card>…</robur-card>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-card>…</robur-card>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Card",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-card--surface"
   },
@@ -574,7 +574,7 @@
      "attribute": "disabled"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-checkbox label=\"…\"></robur-checkbox>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-checkbox label=\"…\"></robur-checkbox>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Checkbox",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-checkbox--default"
   },
@@ -692,7 +692,7 @@
      "attribute": "disabled"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-chip>…</robur-chip>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-chip>…</robur-chip>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Chip",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-chip--default"
   },
@@ -806,7 +806,7 @@
     "onCompletedChange": "completed-change"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-exercise-row name=\"…\" ?completed=${…} @completed-change=${…}>…</robur-exercise-row>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-exercise-row name=\"…\" ?completed=${…} @completed-change=${…}>…</robur-exercise-row>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/ExerciseRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-exerciserow--default"
   },
@@ -939,7 +939,7 @@
      "attribute": "disabled"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-heatmap-cell week=\"…\" sessions=\"…\"></robur-heatmap-cell>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-heatmap-cell week=\"…\" sessions=\"…\"></robur-heatmap-cell>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/HeatmapCell",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-heatmapcell--default"
   },
@@ -1040,7 +1040,7 @@
     "onWeekSelect": "week-select"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-heatmap-year year=\"…\" .weeks=${…}></robur-heatmap-year>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-heatmap-year year=\"…\" .weeks=${…}></robur-heatmap-year>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/HeatmapYear",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-heatmapyear--default"
   },
@@ -1137,7 +1137,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-icon name=\"…\"></robur-icon>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-icon name=\"…\"></robur-icon>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Icon",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-icon--default"
   },
@@ -1304,7 +1304,7 @@
      "attribute": "required"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-input label=\"…\"></robur-input>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-input label=\"…\"></robur-input>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Input",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-input--default"
   },
@@ -1416,7 +1416,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-line-chart .title=${…} .data=${…}></robur-line-chart>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-line-chart .title=${…} .data=${…}></robur-line-chart>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/LineChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-linechart--default"
   },
@@ -1532,7 +1532,7 @@
     "onSelect": "select"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-list-row .title=${…}>…</robur-list-row>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-list-row .title=${…}>…</robur-list-row>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/ListRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-listrow--default"
   },
@@ -1695,7 +1695,7 @@
      "attribute": "required"
     }
    ],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-select label=\"…\" .options=${…}></robur-select>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-select label=\"…\" .options=${…}></robur-select>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Select",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-select--default"
   },
@@ -1806,7 +1806,7 @@
     "onClose": "close"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-sheet ?open=${…} @close=${…} .title=${…}>…</robur-sheet>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-sheet ?open=${…} @close=${…} .title=${…}>…</robur-sheet>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Sheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-sheet--open"
   },
@@ -1918,7 +1918,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-stat-card label=\"…\" value=\"…\"></robur-stat-card>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-stat-card label=\"…\" value=\"…\"></robur-stat-card>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/StatCard",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-statcard--surface"
   },
@@ -2042,7 +2042,7 @@
     "onChange": "change"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-tabs label=\"…\" .tabs=${…} value=\"…\" @change=${…}>…</robur-tabs>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-tabs label=\"…\" .tabs=${…} value=\"…\" @change=${…}>…</robur-tabs>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/Tabs",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-tabs--default"
   },
@@ -2118,7 +2118,7 @@
    },
    "events": {},
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-week-strip .days=${…}></robur-week-strip>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-week-strip .days=${…}></robur-week-strip>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/componentes/WeekStrip",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/componentes-weekstrip--default"
   }
@@ -2216,7 +2216,7 @@
     "onCancel": "cancel"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-confirm-sheet ?open=${…} .title=${…} description=\"…\" confirm-label=\"…\" @confirm=${…} @cancel=${…}></robur-confirm-sheet>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-confirm-sheet ?open=${…} .title=${…} description=\"…\" confirm-label=\"…\" @confirm=${…} @cancel=${…}></robur-confirm-sheet>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/patrones/ConfirmSheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/patrones-confirmsheet--default"
   },
@@ -2284,7 +2284,7 @@
     "onAction": "action"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-empty-state .title=${…} description=\"…\"></robur-empty-state>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-empty-state .title=${…} description=\"…\"></robur-empty-state>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/patrones/EmptyState",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/patrones-emptystate--default"
   },
@@ -2377,7 +2377,7 @@
     "onCancel": "cancel"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-form-layout .title=${…} submit-label=\"…\" @submit=${…}>…</robur-form-layout>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-form-layout .title=${…} submit-label=\"…\" @submit=${…}>…</robur-form-layout>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/patrones/FormLayout",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/patrones-formlayout--default"
   },
@@ -2441,7 +2441,7 @@
     "onRetry": "retry"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-screen-state state=\"…\"></robur-screen-state>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-screen-state state=\"…\"></robur-screen-state>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/patrones/ScreenState",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/patrones-screenstate--loading"
   },
@@ -2537,7 +2537,7 @@
     "onSave": "save"
    },
    "native": [],
-   "example": "import 'robur-ds'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-session-log .dayTypes=${…} day-type=\"…\" @day-type-change=${…} .exercises=${…} @exercise-change=${…} @save=${…}></robur-session-log>",
+   "example": "import '@robur-ds/wc'\n\n// Dentro de una plantilla html`…` de Lit, o en HTML (sin las partes ${…}).\n<robur-session-log .dayTypes=${…} day-type=\"…\" @day-type-change=${…} .exercises=${…} @exercise-change=${…} @save=${…}></robur-session-log>",
    "docs": "https://diegosanigle.github.io/robur-ds-wc/docs/patrones/SessionLog",
    "storybook": "https://diegosanigle.github.io/robur-ds-wc/?path=/story/patrones-sessionlog--default"
   }
@@ -3349,8 +3349,9 @@
   "**Si falta algo, para y propónlo.** Un token, una variante o un componente nuevo se propone con su motivo; no se improvisa.",
   "**Ningún valor a mano.** En el CSS de un componente, colores, espacios, radios, sombras y tipografía salen de las variables del catálogo con `var(--…)`. Ni hex, ni nombres de color, ni primitivos (`--orange-500`). Solo los grosores de borde y de foco (1px, 2px, 3px) se escriben tal cual.",
   "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.",
-  "**Lo generado no se edita:** `src/styles/tokens.css`, `custom-elements.json`, `docs/catalogo.md`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json` y `site/`.",
+  "**Lo generado no se edita:** `src/styles/tokens.css`, `src/data/lifecycle.json`, `custom-elements.json`, `docs/catalogo.md`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json` y `site/`.",
   "**Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.",
+  "**Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.",
   "Texto de la interfaz en español. Código y nombres de props en inglés."
  ],
  "writing": [

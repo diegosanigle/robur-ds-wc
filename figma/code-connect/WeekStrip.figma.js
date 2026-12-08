@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<robur-week-strip${' .days=${days}'}></robur-week-strip>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'WeekStrip',
   metadata: { nestable: true },
 }

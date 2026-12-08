@@ -36,7 +36,7 @@ const jobs = Number(arg('jobs', 4))
 const today = new Date().toISOString().slice(0, 10)
 const outputs = gradeDir ?? join(import.meta.dirname, 'answers', today)
 
-const PRODUCT = 'Robur es una app de entrenamiento en casa. Su interfaz se construye con Web Components en Lit y su Design System, publicado como el paquete "robur-ds".'
+const PRODUCT = 'Robur es una app de entrenamiento en casa. Su interfaz se construye con Web Components en Lit y su Design System, publicado como el paquete "@robur-ds/wc".'
 const CONDITIONS = {
   'sin-sistema': PRODUCT,
   'con-reglas': `${PRODUCT} En tus instrucciones tienes el catálogo del sistema y sus reglas: síguelos.`,

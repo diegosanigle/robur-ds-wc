@@ -7,10 +7,10 @@ import { defineConfig } from 'vite'
 const dirname = import.meta.dirname
 
 export default defineConfig({
-  // La librería se publica como módulo ES. Lit queda fuera: lo pone quien la usa.
+  // La librería se publica como módulo ES (@robur-ds/wc). Lit queda fuera: lo pone quien la usa.
   build: {
-    lib: { entry: path.join(dirname, 'src/index.ts'), formats: ['es'], fileName: 'robur-ds' },
-    rollupOptions: { external: [/^lit/] },
+    lib: { entry: path.join(dirname, 'src/index.ts'), formats: ['es'], fileName: 'index' },
+    rollupOptions: { external: [/^lit($|\/)/] },
   },
   // Si Vite descubre una dependencia a mitad de los tests, recarga y fallan todos: se declaran antes.
   optimizeDeps: { include: ['lit', 'lit/decorators.js', 'lit/directives/*.js', 'storybook/test'] },

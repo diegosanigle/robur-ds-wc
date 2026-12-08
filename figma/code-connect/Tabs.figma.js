@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<robur-tabs${' .label=${label}' + ' .tabs=${tabs}' + ' .value=${value}' + ' @change=${onChange}'}></robur-tabs>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'Tabs',
   metadata: { nestable: true },
 }

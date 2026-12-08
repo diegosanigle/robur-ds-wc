@@ -11,7 +11,7 @@ const series = instance.getEnum('series', { 'primary': 'primary', 'secondary': '
 
 export default {
   example: figma.code`<robur-line-chart${' title="' + title + '"' + ' .data=${data}' + (variant !== 'surface' ? ' variant="' + variant + '"' : '') + (series !== 'primary' ? ' series="' + series + '"' : '')}></robur-line-chart>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'LineChart',
   metadata: { nestable: true },
 }

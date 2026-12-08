@@ -57,7 +57,7 @@ if (appDir) {
   // grep termina con error cuando no encuentra nada: en ese caso son cero ficheros.
   let code = 0
   try {
-    // En Web Components el sistema se importa por efecto (import 'robur-ds') o con nombres (from 'robur-ds').
+    // En Web Components el sistema se importa por efecto (import '@robur-ds/wc') o con nombres (from '@robur-ds/wc').
     code = execFileSync('grep', ['-rlE', `(from |import )['"]${data.name}['"]`, appDir, '--include=*.ts', '--include=*.js', '--include=*.html'], { encoding: 'utf8' }).split('\n').filter(Boolean).length
   } catch {
     code = 0

@@ -12,7 +12,7 @@ const state = instance.getEnum('state', { 'default': 'default', 'disabled': 'dis
 
 export default {
   example: figma.code`<robur-button${(variant !== 'primary' ? ' variant="' + variant + '"' : '') + (loading ? ' loading' : '') + (state === 'disabled' ? ' disabled' : '')}>${children}</robur-button>`,
-  imports: ['import "robur-ds"'],
+  imports: ['import "@robur-ds/wc"'],
   id: 'Button',
   metadata: { nestable: true },
 }
