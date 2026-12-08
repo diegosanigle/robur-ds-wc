@@ -18,7 +18,7 @@ export class RoburInput extends LitElement {
   /** @internal El valor del campo forma parte del `<form>` que lo contiene. */
   static formAssociated = true
   /** @internal El foco pasa al `<input>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** Texto visible que nombra el campo. Obligatorio: un campo sin etiqueta no es accesible. */
   @property() label!: string

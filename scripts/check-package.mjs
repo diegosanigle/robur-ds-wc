@@ -42,6 +42,21 @@ for (const peer of Object.keys(pkg.peerDependencies ?? {}).filter((p) => !p.incl
   expect(`${peer} no va dentro del paquete`, imported.test(bundle) || imported.test(declarations))
 }
 
+// Los tipos, como los ve un proyecto con TypeScript 5 y sin skipLibCheck (que escondería los errores de
+// las declaraciones). Los tipos de un framework que no trae los suyos (@types/react) se instalan también.
+const typesFor = Object.keys(pkg.peerDependencies ?? {}).map((p) => `@types/${p}`).filter((t) => pkg.devDependencies?.[t])
+execFileSync('npm', ['install', '--no-audit', '--no-fund', '--silent', 'typescript@5', ...typesFor], { cwd: work, stdio: 'inherit' })
+writeFileSync(join(work, 'app.ts'), `export * from '${pkg.name}'\n`)
+writeFileSync(
+  join(work, 'tsconfig.json'),
+  JSON.stringify({ compilerOptions: { target: 'es2022', module: 'esnext', moduleResolution: 'bundler', strict: true, noEmit: true, lib: ['es2022', 'dom'], jsx: 'react-jsx' }, files: ['app.ts'] }),
+)
+try {
+  execFileSync(join(work, 'node_modules', '.bin', 'tsc'), ['-p', work], { cwd: work, encoding: 'utf8' })
+} catch (error) {
+  errors.push(`los tipos no compilan con TypeScript 5:\n  ${(error.stdout ?? '').split('\n').filter(Boolean).slice(0, 4).join('\n  ')}`)
+}
+
 const client = new Client({ name: 'check-package', version: '1.0.0' })
 try {
   await client.connect(new StdioClientTransport({ command: 'node', args: [join(installed, 'mcp', 'server.mjs')], cwd: work }))

@@ -13,7 +13,7 @@ export class RoburButton extends LitElement {
   /** @internal Participa en el `<form>` que lo contiene, como un `<button>` nativo. */
   static formAssociated = true
   /** @internal El foco pasa al `<button>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** Jerarquía visual. Solo un `primary` por pantalla; `text` es una acción secundaria sin caja. */
   @property({ reflect: true }) variant: 'primary' | 'secondary' | 'danger' | 'text' = 'primary'

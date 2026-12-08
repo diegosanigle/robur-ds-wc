@@ -17,7 +17,7 @@ export class RoburSelect extends LitElement {
   /** @internal El valor elegido forma parte del `<form>` que lo contiene. */
   static formAssociated = true
   /** @internal El foco pasa al `<select>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** Texto visible que nombra el campo. Obligatorio: un campo sin etiqueta no es accesible. */
   @property() label!: string

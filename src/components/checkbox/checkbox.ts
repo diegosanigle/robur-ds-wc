@@ -16,7 +16,7 @@ export class RoburCheckbox extends LitElement {
   /** @internal La casilla forma parte del `<form>` que la contiene. */
   static formAssociated = true
   /** @internal El foco pasa al `<input>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** Texto visible que nombra la casilla. Obligatorio: una casilla sin etiqueta no es accesible. */
   @property() label!: string

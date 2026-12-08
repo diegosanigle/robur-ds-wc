@@ -10,7 +10,7 @@ import { base } from '../../styles/shared'
 @customElement('robur-heatmap-cell')
 export class RoburHeatmapCell extends LitElement {
   /** @internal El foco pasa al `<button>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** Número de semana ISO, del 1 al 53. */
   @property({ type: Number }) week!: number

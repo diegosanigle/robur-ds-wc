@@ -11,7 +11,7 @@ import { base } from '../../styles/shared'
 @customElement('robur-chip')
 export class RoburChip extends LitElement {
   /** @internal El foco pasa al `<button>` de dentro. */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true }
 
   /** `default` para elegir entre opciones; `accent` para destacar una sin seleccionarla. */
   @property({ reflect: true }) variant: 'default' | 'accent' = 'default'
