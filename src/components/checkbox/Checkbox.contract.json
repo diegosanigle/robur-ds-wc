@@ -1,11 +1,12 @@
 {
   "name": "Checkbox",
+  "since": "1.0.0",
   "description": "Casilla para marcar algo como hecho o activado.",
   "useWhen": ["Marcar un elemento como hecho.", "Activar o desactivar una opción independiente de las demás."],
   "avoidWhen": ["Para elegir una sola opción entre varias: usa Chip.", "Para una acción inmediata: usa Button."],
   "props": [
-    { "name": "label", "type": "string", "required": true },
-    { "name": "hint", "type": "string" }
+    { "name": "label", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "hint", "since": "1.0.0", "type": "string" }
   ],
   "extends": "input",
   "states": ["default", "checked", "focus", "disabled"],

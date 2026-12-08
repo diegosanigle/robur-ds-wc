@@ -1,14 +1,15 @@
 {
   "name": "HeatmapCell",
+  "since": "1.0.0",
   "description": "Una semana del heatmap anual. Su color dice cuántas sesiones hubo.",
   "useWhen": ["Dentro de la rejilla del heatmap anual, una celda por semana ISO."],
   "avoidWhen": ["Fuera del heatmap.", "Para mostrar un porcentaje o un objetivo: Robur no tiene objetivos."],
   "props": [
-    { "name": "week", "type": "number", "required": true },
-    { "name": "sessions", "type": "number", "required": true },
-    { "name": "level", "type": "number" },
-    { "name": "rest", "type": "boolean", "default": false },
-    { "name": "current", "type": "boolean", "default": false }
+    { "name": "week", "since": "1.0.0", "type": "number", "required": true },
+    { "name": "sessions", "since": "1.0.0", "type": "number", "required": true },
+    { "name": "level", "since": "1.0.0", "type": "number" },
+    { "name": "rest", "since": "1.0.0", "type": "boolean", "default": false },
+    { "name": "current", "since": "1.0.0", "type": "boolean", "default": false }
   ],
   "extends": "button",
   "states": ["default", "pressed", "focus"],

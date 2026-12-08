@@ -1,14 +1,15 @@
 {
   "name": "ExerciseRow",
+  "since": "1.0.0",
   "description": "Fila de un ejercicio dentro de una sesión: se marca como hecho y se registran sus cifras.",
   "useWhen": ["Listar los ejercicios de una sesión mientras se entrena."],
   "avoidWhen": ["Para listas que no son ejercicios: usa Checkbox.", "Para mostrar una sesión ya terminada, solo de lectura."],
   "props": [
-    { "name": "name", "type": "string", "required": true },
-    { "name": "target", "type": "string" },
-    { "name": "completed", "type": "boolean", "required": true },
-    { "name": "onCompletedChange", "type": "function", "required": true },
-    { "name": "children", "type": "node" }
+    { "name": "name", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "target", "since": "1.0.0", "type": "string" },
+    { "name": "completed", "since": "1.0.0", "type": "boolean", "required": true },
+    { "name": "onCompletedChange", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "children", "since": "1.0.0", "type": "node" }
   ],
   "states": ["default", "completed"],
   "tokens": ["color.border.default", "color.bg.surface", "color.bg.action-soft", "radius.md"],

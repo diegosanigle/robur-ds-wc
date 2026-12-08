@@ -1,5 +1,6 @@
 {
   "name": "FormLayout",
+  "since": "1.0.0",
   "description": "Un formulario corto: título, campos en columna y las acciones al final.",
   "useWhen": [
     "Crear o editar algo con pocos campos: un ejercicio, un tipo de día.",
@@ -10,13 +11,13 @@
     "Para más de seis campos: divide en pasos o en pantallas."
   ],
   "props": [
-    { "name": "title", "type": "string", "required": true },
-    { "name": "children", "type": "node", "required": true },
-    { "name": "submitLabel", "type": "string", "required": true },
-    { "name": "onSubmit", "type": "function", "required": true },
-    { "name": "cancelLabel", "type": "string" },
-    { "name": "onCancel", "type": "function" },
-    { "name": "submitting", "type": "boolean", "default": false }
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "children", "since": "1.0.0", "type": "node", "required": true },
+    { "name": "submitLabel", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "onSubmit", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "cancelLabel", "since": "1.0.0", "type": "string" },
+    { "name": "onCancel", "since": "1.0.0", "type": "function" },
+    { "name": "submitting", "since": "1.0.0", "type": "boolean", "default": false }
   ],
   "components": ["Button"],
   "rules": [

@@ -1,5 +1,6 @@
 {
   "name": "HeatmapYear",
+  "since": "1.0.0",
   "description": "El heatmap anual: una celda por semana ISO, en rejilla de trece columnas, con su leyenda.",
   "useWhen": ["La vista del año en la pantalla de inicio: cuánto se entrenó cada semana."],
   "avoidWhen": [
@@ -7,9 +8,9 @@
     "Para comparar cifras entre semanas: usa BarChart, que enseña el número."
   ],
   "props": [
-    { "name": "year", "type": "number", "required": true },
-    { "name": "weeks", "type": "array", "required": true },
-    { "name": "onWeekSelect", "type": "function" }
+    { "name": "year", "since": "1.0.0", "type": "number", "required": true },
+    { "name": "weeks", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "onWeekSelect", "since": "1.0.0", "type": "function" }
   ],
   "states": ["default"],
   "tokens": [

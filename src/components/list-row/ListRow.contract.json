@@ -1,5 +1,6 @@
 {
   "name": "ListRow",
+  "since": "1.0.0",
   "description": "Una fila de una lista: título, detalle, una cifra opcional y sus acciones.",
   "useWhen": [
     "Listas de elementos del mismo tipo: ejercicios de la biblioteca, sesiones recientes, ejercicios de un día tipo.",
@@ -12,11 +13,11 @@
     "Para navegar entre secciones de la app: usa BottomNav."
   ],
   "props": [
-    { "name": "title", "type": "string", "required": true },
-    { "name": "detail", "type": "string" },
-    { "name": "value", "type": "string" },
-    { "name": "onSelect", "type": "function" },
-    { "name": "children", "type": "node" }
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "detail", "since": "1.0.0", "type": "string" },
+    { "name": "value", "since": "1.0.0", "type": "string" },
+    { "name": "onSelect", "since": "1.0.0", "type": "function" },
+    { "name": "children", "since": "1.0.0", "type": "node" }
   ],
   "states": ["default", "pressed", "focus"],
   "tokens": ["color.text.primary", "color.text.tertiary", "color.border.default", "text.title", "text.sm"],

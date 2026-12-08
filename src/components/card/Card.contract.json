@@ -1,5 +1,6 @@
 {
   "name": "Card",
+  "since": "1.0.0",
   "description": "Superficie que agrupa contenido relacionado.",
   "useWhen": [
     "Agrupar un bloque de contenido que se lee como una unidad.",
@@ -12,17 +13,19 @@
   "props": [
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["surface", "inverse"],
       "default": "surface"
     },
     {
       "name": "padding",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["md", "lg"],
       "default": "md"
     },
-    { "name": "children", "type": "node", "required": true }
+    { "name": "children", "since": "1.0.0", "type": "node", "required": true }
   ],
   "states": ["default"],
   "tokens": ["color.bg.surface", "color.text.primary", "color.bg.inverse", "color.text.on-inverse", "radius.lg"],

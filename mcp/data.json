@@ -4,6 +4,7 @@
  "components": {
   "BarChart": {
    "name": "BarChart",
+   "since": "1.0.0",
    "description": "Gráfica de barras en una tarjeta: una cifra por periodo, con su valor encima.",
    "useWhen": [
     "Comparar una cifra entre periodos seguidos: el volumen de las últimas doce semanas.",
@@ -17,18 +18,21 @@
    "props": [
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Qué mide la gráfica. Es su título visible y su nombre."
     },
     {
      "name": "data",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Una barra por elemento, en orden: la etiqueta va debajo y la cifra encima."
     },
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "surface",
@@ -39,6 +43,7 @@
     },
     {
      "name": "series",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "primary",
@@ -113,6 +118,7 @@
   },
   "BottomNav": {
    "name": "BottomNav",
+   "since": "1.0.0",
    "description": "Navegación principal entre las secciones de la app.",
    "useWhen": [
     "Moverse entre las secciones de primer nivel de la app."
@@ -124,18 +130,21 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "default": "Principal",
      "description": "Nombre de la navegación para lectores de pantalla."
     },
     {
      "name": "items",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Las secciones, en orden. Máximo cinco."
     },
     {
      "name": "value",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Valor de la sección en la que está la persona."
@@ -215,6 +224,7 @@
   },
   "Button": {
    "name": "Button",
+   "since": "1.0.0",
    "description": "Lanza una acción: guardar, cancelar, borrar.",
    "useWhen": [
     "La persona ejecuta una acción en la pantalla actual.",
@@ -230,6 +240,7 @@
    "props": [
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "primary",
@@ -242,18 +253,21 @@
     },
     {
      "name": "fullWidth",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "Ocupa todo el ancho del contenedor. Atributo: `full-width`."
     },
     {
      "name": "loading",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "Muestra que la acción está en curso y bloquea nuevos clics."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "required": true,
      "description": "El texto del botón."
@@ -353,6 +367,7 @@
   },
   "Card": {
    "name": "Card",
+   "since": "1.0.0",
    "description": "Superficie que agrupa contenido relacionado.",
    "useWhen": [
     "Agrupar un bloque de contenido que se lee como una unidad.",
@@ -365,6 +380,7 @@
    "props": [
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "surface",
@@ -375,6 +391,7 @@
     },
     {
      "name": "padding",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "md",
@@ -385,6 +402,7 @@
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "required": true,
      "description": "El contenido de la tarjeta."
@@ -442,6 +460,7 @@
   },
   "Checkbox": {
    "name": "Checkbox",
+   "since": "1.0.0",
    "description": "Casilla para marcar algo como hecho o activado.",
    "useWhen": [
     "Marcar un elemento como hecho.",
@@ -454,12 +473,14 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Texto visible que nombra la casilla. Obligatorio: una casilla sin etiqueta no es accesible."
     },
     {
      "name": "hint",
+     "since": "1.0.0",
      "type": "string",
      "description": "Detalle breve bajo la etiqueta."
     }
@@ -559,6 +580,7 @@
   },
   "Chip": {
    "name": "Chip",
+   "since": "1.0.0",
    "description": "Opción compacta que se puede seleccionar.",
    "useWhen": [
     "Elegir una opción entre pocas, a la vista: el tipo de día de una sesión.",
@@ -571,6 +593,7 @@
    "props": [
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "default",
@@ -581,12 +604,14 @@
     },
     {
      "name": "selected",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "La opción está elegida."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "required": true,
      "description": "El texto de la opción."
@@ -673,6 +698,7 @@
   },
   "ExerciseRow": {
    "name": "ExerciseRow",
+   "since": "1.0.0",
    "description": "Fila de un ejercicio dentro de una sesión: se marca como hecho y se registran sus cifras.",
    "useWhen": [
     "Listar los ejercicios de una sesión mientras se entrena."
@@ -684,29 +710,34 @@
    "props": [
     {
      "name": "name",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Nombre del ejercicio."
     },
     {
      "name": "target",
+     "since": "1.0.0",
      "type": "string",
      "description": "Objetivo del ejercicio, ya formateado: «3 series × 12 reps»."
     },
     {
      "name": "completed",
+     "since": "1.0.0",
      "type": "boolean",
      "required": true,
      "description": "El ejercicio está hecho."
     },
     {
      "name": "onCompletedChange",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al marcar o desmarcar. `event.detail` es el nuevo estado."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "description": "Opcional: los campos de registro (series, repeticiones, peso). Máximo tres."
     }
@@ -781,6 +812,7 @@
   },
   "HeatmapCell": {
    "name": "HeatmapCell",
+   "since": "1.0.0",
    "description": "Una semana del heatmap anual. Su color dice cuántas sesiones hubo.",
    "useWhen": [
     "Dentro de la rejilla del heatmap anual, una celda por semana ISO."
@@ -792,29 +824,34 @@
    "props": [
     {
      "name": "week",
+     "since": "1.0.0",
      "type": "number",
      "required": true,
      "description": "Número de semana ISO, del 1 al 53."
     },
     {
      "name": "sessions",
+     "since": "1.0.0",
      "type": "number",
      "required": true,
      "description": "Sesiones registradas esa semana. Las anuncia la celda y, si no se pasa level, deciden el color."
     },
     {
      "name": "level",
+     "since": "1.0.0",
      "type": "number",
      "description": "Nivel de color, del 0 al 4, cuando lo calcula la app (por ejemplo, con sesiones ponderadas)."
     },
     {
      "name": "rest",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "Semana marcada como descanso: se distingue por el borde discontinuo, no por un color."
     },
     {
      "name": "current",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "Es la semana en curso."
@@ -908,6 +945,7 @@
   },
   "HeatmapYear": {
    "name": "HeatmapYear",
+   "since": "1.0.0",
    "description": "El heatmap anual: una celda por semana ISO, en rejilla de trece columnas, con su leyenda.",
    "useWhen": [
     "La vista del año en la pantalla de inicio: cuánto se entrenó cada semana."
@@ -919,18 +957,21 @@
    "props": [
     {
      "name": "year",
+     "since": "1.0.0",
      "type": "number",
      "required": true,
      "description": "Año ISO de las semanas. Da nombre a la rejilla."
     },
     {
      "name": "weeks",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Una entrada por semana ISO del año, en orden: 52 o 53."
     },
     {
      "name": "onWeekSelect",
+     "since": "1.0.0",
      "type": "function",
      "description": "Al pulsar una celda. `event.detail` es el número de semana."
     }
@@ -1005,6 +1046,7 @@
   },
   "Icon": {
    "name": "Icon",
+   "since": "1.0.0",
    "description": "Un icono del juego cerrado de Robur, de trazo y del color del texto.",
    "useWhen": [
     "Acompañar un texto que ya dice lo mismo: una sección de BottomNav, un botón de añadir.",
@@ -1017,6 +1059,7 @@
    "props": [
     {
      "name": "name",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "home",
@@ -1034,6 +1077,7 @@
     },
     {
      "name": "size",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "sm",
@@ -1045,6 +1089,7 @@
     },
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "description": "Nombre accesible. Sin él, el icono es decorativo y se oculta a los lectores de pantalla."
     }
@@ -1098,6 +1143,7 @@
   },
   "Input": {
    "name": "Input",
+   "since": "1.0.0",
    "description": "Campo de una línea para escribir texto o una cifra.",
    "useWhen": [
     "La persona escribe un dato corto: un nombre, una nota, una cifra.",
@@ -1110,22 +1156,26 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Texto visible que nombra el campo. Obligatorio: un campo sin etiqueta no es accesible."
     },
     {
      "name": "hint",
+     "since": "1.0.0",
      "type": "string",
      "description": "Ayuda breve bajo el campo."
     },
     {
      "name": "error",
+     "since": "1.0.0",
      "type": "string",
      "description": "Mensaje de error. Si existe, el campo se marca como inválido."
     },
     {
      "name": "numeric",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "Campo de cifra de sesión: texto grande, alineado a la derecha y teclado numérico."
@@ -1260,6 +1310,7 @@
   },
   "LineChart": {
    "name": "LineChart",
+   "since": "1.0.0",
    "description": "Gráfica de línea en una tarjeta: cómo cambia una cifra registro a registro.",
    "useWhen": [
     "Seguir una cifra en el tiempo, registro a registro: el peso levantado en un ejercicio.",
@@ -1272,18 +1323,21 @@
    "props": [
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Qué mide la gráfica, con su unidad. Es su título visible y su nombre."
     },
     {
      "name": "data",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Un punto por registro, en orden: la etiqueta es la fecha y value la cifra."
     },
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "surface",
@@ -1294,6 +1348,7 @@
     },
     {
      "name": "series",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "primary",
@@ -1367,6 +1422,7 @@
   },
   "ListRow": {
    "name": "ListRow",
+   "since": "1.0.0",
    "description": "Una fila de una lista: título, detalle, una cifra opcional y sus acciones.",
    "useWhen": [
     "Listas de elementos del mismo tipo: ejercicios de la biblioteca, sesiones recientes, ejercicios de un día tipo.",
@@ -1381,27 +1437,32 @@
    "props": [
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Lo que nombra la fila: un ejercicio, una sesión, un día tipo."
     },
     {
      "name": "detail",
+     "since": "1.0.0",
      "type": "string",
      "description": "Una línea de detalle bajo el título: fecha, series, grupo muscular."
     },
     {
      "name": "value",
+     "since": "1.0.0",
      "type": "string",
      "description": "Una cifra a la derecha, ya formateada."
     },
     {
      "name": "onSelect",
+     "since": "1.0.0",
      "type": "function",
      "description": "Al pulsar la fila. Si alguien lo escucha, la fila se puede pulsar; sin acciones, lleva una flecha."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "description": "Opcional. Acciones de la fila, al final: botones `text` («Editar», «Quitar»)."
     }
@@ -1477,6 +1538,7 @@
   },
   "Select": {
    "name": "Select",
+   "since": "1.0.0",
    "description": "Desplegable para elegir una opción de una lista larga o que cambia.",
    "useWhen": [
     "Elegir una opción entre muchas, o entre una lista que crece: un ejercicio de la biblioteca.",
@@ -1490,28 +1552,33 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Texto visible que nombra el campo. Obligatorio: un campo sin etiqueta no es accesible."
     },
     {
      "name": "options",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Las opciones, en el orden en que se muestran."
     },
     {
      "name": "placeholder",
+     "since": "1.0.0",
      "type": "string",
      "description": "Texto de la opción vacía inicial. Si no se pasa, no hay opción vacía."
     },
     {
      "name": "hint",
+     "since": "1.0.0",
      "type": "string",
      "description": "Ayuda breve bajo el campo."
     },
     {
      "name": "error",
+     "since": "1.0.0",
      "type": "string",
      "description": "Mensaje de error. Si existe, el campo se marca como inválido."
     }
@@ -1634,6 +1701,7 @@
   },
   "Sheet": {
    "name": "Sheet",
+   "since": "1.0.0",
    "description": "Hoja modal anclada abajo para un detalle o una tarea corta.",
    "useWhen": [
     "Mostrar el detalle de un elemento sin salir de la pantalla.",
@@ -1646,24 +1714,28 @@
    "props": [
     {
      "name": "open",
+     "since": "1.0.0",
      "type": "boolean",
      "required": true,
      "description": "La hoja está abierta."
     },
     {
      "name": "onClose",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Cuando la persona cierra la hoja: botón, tecla Escape o toque fuera."
     },
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Título visible. Obligatorio: es el nombre de la hoja para lectores de pantalla."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "required": true,
      "description": "El contenido de la hoja."
@@ -1740,6 +1812,7 @@
   },
   "StatCard": {
    "name": "StatCard",
+   "since": "1.0.0",
    "description": "Una cifra grande con la etiqueta que dice qué mide.",
    "useWhen": [
     "Mostrar un dato que se lee de un vistazo: sesiones del mes, volumen de la semana.",
@@ -1752,23 +1825,27 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Qué mide la cifra."
     },
     {
      "name": "value",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "La cifra, ya formateada."
     },
     {
      "name": "unit",
+     "since": "1.0.0",
      "type": "string",
      "description": "Unidad, junto a la cifra y más pequeña."
     },
     {
      "name": "variant",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "surface",
@@ -1779,6 +1856,7 @@
     },
     {
      "name": "series",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "primary",
@@ -1846,6 +1924,7 @@
   },
   "Tabs": {
    "name": "Tabs",
+   "since": "1.0.0",
    "description": "Cambia entre vistas del mismo contenido dentro de una pantalla.",
    "useWhen": [
     "Alternar entre dos, tres o cuatro vistas del mismo dato: semana, mes, año."
@@ -1858,30 +1937,35 @@
    "props": [
     {
      "name": "label",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Nombre del grupo de pestañas para lectores de pantalla."
     },
     {
      "name": "tabs",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Las pestañas, en orden. Entre dos y cuatro."
     },
     {
      "name": "value",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Valor de la pestaña activa."
     },
     {
      "name": "onChange",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al elegir una pestaña. `event.detail` es su valor."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "description": "Opcional: el contenido de la pestaña activa."
     }
@@ -1964,6 +2048,7 @@
   },
   "WeekStrip": {
    "name": "WeekStrip",
+   "since": "1.0.0",
    "description": "Los siete días de la semana en curso, con una marca en los que tuvieron sesión.",
    "useWhen": [
     "El resumen de la semana en curso, dentro de la tarjeta destacada de inicio."
@@ -1975,6 +2060,7 @@
    "props": [
     {
      "name": "days",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Los siete días de la semana, de lunes a domingo."
@@ -2040,6 +2126,7 @@
  "patterns": {
   "ConfirmSheet": {
    "name": "ConfirmSheet",
+   "since": "1.0.0",
    "description": "Pedir confirmación antes de una acción que no se puede deshacer, como borrar.",
    "useWhen": [
     "Borrar algo que no se puede recuperar: una sesión, un ejercicio, un día tipo.",
@@ -2053,42 +2140,49 @@
    "props": [
     {
      "name": "open",
+     "since": "1.0.0",
      "type": "boolean",
      "required": true,
      "description": "La hoja está abierta."
     },
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Qué se va a hacer, como pregunta: «¿Borrar esta sesión?»."
     },
     {
      "name": "description",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Una frase con lo que se pierde."
     },
     {
      "name": "confirmLabel",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Texto del botón que confirma: el verbo de la acción («Borrar sesión»)."
     },
     {
      "name": "onConfirm",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al confirmar."
     },
     {
      "name": "onCancel",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al cancelar o al cerrar la hoja."
     },
     {
      "name": "loading",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "La confirmación está en curso: bloquea los botones."
@@ -2128,6 +2222,7 @@
   },
   "EmptyState": {
    "name": "EmptyState",
+   "since": "1.0.0",
    "description": "Lo que se ve cuando una lista o una sección todavía no tiene contenido.",
    "useWhen": [
     "Una lista, un historial o una sección no tienen nada que mostrar todavía.",
@@ -2140,23 +2235,27 @@
    "props": [
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Qué habrá aquí. En neutro: nunca como un fallo de la persona."
     },
     {
      "name": "description",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Una frase que dice cómo empezar."
     },
     {
      "name": "actionLabel",
+     "since": "1.0.0",
      "type": "string",
      "description": "Texto del botón. Si no se pasa, no hay acción."
     },
     {
      "name": "onAction",
+     "since": "1.0.0",
      "type": "function",
      "description": "Al pulsar el botón."
     }
@@ -2191,6 +2290,7 @@
   },
   "FormLayout": {
    "name": "FormLayout",
+   "since": "1.0.0",
    "description": "Un formulario corto: título, campos en columna y las acciones al final.",
    "useWhen": [
     "Crear o editar algo con pocos campos: un ejercicio, un tipo de día.",
@@ -2203,40 +2303,47 @@
    "props": [
     {
      "name": "title",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Título del formulario. Dice qué se está creando o editando."
     },
     {
      "name": "children",
+     "since": "1.0.0",
      "type": "node",
      "required": true,
      "description": "Los campos, en el orden en que se rellenan."
     },
     {
      "name": "submitLabel",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "Texto del botón principal: un verbo que dice qué pasa."
     },
     {
      "name": "onSubmit",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al enviar el formulario, con el botón o con la tecla Intro."
     },
     {
      "name": "cancelLabel",
+     "since": "1.0.0",
      "type": "string",
      "description": "Texto del botón para salir sin guardar. Si no se pasa, no hay botón."
     },
     {
      "name": "onCancel",
+     "since": "1.0.0",
      "type": "function",
      "description": "Al pulsar el botón de cancelar."
     },
     {
      "name": "submitting",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "El envío está en curso: bloquea el botón principal."
@@ -2276,6 +2383,7 @@
   },
   "ScreenState": {
    "name": "ScreenState",
+   "since": "1.0.0",
    "description": "Lo que se ve mientras una pantalla carga sus datos o cuando no han podido llegar.",
    "useWhen": [
     "loading: la pantalla espera los datos y todavía no tiene nada que enseñar.",
@@ -2289,6 +2397,7 @@
    "props": [
     {
      "name": "state",
+     "since": "1.0.0",
      "type": "enum",
      "values": [
       "loading",
@@ -2299,11 +2408,13 @@
     },
     {
      "name": "message",
+     "since": "1.0.0",
      "type": "string",
      "description": "Qué ha pasado y qué hacer, en una frase. Solo en `error`."
     },
     {
      "name": "onRetry",
+     "since": "1.0.0",
      "type": "function",
      "description": "Al pulsar Reintentar. Si nadie lo escucha, el error no ofrece reintento."
     }
@@ -2336,6 +2447,7 @@
   },
   "SessionLog": {
    "name": "SessionLog",
+   "since": "1.0.0",
    "description": "Registrar una sesión de entrenamiento: elegir el tipo de día, marcar los ejercicios y guardar.",
    "useWhen": [
     "La persona registra la sesión que acaba de hacer o que está haciendo."
@@ -2347,42 +2459,49 @@
    "props": [
     {
      "name": "dayTypes",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Los tipos de día entre los que elegir, en orden."
     },
     {
      "name": "dayType",
+     "since": "1.0.0",
      "type": "string",
      "required": true,
      "description": "El tipo de día elegido."
     },
     {
      "name": "onDayTypeChange",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al pulsar un tipo de día. `event.detail` es el tipo."
     },
     {
      "name": "exercises",
+     "since": "1.0.0",
      "type": "array",
      "required": true,
      "description": "Los ejercicios del día elegido."
     },
     {
      "name": "onExerciseChange",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al marcar o desmarcar un ejercicio. `event.detail` es `{ id, completed }`."
     },
     {
      "name": "onSave",
+     "since": "1.0.0",
      "type": "function",
      "required": true,
      "description": "Al guardar la sesión."
     },
     {
      "name": "saving",
+     "since": "1.0.0",
      "type": "boolean",
      "default": false,
      "description": "El guardado está en curso."

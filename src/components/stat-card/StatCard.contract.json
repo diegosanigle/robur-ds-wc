@@ -1,5 +1,6 @@
 {
   "name": "StatCard",
+  "since": "1.0.0",
   "description": "Una cifra grande con la etiqueta que dice qué mide.",
   "useWhen": [
     "Mostrar un dato que se lee de un vistazo: sesiones del mes, volumen de la semana.",
@@ -10,17 +11,19 @@
     "Para comparar valores en el tiempo: usa un gráfico."
   ],
   "props": [
-    { "name": "label", "type": "string", "required": true },
-    { "name": "value", "type": "string", "required": true },
-    { "name": "unit", "type": "string" },
+    { "name": "label", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "value", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "unit", "since": "1.0.0", "type": "string" },
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["surface", "inverse"],
       "default": "surface"
     },
     {
       "name": "series",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["primary", "secondary"],
       "default": "primary"

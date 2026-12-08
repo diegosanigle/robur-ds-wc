@@ -1,5 +1,6 @@
 {
   "name": "Sheet",
+  "since": "1.0.0",
   "description": "Hoja modal anclada abajo para un detalle o una tarea corta.",
   "useWhen": [
     "Mostrar el detalle de un elemento sin salir de la pantalla.",
@@ -10,10 +11,10 @@
     "Para un mensaje que no pide respuesta: no interrumpas con un modal."
   ],
   "props": [
-    { "name": "open", "type": "boolean", "required": true },
-    { "name": "onClose", "type": "function", "required": true },
-    { "name": "title", "type": "string", "required": true },
-    { "name": "children", "type": "node", "required": true }
+    { "name": "open", "since": "1.0.0", "type": "boolean", "required": true },
+    { "name": "onClose", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "children", "since": "1.0.0", "type": "node", "required": true }
   ],
   "states": ["closed", "open"],
   "tokens": [

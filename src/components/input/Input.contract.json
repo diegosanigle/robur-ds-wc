@@ -1,5 +1,6 @@
 {
   "name": "Input",
+  "since": "1.0.0",
   "description": "Campo de una línea para escribir texto o una cifra.",
   "useWhen": [
     "La persona escribe un dato corto: un nombre, una nota, una cifra.",
@@ -7,10 +8,10 @@
   ],
   "avoidWhen": ["Para elegir entre pocas opciones conocidas: usa Chip.", "Para marcar algo como hecho: usa Checkbox."],
   "props": [
-    { "name": "label", "type": "string", "required": true },
-    { "name": "hint", "type": "string" },
-    { "name": "error", "type": "string" },
-    { "name": "numeric", "type": "boolean", "default": false }
+    { "name": "label", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "hint", "since": "1.0.0", "type": "string" },
+    { "name": "error", "since": "1.0.0", "type": "string" },
+    { "name": "numeric", "since": "1.0.0", "type": "boolean", "default": false }
   ],
   "extends": "input",
   "states": ["default", "focus", "error", "disabled"],

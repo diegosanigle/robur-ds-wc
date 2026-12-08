@@ -1,5 +1,6 @@
 {
   "name": "LineChart",
+  "since": "1.0.0",
   "description": "Gráfica de línea en una tarjeta: cómo cambia una cifra registro a registro.",
   "useWhen": [
     "Seguir una cifra en el tiempo, registro a registro: el peso levantado en un ejercicio.",
@@ -10,16 +11,18 @@
     "Para una sola cifra: usa StatCard."
   ],
   "props": [
-    { "name": "title", "type": "string", "required": true },
-    { "name": "data", "type": "array", "required": true },
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "data", "since": "1.0.0", "type": "array", "required": true },
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["surface", "inverse"],
       "default": "surface"
     },
     {
       "name": "series",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["primary", "secondary"],
       "default": "primary"

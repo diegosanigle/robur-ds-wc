@@ -1,5 +1,6 @@
 {
   "name": "Tabs",
+  "since": "1.0.0",
   "description": "Cambia entre vistas del mismo contenido dentro de una pantalla.",
   "useWhen": ["Alternar entre dos, tres o cuatro vistas del mismo dato: semana, mes, año."],
   "avoidWhen": [
@@ -8,11 +9,11 @@
     "Con más de cuatro opciones."
   ],
   "props": [
-    { "name": "label", "type": "string", "required": true },
-    { "name": "tabs", "type": "array", "required": true },
-    { "name": "value", "type": "string", "required": true },
-    { "name": "onChange", "type": "function", "required": true },
-    { "name": "children", "type": "node" }
+    { "name": "label", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "tabs", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "value", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "onChange", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "children", "since": "1.0.0", "type": "node" }
   ],
   "states": ["default", "selected", "pressed", "focus"],
   "tokens": [

@@ -1,12 +1,13 @@
 {
   "name": "BottomNav",
+  "since": "1.0.0",
   "description": "Navegación principal entre las secciones de la app.",
   "useWhen": ["Moverse entre las secciones de primer nivel de la app."],
   "avoidWhen": ["Para cambiar de vista dentro de una sección: usa Tabs.", "Para acciones: usa Button."],
   "props": [
-    { "name": "label", "type": "string", "default": "Principal" },
-    { "name": "items", "type": "array", "required": true },
-    { "name": "value", "type": "string", "required": true }
+    { "name": "label", "since": "1.0.0", "type": "string", "default": "Principal" },
+    { "name": "items", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "value", "since": "1.0.0", "type": "string", "required": true }
   ],
   "states": ["default", "current", "pressed", "focus"],
   "tokens": [

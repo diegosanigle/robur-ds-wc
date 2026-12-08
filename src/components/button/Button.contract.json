@@ -1,5 +1,6 @@
 {
   "name": "Button",
+  "since": "1.0.0",
   "description": "Lanza una acción: guardar, cancelar, borrar.",
   "useWhen": [
     "La persona ejecuta una acción en la pantalla actual.",
@@ -12,13 +13,14 @@
   "props": [
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["primary", "secondary", "danger", "text"],
       "default": "primary"
     },
-    { "name": "fullWidth", "type": "boolean", "default": false },
-    { "name": "loading", "type": "boolean", "default": false },
-    { "name": "children", "type": "node", "required": true }
+    { "name": "fullWidth", "since": "1.0.0", "type": "boolean", "default": false },
+    { "name": "loading", "since": "1.0.0", "type": "boolean", "default": false },
+    { "name": "children", "since": "1.0.0", "type": "node", "required": true }
   ],
   "extends": "button",
   "states": ["default", "pressed", "focus", "disabled", "loading"],

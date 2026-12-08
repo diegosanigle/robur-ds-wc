@@ -1,5 +1,6 @@
 {
   "name": "ScreenState",
+  "since": "1.0.0",
   "description": "Lo que se ve mientras una pantalla carga sus datos o cuando no han podido llegar.",
   "useWhen": [
     "loading: la pantalla espera los datos y todavía no tiene nada que enseñar.",
@@ -13,12 +14,13 @@
   "props": [
     {
       "name": "state",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["loading", "error"],
       "required": true
     },
-    { "name": "message", "type": "string" },
-    { "name": "onRetry", "type": "function" }
+    { "name": "message", "since": "1.0.0", "type": "string" },
+    { "name": "onRetry", "since": "1.0.0", "type": "function" }
   ],
   "components": ["Button"],
   "rules": [

@@ -24,6 +24,8 @@ const NEUTRAL = {
 }
 // Atributos que valen en cualquier etiqueta y que no son props de la pieza.
 const HOST = /^(class|id|slot|part|role|hidden|tabindex|lang|dir|inert|aria-[\w-]+|data-[\w-]+)$/
+/** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
+const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
 const NAMED = /(?<![\w-])(aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgray|darkgreen|darkgrey|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategray|darkturquoise|darkviolet|deeppink|deepskyblue|dimgray|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgray|lightgreen|lightgrey|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategray|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?![\w-])/i
 
@@ -170,6 +172,7 @@ export function validate(source, data, { level = 'screen' } = {}) {
       continue
     }
     const name = piece.name
+    if (piece.deprecated) add('deprecated-component', 'warning', `${name} está obsoleto.${obsolete(piece.deprecated)}`, tag.index)
     const given = new Set()
     const propsList = piece.props.filter((p) => p.type !== 'function' && p.name !== 'children').map((p) => `${p.name}${piece.attributes[p.name] && piece.attributes[p.name] !== p.name ? ` (${piece.attributes[p.name]})` : ''}`).join(', ')
     for (const { raw, value, dynamic } of attributes(tag.attributes)) {
@@ -191,6 +194,8 @@ export function validate(source, data, { level = 'screen' } = {}) {
         if (prop.type === 'enum' && value !== undefined && !dynamic && prefix !== '.' && !prop.values.includes(value)) {
           add('invalid-value', 'error', `${name}: ${bare}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, tag.index)
         }
+        if (prop.deprecated) add('deprecated-prop', 'warning', `${name}: la prop "${prop.name}" está obsoleta.${obsolete(prop.deprecated)}`, tag.index)
+        if (value !== undefined && prop.deprecatedValues?.[value]) add('deprecated-value', 'warning', `${name}: ${bare}="${value}" está obsoleto.${obsolete(prop.deprecatedValues[value])}`, tag.index)
         continue
       }
       if (HOST.test(bare) || (prefix === '.' && piece.native.some((n) => n.name === bare))) continue

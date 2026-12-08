@@ -1,5 +1,6 @@
 {
   "name": "Chip",
+  "since": "1.0.0",
   "description": "Opción compacta que se puede seleccionar.",
   "useWhen": [
     "Elegir una opción entre pocas, a la vista: el tipo de día de una sesión.",
@@ -9,12 +10,13 @@
   "props": [
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["default", "accent"],
       "default": "default"
     },
-    { "name": "selected", "type": "boolean", "default": false },
-    { "name": "children", "type": "node", "required": true }
+    { "name": "selected", "since": "1.0.0", "type": "boolean", "default": false },
+    { "name": "children", "since": "1.0.0", "type": "node", "required": true }
   ],
   "extends": "button",
   "states": ["default", "selected", "pressed", "focus", "disabled"],

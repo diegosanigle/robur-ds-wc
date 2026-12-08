@@ -1,12 +1,13 @@
 {
   "name": "WeekStrip",
+  "since": "1.0.0",
   "description": "Los siete días de la semana en curso, con una marca en los que tuvieron sesión.",
   "useWhen": ["El resumen de la semana en curso, dentro de la tarjeta destacada de inicio."],
   "avoidWhen": [
     "Para semanas pasadas o el año entero: usa HeatmapYear.",
     "Para contar sesiones: el número va en texto al lado, nunca como «X de 7»."
   ],
-  "props": [{ "name": "days", "type": "array", "required": true }],
+  "props": [{ "name": "days", "since": "1.0.0", "type": "array", "required": true }],
   "states": ["default"],
   "tokens": [
     "color.data.1",

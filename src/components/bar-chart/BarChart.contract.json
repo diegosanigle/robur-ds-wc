@@ -1,5 +1,6 @@
 {
   "name": "BarChart",
+  "since": "1.0.0",
   "description": "Gráfica de barras en una tarjeta: una cifra por periodo, con su valor encima.",
   "useWhen": [
     "Comparar una cifra entre periodos seguidos: el volumen de las últimas doce semanas.",
@@ -11,16 +12,18 @@
     "Para el año entero por semanas: usa HeatmapYear."
   ],
   "props": [
-    { "name": "title", "type": "string", "required": true },
-    { "name": "data", "type": "array", "required": true },
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "data", "since": "1.0.0", "type": "array", "required": true },
     {
       "name": "variant",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["surface", "inverse"],
       "default": "surface"
     },
     {
       "name": "series",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["primary", "secondary"],
       "default": "primary"

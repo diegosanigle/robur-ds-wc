@@ -1,5 +1,6 @@
 {
   "name": "ConfirmSheet",
+  "since": "1.0.0",
   "description": "Pedir confirmación antes de una acción que no se puede deshacer, como borrar.",
   "useWhen": [
     "Borrar algo que no se puede recuperar: una sesión, un ejercicio, un día tipo.",
@@ -11,13 +12,13 @@
     "Nunca uses window.confirm: no sigue el sistema ni se puede probar."
   ],
   "props": [
-    { "name": "open", "type": "boolean", "required": true },
-    { "name": "title", "type": "string", "required": true },
-    { "name": "description", "type": "string", "required": true },
-    { "name": "confirmLabel", "type": "string", "required": true },
-    { "name": "onConfirm", "type": "function", "required": true },
-    { "name": "onCancel", "type": "function", "required": true },
-    { "name": "loading", "type": "boolean", "default": false }
+    { "name": "open", "since": "1.0.0", "type": "boolean", "required": true },
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "description", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "confirmLabel", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "onConfirm", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "onCancel", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "loading", "since": "1.0.0", "type": "boolean", "default": false }
   ],
   "components": ["Sheet", "Button"],
   "rules": [

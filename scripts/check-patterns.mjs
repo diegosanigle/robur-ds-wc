@@ -1,8 +1,11 @@
 // Comprueba los patrones: que solo combinan componentes del sistema y que su contrato dice la verdad.
 // Uso: node scripts/check-patterns.mjs (después de npm run cem)
 import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { cssOf, cssProblems } from './lib/css.mjs'
+import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
+import { root } from './lib/tokens.mjs'
 import { declarationOf, propsFromCode } from './lib/wc-meta.mjs'
 
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'components', 'rules', 'accessibility']
@@ -11,6 +14,7 @@ const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
 // Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
 const SURFACE = /(?<![\w-])(background|border|box-shadow|outline)[\w-]*\s*:/
 const errors = []
+const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
 const patterns = pieces('patterns')
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())
 
@@ -27,6 +31,7 @@ for (const { name, slug, file } of patterns) {
 
   for (const key of REQUIRED) if (!(key in contract)) fail(`al contrato le falta "${key}"`)
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
+  for (const message of checkLifecycle(contract, 'pattern', VERSION)) errors.push(message)
   if (!code.includes(`export class Robur${name} `)) fail(`la clase no se llama Robur${name}`)
   if (!code.includes(`@customElement('${tag}')`)) fail(`la etiqueta no es ${tag}`)
 

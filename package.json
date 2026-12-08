@@ -1,13 +1,13 @@
 {
   "name": "robur-ds",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "npm run storybook",
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-lifecycle.mjs",
     "cem": "cem analyze --config custom-elements-manifest.config.mjs",
-    "check": "node scripts/build-tokens.mjs && npm run cem && node scripts/build-catalog.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs",
+    "check": "npm run test:scripts && node scripts/build-tokens.mjs && npm run cem && node scripts/build-catalog.mjs && node scripts/build-lifecycle.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs && node scripts/check-version.mjs",
     "build": "npm run tokens && npm run cem && tsc && vite build",
     "storybook": "npm run tokens && npm run cem && storybook dev -p 6009",
     "build-storybook": "npm run tokens && npm run cem && storybook build",
@@ -22,7 +22,10 @@
     "mcp": "node scripts/check-mcp.mjs",
     "mcp:remote": "node scripts/check-mcp-remote.mjs",
     "evals": "node evals/run.mjs",
-    "metrics": "npm run cem && node scripts/metrics.mjs"
+    "metrics": "npm run cem && node scripts/metrics.mjs",
+    "test:scripts": "node --test 'scripts/lib/*.test.mjs' 'mcp/*.test.mjs'",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -30,6 +33,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@figma/code-connect": "^2.1.0",
     "@storybook/addon-a11y": "^10.6.7",

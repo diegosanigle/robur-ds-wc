@@ -1,5 +1,6 @@
 {
   "name": "Icon",
+  "since": "1.0.0",
   "description": "Un icono del juego cerrado de Robur, de trazo y del color del texto.",
   "useWhen": [
     "Acompañar un texto que ya dice lo mismo: una sección de BottomNav, un botón de añadir.",
@@ -12,17 +13,19 @@
   "props": [
     {
       "name": "name",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["home", "dumbbell", "list-checks", "line-chart", "settings", "check", "chevron-right", "chevron-down", "plus"],
       "required": true
     },
     {
       "name": "size",
+      "since": "1.0.0",
       "type": "enum",
       "values": ["sm", "md", "lg"],
       "default": "md"
     },
-    { "name": "label", "type": "string" }
+    { "name": "label", "since": "1.0.0", "type": "string" }
   ],
   "states": ["default"],
   "tokens": [],

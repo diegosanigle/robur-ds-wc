@@ -1,5 +1,6 @@
 {
   "name": "EmptyState",
+  "since": "1.0.0",
   "description": "Lo que se ve cuando una lista o una sección todavía no tiene contenido.",
   "useWhen": [
     "Una lista, un historial o una sección no tienen nada que mostrar todavía.",
@@ -10,10 +11,10 @@
     "Para una semana sin sesiones en el heatmap: usa HeatmapCell con sessions a 0."
   ],
   "props": [
-    { "name": "title", "type": "string", "required": true },
-    { "name": "description", "type": "string", "required": true },
-    { "name": "actionLabel", "type": "string" },
-    { "name": "onAction", "type": "function" }
+    { "name": "title", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "description", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "actionLabel", "since": "1.0.0", "type": "string" },
+    { "name": "onAction", "since": "1.0.0", "type": "function" }
   ],
   "components": ["Button"],
   "rules": [

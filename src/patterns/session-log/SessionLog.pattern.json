@@ -1,5 +1,6 @@
 {
   "name": "SessionLog",
+  "since": "1.0.0",
   "description": "Registrar una sesión de entrenamiento: elegir el tipo de día, marcar los ejercicios y guardar.",
   "useWhen": [
     "La persona registra la sesión que acaba de hacer o que está haciendo."
@@ -9,13 +10,13 @@
     "Para crear o editar un ejercicio del plan: usa FormLayout."
   ],
   "props": [
-    { "name": "dayTypes", "type": "array", "required": true },
-    { "name": "dayType", "type": "string", "required": true },
-    { "name": "onDayTypeChange", "type": "function", "required": true },
-    { "name": "exercises", "type": "array", "required": true },
-    { "name": "onExerciseChange", "type": "function", "required": true },
-    { "name": "onSave", "type": "function", "required": true },
-    { "name": "saving", "type": "boolean", "default": false }
+    { "name": "dayTypes", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "dayType", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "onDayTypeChange", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "exercises", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "onExerciseChange", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "onSave", "since": "1.0.0", "type": "function", "required": true },
+    { "name": "saving", "since": "1.0.0", "type": "boolean", "default": false }
   ],
   "components": ["Button", "Chip", "ExerciseRow"],
   "rules": [

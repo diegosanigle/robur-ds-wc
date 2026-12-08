@@ -1,5 +1,6 @@
 {
   "name": "Select",
+  "since": "1.0.0",
   "description": "Desplegable para elegir una opción de una lista larga o que cambia.",
   "useWhen": [
     "Elegir una opción entre muchas, o entre una lista que crece: un ejercicio de la biblioteca.",
@@ -11,11 +12,11 @@
     "Para escribir un dato libre: usa Input."
   ],
   "props": [
-    { "name": "label", "type": "string", "required": true },
-    { "name": "options", "type": "array", "required": true },
-    { "name": "placeholder", "type": "string" },
-    { "name": "hint", "type": "string" },
-    { "name": "error", "type": "string" }
+    { "name": "label", "since": "1.0.0", "type": "string", "required": true },
+    { "name": "options", "since": "1.0.0", "type": "array", "required": true },
+    { "name": "placeholder", "since": "1.0.0", "type": "string" },
+    { "name": "hint", "since": "1.0.0", "type": "string" },
+    { "name": "error", "since": "1.0.0", "type": "string" }
   ],
   "extends": "select",
   "states": ["default", "focus", "error", "disabled"],

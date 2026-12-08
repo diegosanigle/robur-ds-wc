@@ -6,16 +6,28 @@ import { z } from 'zod'
 import { format, validate } from '../scripts/lib/validate.mjs'
 
 const data = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'))
+/** La versión del paquete: el MCP dice de qué versión son los contratos que sirve. */
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
 const pieces = { ...data.patterns, ...data.components }
 const names = Object.keys(pieces).join(', ')
 
+/** Una línea del catálogo, con la etiqueta de la pieza; lo obsoleto lleva su sustituto. */
+export const catalogLine = (p) =>
+  `- ${p.name}${p.tag ? ` (<${p.tag}>)` : ''}: ${p.description}${p.deprecated ? (p.deprecated.replacement ? ` (obsoleto: usa ${p.deprecated.replacement})` : ' (obsoleto)') : ''}`
+
+/** El contrato de una pieza; si está obsoleta, el aviso va lo primero. */
+export const componentAnswer = (p) =>
+  p.deprecated
+    ? { aviso: `Obsoleto.${p.deprecated.replacement ? ` Usa ${p.deprecated.replacement} en su lugar.` : ''} Desaparece en la ${p.deprecated.removeIn}. ${p.deprecated.reason}`, ...p }
+    : p
+
 export function createServer() {
   const server = new McpServer(
-    { name: 'robur-ds', version: '1.0.0' },
+    { name: 'robur-ds', version: VERSION },
     {
       instructions:
-        'Design System de Robur, en Web Components (Lit). Cada pieza es una etiqueta <robur-*>. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una variable CSS; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes.',
+        'Design System de Robur, en Web Components (Lit). Cada pieza es una etiqueta <robur-*>. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una variable CSS; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes. No uses nada marcado como obsoleto: usa su sustituto.',
     },
   )
 
@@ -31,9 +43,9 @@ export function createServer() {
           '# Robur DS',
           'Si algo no está aquí, no existe: no lo inventes, proponlo.',
           '## Patrones (míralos primero)',
-          ...Object.values(data.patterns).map((p) => `- ${p.name} (<${p.tag}>): ${p.description}`),
+          ...Object.values(data.patterns).map(catalogLine),
           '## Componentes',
-          ...Object.values(data.components).map((c) => `- ${c.name} (<${c.tag}>): ${c.description}`),
+          ...Object.values(data.components).map(catalogLine),
           '## Reglas que valen siempre',
           ...data.rules.map((r) => `- ${r}`),
           '## Textos de la interfaz',
@@ -49,7 +61,7 @@ export function createServer() {
       description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad, su etiqueta y un ejemplo en HTML de Lit. En HTML, cada prop se escribe con el atributo que dice attributes (fullWidth es full-width); las que no tienen atributo (listas) se pasan como propiedad: .items=${…}. Una prop función como onCompletedChange es el evento que dice events (completed-change), que se escucha con @completed-change y trae el dato en event.detail. children es lo que va entre las etiquetas. Llámala para cada pieza antes de usarla.',
       inputSchema: { name: z.string().describe('Nombre exacto de la pieza, como aparece en el catálogo: Button, FormLayout…') },
     },
-    async ({ name }) => (pieces[name] ? text(pieces[name]) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
+    async ({ name }) => (pieces[name] ? text(componentAnswer(pieces[name])) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
   )
 
   server.registerTool(
