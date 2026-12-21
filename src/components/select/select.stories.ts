@@ -52,3 +52,15 @@ export const Interaccion: Story = {
     await expect(canvasElement.querySelector('robur-select')!.value).toBe('remo')
   },
 }
+
+/** Sin ratón: recibe el foco, y cerrar la lista con Escape no cambia lo elegido. Las opciones las abre la lista del sistema. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const select = inside(canvasElement, 'robur-select').getByRole('combobox', { name: 'Ejercicio' })
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    select.focus()
+    await userEvent.selectOptions(select, 'remo')
+    await userEvent.keyboard('{Escape}')
+    await expect(select).toHaveValue('remo')
+  },
+}

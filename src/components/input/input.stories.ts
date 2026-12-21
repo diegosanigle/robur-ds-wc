@@ -52,3 +52,14 @@ export const Interaccion: Story = {
     await expect(host.value).toBe('Sentadilla')
   },
 }
+
+/** Sin ratón: con el foco en el campo, se escribe con el teclado. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const input = inside(canvasElement, 'robur-input').getByLabelText('Nombre del ejercicio')
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    input.focus()
+    await userEvent.keyboard('Remo')
+    await expect(input).toHaveValue('Remo')
+  },
+}

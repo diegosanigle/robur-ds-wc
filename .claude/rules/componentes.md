@@ -45,6 +45,9 @@ paths:
   dentro que no es de la API se detiene al recibirlo.
 - Cada variante y cada estado tienen su story. Los componentes interactivos tienen además una
   story `Interaccion` que usa el componente como lo haría una persona y comprueba el resultado.
+- Un componente con foco, o que se cierra con Escape, tiene una story `Teclado` que lo usa sin
+  ratón, con el foco puesto a mano (`userEvent.tab()` no entra en el Shadow DOM) y `userEvent.keyboard()`. Un estado sin story propia (la sección actual siempre está) lo declara la
+  story que lo enseña: `parameters: { states: ['current'] }`. `npm run check` lo comprueba.
   Los tests entran en el Shadow DOM con `inside()` de `src/stories/shadow.ts`.
 - Antes de programar un comportamiento, usa el que ya da el navegador: `<dialog>`, `<input>`,
   `<button>`, `<nav>`.

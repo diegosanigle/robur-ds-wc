@@ -29,6 +29,7 @@ export const Open: Story = {}
 
 /** Comprueba el ciclo completo: se abre desde un botón, se cierra y el foco vuelve al botón que la abrió. */
 export const Interaccion: Story = {
+  parameters: { states: ['closed', 'open'] },
   args: { open: false },
   render: (args) => html`
     <robur-button @click=${(event: Event) => ((event.currentTarget as HTMLElement).nextElementSibling as RoburSheet).open = true}>Ver semana</robur-button>
@@ -43,6 +44,26 @@ export const Interaccion: Story = {
     await userEvent.click(sheet.getByRole('button', { name: 'Cerrar' }))
     await waitFor(() => expect(dialog).not.toBeVisible())
     // El foco vuelve a <robur-button>: desde fuera del Shadow DOM, el foco está en la etiqueta.
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+/** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
+export const Teclado: Story = {
+  args: Interaccion.args,
+  render: Interaccion.render,
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector('robur-button')!
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    inside(canvasElement, 'robur-button').getByRole('button', { name: 'Ver semana' }).focus()
+    await userEvent.keyboard('{Enter}')
+    const host = canvasElement.querySelector('robur-sheet')!
+    const sheet = inside(canvasElement, 'robur-sheet')
+    const dialog = sheet.getByRole('dialog', { name: 'Semana 14' })
+    await waitFor(() => expect(dialog).toBeVisible())
+    await waitFor(() => expect(host.shadowRoot!.activeElement).toBe(sheet.getByRole('button', { name: 'Cerrar' })))
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(dialog).not.toBeVisible())
     await expect(trigger).toHaveFocus()
   },
 }

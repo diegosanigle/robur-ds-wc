@@ -17,7 +17,7 @@ cero es un dato, no un error.
 
 - `npm run storybook` — Storybook en local (puerto 6009)
 - `npm run cem` — genera `custom-elements.json`, la descripción de cada etiqueta que leen Storybook y las comprobaciones
-- `npm run check` — genera tokens, manifiesto, catálogo, ficheros de Code Connect y specs, y comprueba contraste, contratos, patrones, paridad con Figma, Code Connect y specs de Figma
+- `npm run check` — genera tokens, manifiesto, catálogo, ficheros de Code Connect y specs, y comprueba contraste, contratos, patrones, stories (variantes, estados y teclado), documentación (secciones y enlaces), paridad con Figma, Code Connect y specs de Figma
 - `npm run figma:connect` — publica Code Connect en Figma (necesita un plan de pago y `FIGMA_ACCESS_TOKEN`)
 - `npm run figma:specs` — las specs de comportamiento, listas para escribirlas en Figma (`/sincronizar-figma`)
 - `npm test` — `check` + tests de las stories (interacción y accesibilidad)

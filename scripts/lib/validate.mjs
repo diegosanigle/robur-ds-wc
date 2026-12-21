@@ -7,6 +7,7 @@
 // nombre, medidas a mano, variables que no son del sistema) y las etiquetas robur-* con sus
 // atributos, propiedades (.prop) y eventos (@evento).
 import { numberFormatIssues } from './numbers.mjs'
+import { colorHint, pixels, stepHint } from './suggest.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
 // Clases que en otros sistemas pintan (Tailwind): aquí no existen. Una pieza o var(--…) en su lugar.
@@ -24,6 +25,28 @@ const NEUTRAL = {
 }
 // Atributos que valen en cualquier etiqueta y que no son props de la pieza.
 const HOST = /^(class|id|slot|part|role|hidden|tabindex|lang|dir|inert|aria-[\w-]+|data-[\w-]+)$/
+// De qué uso es un color a mano, por la propiedad que lo lleva: color, background, border.
+const GROUPS = [
+  [/background(?:-color)?\s*:\s*[^;{}]*$/, 'bg'],
+  [/border(?:-[a-z]+)*\s*:\s*[^;{}]*$/, 'border'],
+  [/(?<![\w-])color\s*:\s*[^;{}]*$/, 'text'],
+]
+const groupAt = (code, index) => GROUPS.find(([re]) => re.test(code.slice(Math.max(0, index - 60), index)))?.[1]
+
+// Propiedades de medida: su valor a mano tiene un paso equivalente en la escala.
+const SPACING = /^(padding|margin)(-[a-z-]+)?$|^(gap|row-gap|column-gap|width|height|min-width|max-width|min-height|max-height|top|right|bottom|left|inset)$/
+function scaleHint(property, px, data) {
+  if (px === undefined || !data.scale) return ''
+  if (SPACING.test(property)) {
+    const unit = data.scale.spacing
+    const half = Math.round((Math.abs(px) / unit) * 2) / 2
+    return stepHint(Math.abs(px), [Math.floor(half), Math.ceil(half), half].map((n) => ({ name: `calc(var(--spacing) * ${n})`, px: n * unit })))
+  }
+  if (/radius$/.test(property)) return stepHint(px, Object.entries(data.scale.radii).map(([name, value]) => ({ name: `var(${name})`, px: value })))
+  if (property === 'font-size') return stepHint(px, data.textStyles.map((t) => ({ name: `var(${t.variable})`, px: parseFloat(t.size) })))
+  return ''
+}
+
 /** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
 const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
@@ -109,7 +132,10 @@ export function validate(source, data, { level = 'screen' } = {}) {
 
   // 1. CSS: lo que hay dentro de css`…` y de <style>…</style>.
   const blocks = [...code.matchAll(/\bcss`([^`]*)`|<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => ({ text: m[1] ?? m[2], offset: m.index + m[0].indexOf(m[1] ?? m[2]) }))
-  for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) add('no-hex', 'error', `Color a mano ${m[0]}: usa la variable de un token (get_tokens).`, m.index)
+  // El mensaje propone el token más cercano; si no hay ninguno parecido, pide proponerlo.
+  for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    add('no-hex', 'error', `Color a mano ${m[0]}: usa la variable de un token (get_tokens).${colorHint(m[0], data.tokens, groupAt(code, m.index))}`, m.index)
+  }
   for (const { text, offset } of blocks) {
     for (const d of text.matchAll(/(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+);/g)) {
       const [declaration, property, value] = d
@@ -123,7 +149,7 @@ export function validate(source, data, { level = 'screen' } = {}) {
       // Medidas a mano: solo valen los grosores de borde y de foco (hasta 3px) y el 0.
       const length = /(?<![\w.-])(\d*\.?\d+)(px|rem|em)\b/.exec(bare.replace(/calc\([^)]*\)/g, ''))
       if (length && !(length[2] === 'px' && Number(length[1]) <= 3)) {
-        add('no-arbitrary', 'error', `Valor a mano «${declaration.trim()}»: usa calc(var(--spacing) * N) o la variable de un token.`, at)
+        add('no-arbitrary', 'error', `Valor a mano «${declaration.trim()}»: usa calc(var(--spacing) * N) o la variable de un token.${scaleHint(property, pixels(length[0]), data)}`, at)
       }
     }
     for (const v of text.matchAll(/var\(\s*(--[\w-]+)/g)) {

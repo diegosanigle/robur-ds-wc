@@ -35,7 +35,7 @@ Trabaja en dos fases y **para entre una y otra**.
    los formularios y la caja de la etiqueta. Declara la etiqueta en `HTMLElementTagNameMap`.
 2. `<nombre>.stories.ts`: `component: 'robur-<nombre>'`, título `Componentes/<Nombre>`,
    `tags: ['autodocs']`, un `render` con una plantilla `html` de Lit, una story por variante y
-   por estado, y una story `Interaccion` si el componente es interactivo. Los tests entran en
+   por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use con el foco puesto a mano (`userEvent.tab()` no entra en el Shadow DOM) y `userEvent.keyboard()`; `check-stories` lo comprueba. Los tests entran en
    el Shadow DOM con `inside()` de `src/stories/shadow.ts`.
 3. `index.ts` y la exportación en `src/index.ts`.
 4. Añade el componente a `src/foundations/sampler.ts`, para que se pruebe en los dos temas.

@@ -44,3 +44,32 @@ test('sin nada obsoleto no hay avisos de obsoleto', () => {
   const issues = validate('<robur-button variant="primary">Guardar sesión</robur-button>', data())
   assert.equal(issues.filter((i) => i.rule.startsWith('deprecated-')).length, 0)
 })
+
+// Token sugerido: el validador propone, no decide.
+const real = () => JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
+const message = (code, rule) => validate(code, real()).find((i) => i.rule === rule)?.message ?? ''
+const style = (declarations) => `const styles = css\`:host { ${declarations} }\``
+
+test('un color a mano igual que un token propone su variable, según su uso', () => {
+  const d = real()
+  const secondary = d.tokens.find((t) => t.token === 'color.text.secondary').hex.light
+  assert.match(message(style(`color: ${secondary};`), 'no-hex'), /usa var\(--text-color-secondary\)/)
+  const surface = d.tokens.find((t) => t.token === 'color.bg.surface').hex.light
+  assert.match(message(style(`background: ${surface};`), 'no-hex'), /color\.bg\.surface/)
+})
+
+test('un color parecido sin ser igual propone el más cercano y pide decidir', () => {
+  // Un naranja algo más claro que bg-action: se nota la diferencia, pero es el más cercano.
+  assert.match(message(style('background: #d24a1a;'), 'no-hex'), /más cercano es color\.bg\.action.*decide/)
+})
+
+test('un color que no se parece a ningún token pide proponer uno, sin crearlo', () => {
+  assert.match(message(style('background: #ff00aa;'), 'no-hex'), /Ningún token se le parece: si hace falta uno nuevo, proponlo/)
+})
+
+test('una medida a mano propone el paso de la escala', () => {
+  assert.match(message(style('margin-top: 8px;'), 'no-arbitrary'), /Es calc\(var\(--spacing\) \* 2\) \(8 px\)/)
+  assert.match(message(style('padding: 13px;'), 'no-arbitrary'), /calc\(var\(--spacing\) \* 3\) \(12 px\), a 1 px/)
+  assert.match(message(style('border-radius: 15px;'), 'no-arbitrary'), /var\(--radius-md\) \(16 px\)/)
+  assert.match(message(style('font-size: 15px;'), 'no-arbitrary'), /var\(--text-title\) o var\(--text-body\) \(16 px\)/)
+})

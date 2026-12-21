@@ -38,3 +38,16 @@ export const Interaccion: Story = {
     await expect(canvasElement.querySelector('robur-checkbox')!.checked).toBe(true)
   },
 }
+
+/** Sin ratón: con el foco en la casilla, Espacio la marca y la desmarca. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const checkbox = inside(canvasElement, 'robur-checkbox').getByRole('checkbox', { name: 'Flexiones' })
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    checkbox.focus()
+    await userEvent.keyboard(' ')
+    await expect(checkbox).toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(checkbox).not.toBeChecked()
+  },
+}

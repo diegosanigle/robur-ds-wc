@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
 import { shadowOf } from '../../stories/shadow'
 import type { RoburHeatmapCell } from './heatmap-cell'
 import './heatmap-cell'
@@ -47,5 +47,19 @@ export const Niveles: Story = {
     await expect(cell(11).getByRole('button', { name: 'Semana 11, 1 sesión' })).toBeVisible()
     await expect(cell(15).getByRole('button', { name: 'Semana 15, descanso' })).toBeVisible()
     await expect(cell(16).getByRole('button', { name: 'Semana 16, 2 sesiones, semana actual' })).toBeVisible()
+  },
+}
+
+/** Sin ratón: con el foco en la celda, Enter la pulsa. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector('robur-heatmap-cell')!
+    const cell = shadowOf(host).getByRole('button', { name: 'Semana 14, 3 sesiones' })
+    const onClick = fn()
+    host.addEventListener('click', onClick)
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    cell.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(onClick).toHaveBeenCalledOnce()
   },
 }

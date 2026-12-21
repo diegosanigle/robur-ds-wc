@@ -20,7 +20,7 @@ const work = mkdtempSync(join(tmpdir(), 'paquete-'))
 const [packed] = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', work], { cwd: root, encoding: 'utf8' }))
 const files = packed.files.map((f) => f.path)
 
-for (const required of [code, types, 'dist/tokens.css', 'mcp/server.mjs', 'mcp/tools.mjs', 'mcp/data.json', 'scripts/lib/validate.mjs', 'scripts/lib/numbers.mjs', 'README.md', 'CHANGELOG.md'])
+for (const required of [code, types, 'dist/tokens.css', 'mcp/server.mjs', 'mcp/tools.mjs', 'mcp/data.json', 'scripts/lib/validate.mjs', 'scripts/lib/numbers.mjs', 'scripts/lib/suggest.mjs', 'README.md', 'CHANGELOG.md'])
   expect(`el paquete lleva ${required}`, files.includes(required))
 // Web Components: el manifiesto de etiquetas, para editores y herramientas.
 if (pkg.customElements) expect(`el paquete lleva ${pkg.customElements}`, files.includes(pkg.customElements))

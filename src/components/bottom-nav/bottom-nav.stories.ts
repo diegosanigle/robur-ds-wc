@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, svg } from 'lit'
-import { expect } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { NavItem, RoburBottomNav } from './bottom-nav'
 import './bottom-nav'
@@ -38,10 +38,25 @@ export const TresSecciones: Story = { args: { items: ITEMS.slice(0, 3) } }
 
 /** Comprueba que solo la sección actual se anuncia como página actual. */
 export const SeccionActual: Story = {
+  parameters: { states: ['current'] },
   args: { value: 'progreso' },
   play: async ({ canvasElement }) => {
     const nav = inside(canvasElement, 'robur-bottom-nav')
     await expect(nav.getByRole('link', { name: 'Progreso' })).toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: 'Inicio' })).not.toHaveAttribute('aria-current')
+  },
+}
+
+/** Sin ratón: con el foco en una sección, Enter la sigue. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const link = inside(canvasElement, 'robur-bottom-nav').getByRole('link', { name: 'Inicio' })
+    // Se intercepta el clic para no salir de la story.
+    const onClick = fn((event: Event) => event.preventDefault())
+    link.addEventListener('click', onClick)
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    link.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(onClick).toHaveBeenCalledOnce()
   },
 }

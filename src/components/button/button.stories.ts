@@ -64,3 +64,17 @@ export const Interaccion: Story = {
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
+
+/** Sin ratón: llega con Tab y Enter o Espacio lanzan la acción. */
+export const Teclado: Story = {
+  play: async ({ canvasElement, args }) => {
+    const host = canvasElement.querySelector('robur-button')!
+    const button = inside(canvasElement, 'robur-button').getByRole('button', { name: 'Guardar sesión' })
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    button.focus()
+    await expect(host.shadowRoot!.activeElement).toBe(button)
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}

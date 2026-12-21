@@ -55,3 +55,15 @@ export const Interaccion: Story = {
     await expect(inside(canvasElement, 'robur-button').getByRole('button', { name: 'Quitar' })).toBeVisible()
   },
 }
+
+/** Sin ratón: con el foco en el título, Enter abre el detalle. */
+export const Teclado: Story = {
+  args: Interaccion.args,
+  play: async ({ canvasElement, args }) => {
+    const title = inside(canvasElement, 'robur-list-row').getByRole('button', { name: /Press de hombro/ })
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    title.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onSelect).toHaveBeenCalledOnce()
+  },
+}

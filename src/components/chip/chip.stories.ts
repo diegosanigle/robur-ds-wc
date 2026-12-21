@@ -57,3 +57,16 @@ export const Interaccion: Story = {
     await expect(chip('Empuje')).toHaveAttribute('aria-pressed', 'false')
   },
 }
+
+/** Sin ratón: con el foco en un chip, Enter lo elige. */
+export const Teclado: Story = {
+  render: Interaccion.render,
+  play: async ({ canvasElement }) => {
+    const chip = (name: string) => shadowOf([...canvasElement.querySelectorAll('robur-chip')].find((c) => c.textContent === name)!).getByRole('button')
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    chip('Pierna').focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(chip('Pierna')).toHaveAttribute('aria-pressed', 'true')
+    await expect(chip('Empuje')).toHaveAttribute('aria-pressed', 'false')
+  },
+}

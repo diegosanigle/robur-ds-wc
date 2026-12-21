@@ -47,6 +47,8 @@ const tokens = Object.keys(themes.light).map((name) => ({
   description: themes.light[name].description ?? '',
   light: reference(themes.light[name], name).replace('color.', ''),
   dark: reference(themes.dark[name], name).replace('color.', ''),
+  // El valor final, para que el validador proponga el token más cercano a un color a mano.
+  hex: { light: resolve('light', name), dark: resolve('dark', name) },
 }))
 const textStyles = Object.entries(typography).map(([name, t]) => ({ variable: `--text-${name.slice(5)}`, size: t.value.fontSize, weight: t.value.fontWeight, description: t.description ?? '' }))
 const radii = Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => `--${n.replace('.', '-')}`)
@@ -69,6 +71,11 @@ const data = {
   textStyles,
   radii,
   shadows,
+  // Los pasos en px, para que el validador proponga el más cercano a una medida a mano.
+  scale: {
+    spacing: parseFloat(primitives['space.unit'].value),
+    radii: Object.fromEntries(Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => [`--radius-${n.slice(7)}`, parseFloat(primitives[n].value)])),
+  },
   // Todas las variables de diseño que existen. Cualquier otra es un error.
   variables: [
     ...tokens.map((t) => t.variable),

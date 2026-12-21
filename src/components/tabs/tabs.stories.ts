@@ -43,6 +43,7 @@ export const ConContenido: Story = {
 
 /** Comprueba el uso con teclado: la flecha derecha pasa a la pestaña siguiente y le da el foco. */
 export const Interaccion: Story = {
+  parameters: { states: ['selected'] },
   render: (args) => html`
     <robur-tabs
       label=${args.label}
@@ -58,7 +59,8 @@ export const Interaccion: Story = {
   `,
   play: async ({ canvasElement }) => {
     const tabs = inside(canvasElement, 'robur-tabs')
-    await userEvent.click(tabs.getByRole('tab', { name: 'Semana' }))
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano.
+    tabs.getByRole('tab', { name: 'Semana' }).focus()
     await userEvent.keyboard('{ArrowRight}')
     const mes = tabs.getByRole('tab', { name: 'Mes' })
     await expect(mes).toHaveAttribute('aria-selected', 'true')
