@@ -1,6 +1,7 @@
 import { LitElement, css, html, type PropertyValues } from 'lit'
 import { customElement, property, query } from 'lit/decorators.js'
 import { base } from '../../styles/shared'
+import { rememberFocus } from '../../utils/focus'
 
 /**
  * Hoja que sube desde abajo, encima de la pantalla, para una tarea corta.
@@ -21,6 +22,8 @@ export class RoburSheet extends LitElement {
 
   /** @internal */
   @query('dialog') private dialog!: HTMLDialogElement
+  /** @internal Si quien la abrió ya no existe al cerrar, el foco va a lo más cercano que lo contenía. */
+  #restoreFocus?: () => void
 
   static styles = [
     base,
@@ -58,6 +61,8 @@ export class RoburSheet extends LitElement {
         margin-bottom: calc(var(--spacing) * 3);
       }
       h2 {
+        min-width: 0;
+        overflow-wrap: break-word;
         margin: 0;
         font-size: var(--text-h3);
         line-height: var(--text-h3--line-height);
@@ -108,8 +113,21 @@ export class RoburSheet extends LitElement {
 
   updated(changed: PropertyValues<this>) {
     if (!changed.has('open')) return
-    if (this.open && !this.dialog.open) this.dialog.showModal()
-    if (!this.open && this.dialog.open) this.dialog.close()
+    if (this.open && !this.dialog.open) {
+      this.#restoreFocus = rememberFocus()
+      this.dialog.showModal()
+    }
+    if (!this.open && this.dialog.open) {
+      this.dialog.close()
+      this.#restoreFocus?.()
+      this.#restoreFocus = undefined
+    }
+  }
+
+  /** @internal Lo que no hace el navegador: si la hoja se quita abierta, el foco se perdería. */
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    this.#restoreFocus?.()
   }
 
   #requestClose() {

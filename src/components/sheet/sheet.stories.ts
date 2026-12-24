@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
 import { expect, fn, userEvent, waitFor } from 'storybook/test'
-import { inside } from '../../stories/shadow'
+import { inside, shadowOf } from '../../stories/shadow'
 import '../button'
 import type { RoburSheet } from './sheet'
 import './sheet'
@@ -76,6 +76,7 @@ export const Escape: Story = {
 
 /** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
 export const Teclado: Story = {
+  tags: ['example'],
   args: Interaccion.args,
   render: Interaccion.render,
   play: async ({ canvasElement }) => {
@@ -91,5 +92,30 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(dialog).not.toBeVisible())
     await expect(trigger).toHaveFocus()
+  },
+}
+
+/** La hoja vive dentro de la fila que se quita: desaparece abierta, y el foco se queda en la lista. */
+export const QuitarAbierta: Story = {
+  args: { open: false },
+  render: (args) => {
+    const sheet = (event: Event) => (event.currentTarget as HTMLElement).closest('li')!.querySelector('robur-sheet')!
+    return html`
+      <ul>
+        <li>
+          <robur-button @click=${(event: Event) => (sheet(event).open = true)}>Ver semana</robur-button>
+          <robur-sheet .title=${args.title} @close=${(event: Event) => (sheet(event).open = false)}>
+            <robur-button @click=${(event: Event) => (event.currentTarget as HTMLElement).closest('li')!.remove()}>Quitar semana</robur-button>
+          </robur-sheet>
+        </li>
+      </ul>
+    `
+  },
+  play: async ({ canvasElement }) => {
+    const [trigger, remove] = canvasElement.querySelectorAll('robur-button')
+    await userEvent.click(shadowOf(trigger).getByRole('button', { name: 'Ver semana' }))
+    await waitFor(() => expect(inside(canvasElement, 'robur-sheet').getByRole('dialog')).toBeVisible())
+    await userEvent.click(shadowOf(remove).getByRole('button', { name: 'Quitar semana' }))
+    await waitFor(() => expect(canvasElement.querySelector('ul')).toHaveFocus())
   },
 }

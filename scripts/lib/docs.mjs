@@ -21,3 +21,6 @@ export function docsGaps(markdown, required) {
   }
   return gaps
 }
+
+/** La story que se enseña en vivo: la que lleva la etiqueta `example` o, si no hay, la primera que no sea de interacción. */
+export const exampleStory = (stories) => stories.find((s) => s.example) ?? stories.find((s) => s.name !== 'Interaccion')

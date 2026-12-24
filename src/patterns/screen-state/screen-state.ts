@@ -1,6 +1,7 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { LitElement, css, html, nothing, type PropertyValues } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { base } from '../../styles/shared'
+import { rememberFocus } from '../../utils/focus'
 import { watchListeners } from '../../utils/listeners'
 import '../../components/button'
 
@@ -19,6 +20,8 @@ export class RoburScreenState extends LitElement {
 
   /** @internal Alguien escucha `retry`. */
   #retryable = watchListeners(this, 'retry', () => this.requestUpdate())
+  /** @internal Al reintentar, el botón desaparece con el foco puesto: se queda en la pantalla al cargar y al llegar los datos. */
+  #restoreFocus?: () => void
 
   // Un patrón solo dispone y escribe texto: fondos, bordes y radios los ponen los componentes.
   static styles = [
@@ -52,6 +55,7 @@ export class RoburScreenState extends LitElement {
         letter-spacing: var(--text-h3--letter-spacing);
       }
       p {
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--text-color-secondary);
         font-size: var(--text-body);
@@ -76,7 +80,18 @@ export class RoburScreenState extends LitElement {
     `
   }
 
+  updated(changed: PropertyValues<this>) {
+    if (changed.has('state')) this.#restoreFocus?.()
+  }
+
+  /** @internal */
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    this.#restoreFocus?.()
+  }
+
   #retry() {
+    this.#restoreFocus = rememberFocus()
     this.dispatchEvent(new CustomEvent('retry', { bubbles: true, composed: true }))
   }
 }

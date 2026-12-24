@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect, fn, userEvent } from 'storybook/test'
-import { inside } from '../../stories/shadow'
+import { expect, fn, userEvent, waitFor } from 'storybook/test'
+import { inside, shadowOf } from '../../stories/shadow'
+import '../../components/button'
 import type { RoburConfirmSheet } from './confirm-sheet'
 import './confirm-sheet'
 
@@ -63,5 +64,80 @@ export const Interaccion: Story = {
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(inside(cancel.shadowRoot!).getByRole('button', { name: 'Cancelar' }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Se abre desde un botón y, al cancelar, el foco vuelve a él. Es el ejemplo de la documentación. */
+export const ConBoton: Story = {
+  tags: ['example'],
+  args: { open: false },
+  render: (args) => {
+    const sheet = (event: Event) => (event.currentTarget as HTMLElement).parentElement!.querySelector('robur-confirm-sheet')!
+    const close = (event: Event) => (sheet(event).open = false)
+    return html`
+      <div style="padding: calc(var(--spacing) * 5)">
+        <robur-button variant="danger" @click=${(event: Event) => (sheet(event).open = true)}>Borrar sesión</robur-button>
+        <robur-confirm-sheet .title=${args.title} description=${args.description} confirm-label=${args.confirmLabel} @confirm=${close} @cancel=${close}></robur-confirm-sheet>
+      </div>
+    `
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector('robur-button')!
+    await userEvent.click(shadowOf(trigger).getByRole('button', { name: 'Borrar sesión' }))
+    const dialog = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('dialog', { name: '¿Borrar esta sesión?' })
+    await waitFor(() => expect(dialog).toBeVisible())
+    const cancel = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
+    await userEvent.click(shadowOf(cancel).getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** Con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, description: LONG, confirmLabel: LONG },
+  play: async ({ canvasElement }) => {
+    const dialog = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('dialog')
+    await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    const cancel = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
+    await expect(cancel.clientHeight).toBeLessThan(60)
+  },
+}
+
+/** Al borrar una fila, el botón que abrió la hoja desaparece con ella: el foco se queda en la lista. */
+export const BorrarFila: Story = {
+  args: { open: false },
+  render: (args) => {
+    let row: Element | null = null
+    const sheet = (event: Event) => (event.currentTarget as HTMLElement).closest('section')!.querySelector('robur-confirm-sheet')!
+    const ask = (event: Event) => {
+      row = (event.currentTarget as HTMLElement).closest('li')
+      sheet(event).open = true
+    }
+    const close = (event: Event) => (sheet(event).open = false)
+    const remove = (event: Event) => {
+      row?.remove()
+      close(event)
+    }
+    return html`
+      <section>
+        <ul>
+          <li><robur-button variant="text" @click=${ask}>Quitar Empuje</robur-button></li>
+          <li><robur-button variant="text" @click=${ask}>Quitar Tirón</robur-button></li>
+        </ul>
+        <robur-confirm-sheet .title=${args.title} description=${args.description} confirm-label=${args.confirmLabel} @confirm=${remove} @cancel=${close}></robur-confirm-sheet>
+      </section>
+    `
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelectorAll('robur-button')[1]
+    await userEvent.click(shadowOf(trigger).getByRole('button', { name: 'Quitar Tirón' }))
+    await waitFor(() => expect(inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('dialog')).toBeVisible())
+    const confirm = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="danger"]')!
+    await userEvent.click(shadowOf(confirm).getByRole('button', { name: 'Borrar sesión' }))
+    await expect(trigger.isConnected).toBe(false)
+    await waitFor(() => expect(canvasElement.querySelector('ul')).toHaveFocus())
   },
 }

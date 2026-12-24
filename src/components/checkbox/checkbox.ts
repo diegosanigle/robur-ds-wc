@@ -89,6 +89,8 @@ export class RoburCheckbox extends LitElement {
         display: block;
       }
       .text {
+        min-width: 0;
+        overflow-wrap: break-word;
         display: flex;
         flex-direction: column;
       }

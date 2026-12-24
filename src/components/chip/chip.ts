@@ -38,16 +38,18 @@ export class RoburChip extends LitElement {
     base,
     css`
       :host {
+        max-width: 100%;
         display: inline-block;
       }
       button {
+        max-width: 100%;
         display: inline-flex;
         min-height: calc(var(--spacing) * 11);
         align-items: center;
         justify-content: center;
         border: 1px solid;
         border-radius: var(--radius-pill);
-        padding: 0 calc(var(--spacing) * 4);
+        padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
         font-family: inherit;
         font-size: var(--text-control);
         line-height: var(--text-control--line-height);
@@ -57,6 +59,10 @@ export class RoburChip extends LitElement {
         transition-property: color, background-color, border-color, opacity, transform;
         transition-duration: 150ms;
         transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .label {
+        min-width: 0;
+        overflow-wrap: break-word;
       }
       button:active {
         transform: scale(0.95);
@@ -87,7 +93,7 @@ export class RoburChip extends LitElement {
   render() {
     return html`
       <button type="button" class=${this.selected ? 'selected' : this.variant} aria-pressed=${this.selected ? 'true' : 'false'} ?disabled=${this.disabled}>
-        <slot></slot>
+        <span class="label"><slot></slot></span>
       </button>
     `
   }

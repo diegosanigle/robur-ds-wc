@@ -41,7 +41,11 @@ una pieza existente usada de otra forma, una variante nueva o un componente nuev
 
 1. Crea una story de la pantalla en `Pantallas/<Nombre>` para que pase los tests de accesibilidad.
 2. Ejecuta `npm test` y `npm run build`.
-3. Repasa: ¿cuántos toques hacen falta para la acción principal? Registrar una sesión no pasa de tres.
+3. Mírala a 320 px de ancho con el texto más largo que pueda llegar a cada hueco, también una
+   palabra sin espacios: nada se corta ni se sale.
+4. Recórrela solo con el teclado, hacia delante y hacia atrás (Mayús+Tab): el foco siempre se
+   ve, nada fijo lo tapa y al cerrar algo vuelve al botón que lo abrió.
+5. Repasa: ¿cuántos toques hacen falta para la acción principal? Registrar una sesión no pasa de tres.
 
 ## Al terminar
 

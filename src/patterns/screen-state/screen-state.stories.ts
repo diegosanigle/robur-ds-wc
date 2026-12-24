@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect, fn, userEvent } from 'storybook/test'
-import { inside } from '../../stories/shadow'
+import { expect, fn, userEvent, waitFor } from 'storybook/test'
+import { inside, shadowOf } from '../../stories/shadow'
 import type { RoburScreenState } from './screen-state'
 import './screen-state'
 
@@ -36,5 +36,41 @@ export const Interaccion: Story = {
     await expect(inside(canvasElement, 'robur-screen-state').getByRole('alert')).toHaveTextContent('No hay conexión')
     await userEvent.click(inside(canvasElement, 'robur-screen-state', 'robur-button').getByRole('button', { name: 'Reintentar' }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { state: 'error', message: LONG, onRetry: fn() },
+  decorators: [(story) => html`<div data-testid="caja" style="width: 20rem">${story()}</div>`],
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('[data-testid="caja"]')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+/** Al reintentar, el botón desaparece: el foco sigue en la pantalla mientras carga y cuando llegan los datos. */
+export const Reintento: Story = {
+  render: () => html`
+    <section aria-label="Semana">
+      <robur-screen-state
+        state="error"
+        @retry=${(event: Event) => {
+          const screen = event.currentTarget as RoburScreenState
+          screen.state = 'loading'
+          setTimeout(() => screen.remove(), 300)
+        }}
+      ></robur-screen-state>
+    </section>
+  `,
+  play: async ({ canvasElement }) => {
+    const screen = canvasElement.querySelector('robur-screen-state')!
+    const section = canvasElement.querySelector('section')!
+    await userEvent.click(inside(canvasElement, 'robur-screen-state', 'robur-button').getByRole('button', { name: 'Reintentar' }))
+    await waitFor(() => expect(shadowOf(screen).getByRole('status')).toBeVisible())
+    await waitFor(() => expect(screen).toHaveFocus(), { timeout: 200 })
+    await waitFor(() => expect(screen.isConnected).toBe(false))
+    await waitFor(() => expect(section).toHaveFocus())
   },
 }

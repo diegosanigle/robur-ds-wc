@@ -1,0 +1,33 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { layerProblems } from './layer.mjs'
+import { pieces } from './pieces.mjs'
+
+test('un control dibujado a mano es un problema', () => {
+  assert.equal(layerProblems('html`<button>Hola</button>`').length, 1)
+  assert.equal(layerProblems('html`<dialog open>`').length, 1)
+})
+
+test('una etiqueta cualquiera que hace de control también lo es', () => {
+  for (const code of ['<div role="button" tabindex="0">Hola</div>', "<span role=${'link'}>Hola</span>", "<div role='checkbox'></div>"]) {
+    const [problem, ...rest] = layerProblems(`html\`${code}\``)
+    assert.match(problem, /hace de control/)
+    assert.deepEqual(rest, [])
+  }
+})
+
+test('los roles que solo describen no son un problema', () => {
+  for (const role of ['status', 'alert', 'group', 'list']) assert.deepEqual(layerProblems(`html\`<div role="${role}">Hola</div>\``), [])
+})
+
+test('el aspecto de una superficie es un problema; colocar piezas, no', () => {
+  assert.match(layerProblems('css`p { background-color: red; }`')[0], /background/)
+  assert.deepEqual(layerProblems('css`p { display: flex; text-align: center; }`'), [])
+})
+
+test('los patrones del sistema no dan ningún aviso', () => {
+  const patterns = pieces('patterns')
+  assert.ok(patterns.length >= 5)
+  for (const { name, slug, file } of patterns) assert.deepEqual(layerProblems(readFileSync(file(`${slug}.ts`), 'utf8')), [], name)
+})

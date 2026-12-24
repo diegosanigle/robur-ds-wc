@@ -50,6 +50,7 @@ export class RoburFormLayout extends LitElement {
         gap: calc(var(--spacing) * 2);
       }
       h2 {
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--text-color-primary);
         font-size: var(--text-h2);

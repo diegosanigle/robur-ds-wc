@@ -3,16 +3,13 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { cssOf, cssProblems } from './lib/css.mjs'
+import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { root } from './lib/tokens.mjs'
 import { declarationOf, propsFromCode } from './lib/wc-meta.mjs'
 
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'components', 'rules', 'accessibility']
-// Un patrón no dibuja controles: los pone el sistema.
-const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
-// Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
-const SURFACE = /(?<![\w-])(background|border|box-shadow|outline)[\w-]*\s*:/
 const errors = []
 const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
 const patterns = pieces('patterns')
@@ -39,12 +36,8 @@ for (const { name, slug, file } of patterns) {
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  // La plantilla: lo que hay dentro de html`…`.
-  const template = [...code.matchAll(/\bhtml`([\s\S]*?)`/g)].map((m) => m[1]).join('\n')
-  for (const raw of RAW) if (new RegExp(`<${raw}[\\s>]`).test(template)) fail(`dibuja un <${raw}> propio: usa el componente del sistema`)
+  for (const problem of layerProblems(code)) fail(problem)
   const css = cssOf(code)
-  const surface = SURFACE.exec(css)
-  if (surface) fail(`su CSS usa "${surface[0]}": fondos, bordes, radios y sombras los ponen los componentes`)
   for (const problem of cssProblems(css)) fail(problem)
 
   if (!declarationOf(tag)) {

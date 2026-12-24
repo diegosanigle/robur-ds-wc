@@ -2,6 +2,7 @@
 // el catálogo, la documentación y, más adelante, el MCP.
 import { existsSync, readFileSync } from 'node:fs'
 import { kebab, pieces } from './pieces.mjs'
+import { parseStories } from './stories.mjs'
 import { membersFromCode, nativeFromCode, propsFromCode } from './wc-meta.mjs'
 
 function read(kind, folder, suffix) {
@@ -30,9 +31,11 @@ function read(kind, folder, suffix) {
         events: Object.fromEntries(own.filter(({ event }) => event).map(({ prop, event }) => [prop.name, event])),
         // Las propiedades que no están en el contrato: los atributos del elemento nativo que la pieza deja pasar.
         native: nativeFromCode(tag, contract),
-        stories: [...stories.matchAll(/^export const (\w+)/gm)].map((m) => ({
-          name: m[1],
-          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(m[1])}`,
+        stories: parseStories(stories).stories.map((s) => ({
+          name: s.name,
+          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(s.name)}`,
+          // La que enseña la documentación en vivo: tags: ['example'].
+          example: /\btags\s*:\s*\[[^\]]*['"]example['"]/.test(s.body),
         })),
       }
     })

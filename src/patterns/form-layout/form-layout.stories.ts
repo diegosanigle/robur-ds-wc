@@ -66,3 +66,16 @@ export const Interaccion: Story = {
     await expect(args.onSubmit).toHaveBeenCalledOnce()
   },
 }
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, submitLabel: LONG },
+  decorators: [(story) => html`<div data-testid="caja" style="width: 20rem">${story()}</div>`],
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('[data-testid="caja"]')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    await expect(canvasElement.querySelector('robur-form-layout')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!.clientHeight).toBeLessThan(60)
+  },
+}

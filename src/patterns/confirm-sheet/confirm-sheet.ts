@@ -32,6 +32,7 @@ export class RoburConfirmSheet extends LitElement {
         display: contents;
       }
       p {
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--text-color-secondary);
         font-size: var(--text-body);

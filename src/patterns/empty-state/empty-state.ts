@@ -31,6 +31,7 @@ export class RoburEmptyState extends LitElement {
         text-align: center;
       }
       h2 {
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--text-color-primary);
         font-size: var(--text-h3);
@@ -39,12 +40,14 @@ export class RoburEmptyState extends LitElement {
         letter-spacing: var(--text-h3--letter-spacing);
       }
       p {
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--text-color-secondary);
         font-size: var(--text-body);
         line-height: var(--text-body--line-height);
       }
       .action {
+        max-width: 100%;
         margin-top: calc(var(--spacing) * 4);
       }
     `,

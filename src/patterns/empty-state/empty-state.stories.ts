@@ -42,3 +42,14 @@ export const Interaccion: Story = {
     await expect(args.onAction).toHaveBeenCalledOnce()
   },
 }
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, description: LONG, actionLabel: LONG },
+  decorators: [(story) => html`<div data-testid="caja" style="width: 20rem">${story()}</div>`],
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('[data-testid="caja"]')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
