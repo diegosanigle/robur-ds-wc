@@ -12,8 +12,17 @@ function luminance(hex) {
   })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
-export function contrast(a, b) {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+// El color que se ve al poner uno con transparencia (#RRGGBBAA) sobre un fondo opaco.
+function blend(fg, bg) {
+  if (bg.length > 7) throw new Error(`El fondo ${bg} es transparente: no se sabe qué hay detrás`)
+  if (fg.length === 7) return fg
+  const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16)
+  const alpha = channel(fg, 7) / 255
+  const mixed = [1, 3, 5].map((i) => Math.round(channel(fg, i) * alpha + channel(bg, i) * (1 - alpha)))
+  return `#${mixed.map((c) => c.toString(16).padStart(2, '0')).join('')}`
+}
+export function contrast(fg, bg) {
+  const [light, dark] = [luminance(blend(fg, bg)), luminance(bg)].sort((x, y) => y - x)
   return (light + 0.05) / (dark + 0.05)
 }
 
