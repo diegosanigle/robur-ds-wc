@@ -32,6 +32,7 @@ Desplegable para elegir una opción de una lista larga o que cambia.
 - label es obligatorio y está asociado al campo.
 - La ayuda y el error se vinculan con aria-describedby.
 - Con error lleva aria-invalid.
+- Un error que aparece después se anuncia sin mover el foco.
 - La flecha es decorativa: el control ya se anuncia como desplegable.
 
 ## Reglas

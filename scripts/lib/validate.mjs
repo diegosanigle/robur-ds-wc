@@ -79,7 +79,7 @@ function* tags(code) {
       else if (!depth && (c === '"' || c === "'")) quote = c
       else if (!depth && c === '>') break
     }
-    yield { name: m[1], attributes: code.slice(m.index + m[0].length, i).replace(/\/$/, ''), index: m.index }
+    yield { name: m[1], attributes: code.slice(m.index + m[0].length, i).replace(/\/$/, ''), index: m.index, end: i }
     open.lastIndex = i
   }
 }
@@ -217,6 +217,7 @@ export function validate(source, data, { level = 'screen' } = {}) {
       const prop = propName && piece.props.find((p) => p.name === propName)
       if (prop) {
         given.add(prop.name)
+        if (prop.required && prop.type === 'string' && !dynamic && value?.trim() === '') add('empty-name', 'error', `${name}: "${bare}" está vacío y la pieza se queda sin nombre.`, tag.index)
         if (prop.type === 'enum' && value !== undefined && !dynamic && prefix !== '.' && !prop.values.includes(value)) {
           add('invalid-value', 'error', `${name}: ${bare}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, tag.index)
         }
@@ -237,6 +238,9 @@ export function validate(source, data, { level = 'screen' } = {}) {
         add('unknown-prop', 'error', `${name} no tiene la prop "${bare}". Props: ${propsList}.`, tag.index)
       }
     }
+    // Un botón sin texto: va entre las etiquetas, no en un atributo.
+    const needsText = piece.extends === 'button' && piece.props.some((p) => p.name === 'children' && p.required)
+    if (needsText && !/\.(textContent|innerText|innerHTML)=/.test(tag.attributes) && new RegExp(`^>\\s*</${tag.name}>`).test(code.slice(tag.end))) add('empty-name', 'error', `${name} no tiene texto: la pieza se queda sin nombre.`, tag.index)
     for (const prop of piece.props.filter((p) => p.required && p.name !== 'children')) {
       if (given.has(prop.name)) continue
       const label = prop.type === 'function' ? `escuchar el evento obligatorio "${eventOf(prop)}"` : `la prop obligatoria "${piece.attributes[prop.name] ?? `.${prop.name}`}"`

@@ -11,7 +11,7 @@ Lanza una acción: guardar, cancelar, borrar.
 - **pressed**: Mientras se pulsa, se encoge un poco (98 %).
 - **focus**: Llega con Tab y muestra el contorno de foco del navegador.
 - **disabled**: Al 50 % de opacidad; no responde a clics ni al teclado.
-- **loading**: El texto pasa a «Guardando…», se ve como deshabilitado y no admite clics.
+- **loading**: Mantiene su texto, se ve como deshabilitado y no admite clics.
 
 ## Interacción
 
@@ -22,6 +22,7 @@ Lanza una acción: guardar, cancelar, borrar.
 
 - Un texto largo parte en varias líneas y el botón crece en alto; nunca se corta.
 - Sin fullWidth, el ancho lo da el texto.
+- En una fila, no se estira hasta el alto del botón de al lado.
 
 ## Errores
 

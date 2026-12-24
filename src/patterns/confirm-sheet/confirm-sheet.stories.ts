@@ -39,7 +39,20 @@ type Story = StoryObj<Args>
 
 export const Default: Story = {}
 
-export const Loading: Story = { args: { loading: true } }
+/** Mientras se confirma, la hoja no se cierra: ni con Cancelar, ni con Cerrar, ni con Escape. */
+export const Loading: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement, args }) => {
+    const dialog = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    await userEvent.click(inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('button', { name: 'Cerrar' }))
+    // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
+    await expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(false)
+    dialog.close()
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(dialog).toBeVisible()
+    await expect(args.onCancel).not.toHaveBeenCalled()
+  },
+}
 
 /** Comprueba que confirmar y cancelar llaman cada uno a lo suyo. */
 export const Interaccion: Story = {
@@ -49,6 +62,6 @@ export const Interaccion: Story = {
     await userEvent.click(inside(confirm.shadowRoot!).getByRole('button', { name: 'Borrar sesión' }))
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(inside(cancel.shadowRoot!).getByRole('button', { name: 'Cancelar' }))
-    await expect(args.onCancel).toHaveBeenCalled()
+    await expect(args.onCancel).toHaveBeenCalledOnce()
   },
 }

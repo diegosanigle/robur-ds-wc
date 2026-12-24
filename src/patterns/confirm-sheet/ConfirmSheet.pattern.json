@@ -30,6 +30,7 @@
   ],
   "accessibility": [
     "Es una Sheet: diálogo modal con nombre, que se cierra con Escape y devuelve el foco.",
-    "Cerrar la hoja de cualquier forma equivale a cancelar."
+    "Cerrar la hoja de cualquier forma equivale a cancelar.",
+    "Con loading no se puede cerrar de ninguna forma: la acción ya está en marcha."
   ]
 }

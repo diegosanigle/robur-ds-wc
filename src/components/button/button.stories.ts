@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
 import { expect, fn, userEvent } from 'storybook/test'
 import { inside } from '../../stories/shadow'
+import '../icon'
 import type { RoburButton } from './button'
 import './button'
 
@@ -57,7 +58,42 @@ export const Disabled: Story = {
   },
 }
 
-export const Loading: Story = { args: { loading: true } }
+/** Mientras carga, el botón conserva su texto: sirve igual para guardar que para borrar. */
+export const Loading: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement }) => {
+    const button = inside(canvasElement, 'robur-button').getByRole('button')
+    // El texto va en el slot: el que ya había puesto quien usa el botón.
+    await expect(canvasElement.querySelector('robur-button')!).toHaveTextContent('Guardar sesión')
+    await expect(button.textContent).not.toContain('Guardando')
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+  },
+}
+
+/** Junto a un botón de varias líneas, el corto no se estira en alto ni parte su palabra. */
+export const EnFila: Story = {
+  render: () => html`
+    <div style="display: flex; gap: calc(var(--spacing) * 3); width: 20rem">
+      <robur-button variant="danger">Borrar la sesión y todos sus ejercicios</robur-button>
+      <robur-button variant="secondary">Cancelar</robur-button>
+    </div>
+  `,
+  play: async ({ canvasElement }) => {
+    const [long, short] = [...canvasElement.querySelectorAll<HTMLElement>('robur-button')]
+    await expect(short.offsetHeight).toBeLessThan(long.offsetHeight)
+  },
+}
+
+/** Un icono delante del texto, con su hueco. */
+export const ConIcono: Story = {
+  render: () => html`<robur-button><robur-icon name="check"></robur-icon>Guardar sesión</robur-button>`,
+  play: async ({ canvasElement }) => {
+    const label = canvasElement.querySelector('robur-button')!.shadowRoot!.querySelector('span')!
+    await expect(getComputedStyle(label).display).toContain('flex')
+    await expect(getComputedStyle(label).columnGap).toBe('8px')
+  },
+}
 
 export const FullWidth: Story = {
   args: { fullWidth: true },

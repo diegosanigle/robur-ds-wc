@@ -32,6 +32,7 @@ Campo de una línea para escribir texto o una cifra.
 - label es obligatorio y está asociado al campo.
 - La ayuda y el error se vinculan con aria-describedby.
 - Con error lleva aria-invalid.
+- Un error que aparece después se anuncia sin mover el foco.
 - El borde del campo cumple 3:1 contra su fondo.
 
 ## Reglas

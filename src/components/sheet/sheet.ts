@@ -89,7 +89,7 @@ export class RoburSheet extends LitElement {
 
   render() {
     return html`
-      <dialog aria-labelledby="title" @close=${this.#onNativeClose} @click=${this.#onClick}>
+      <dialog aria-labelledby="title" @cancel=${this.#onNativeCancel} @close=${this.#onNativeClose} @click=${this.#onClick}>
         <div class="content">
           <div class="handle" aria-hidden="true"></div>
           <header>
@@ -116,9 +116,18 @@ export class RoburSheet extends LitElement {
     this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }))
   }
 
-  /** Escape cierra el `<dialog>` sin preguntar: se avisa solo si seguía abierta para quien la usa. */
+  /** La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa. */
+  #onNativeCancel(event: Event) {
+    if (event.target !== this.dialog) return
+    event.preventDefault()
+    this.#requestClose()
+  }
+
+  /** A la segunda Escape seguida, Chrome cierra sin preguntar: si seguía abierta, se vuelve a abrir. */
   #onNativeClose() {
-    if (this.open) this.#requestClose()
+    if (!this.open) return
+    this.dialog.showModal()
+    this.#requestClose()
   }
 
   /** Un toque en el velo llega al propio `<dialog>`, no a su contenido. */

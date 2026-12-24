@@ -13,7 +13,7 @@ Hoja modal anclada abajo para un detalle o una tarea corta.
 ## Interacción
 
 - Al abrirse, el foco va al botón Cerrar.
-- Al cerrarse, de cualquiera de las tres maneras, avisa a la pantalla.
+- Cerrar, Escape o tocar fuera avisan a la pantalla una vez; es la pantalla la que la cierra.
 - Aparece y desaparece sin animación.
 
 ## Contenido límite

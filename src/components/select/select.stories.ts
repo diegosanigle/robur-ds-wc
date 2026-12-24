@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, nothing } from 'lit'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburSelect } from './select'
 import './select'
@@ -62,6 +62,28 @@ export const Teclado: Story = {
     await userEvent.selectOptions(select, 'remo')
     await userEvent.keyboard('{Escape}')
     await expect(select).toHaveValue('remo')
+  },
+}
+
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => html`
+    <robur-select
+      label=${args.label}
+      .options=${args.options}
+      @focusout=${(event: Event) => {
+        ;(event.currentTarget as RoburSelect).error = 'Elige un ejercicio.'
+      }}
+    ></robur-select>
+  `,
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector('robur-select')!.shadowRoot!.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = inside(canvasElement, 'robur-select').getByLabelText('Ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    field.focus()
+    field.blur()
+    await waitFor(() => expect(live).toHaveTextContent('Elige un ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Elige un ejercicio.')
   },
 }
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, nothing } from 'lit'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburInput } from './input'
 import './input'
@@ -61,6 +61,27 @@ export const Teclado: Story = {
     input.focus()
     await userEvent.keyboard('Remo')
     await expect(input).toHaveValue('Remo')
+  },
+}
+
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => html`
+    <robur-input
+      label=${args.label}
+      @focusout=${(event: Event) => {
+        ;(event.currentTarget as RoburInput).error = 'Escribe un nombre para el ejercicio.'
+      }}
+    ></robur-input>
+  `,
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector('robur-input')!.shadowRoot!.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = inside(canvasElement, 'robur-input').getByLabelText('Nombre del ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    field.focus()
+    field.blur()
+    await waitFor(() => expect(live).toHaveTextContent('Escribe un nombre para el ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Escribe un nombre para el ejercicio.')
   },
 }
 

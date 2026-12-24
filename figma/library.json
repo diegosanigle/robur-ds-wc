@@ -2,7 +2,7 @@
   "$description": "Foto de la librería de Figma: componentes públicos y sus propiedades. La genera scripts/figma/snapshot.js dentro de Figma. No se edita a mano.",
   "fileKey": "lTMwgNScwy7MEq8CaafRGC",
   "fileUrl": "https://www.figma.com/design/lTMwgNScwy7MEq8CaafRGC",
-  "date": "2026-11-16",
+  "date": "2026-12-24",
   "modes": ["Light"],
   "components": {
     "Button": {

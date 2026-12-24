@@ -50,9 +50,10 @@ export class RoburButton extends LitElement {
   static styles = [
     base,
     css`
-      /* La etiqueta es una caja flexible: si una fila la estira, el <button> de dentro la llena. */
+      /* En una fila no se estira hasta el alto del botón de al lado. */
       :host {
         display: inline-flex;
+        height: fit-content;
         max-width: 100%;
       }
       :host([full-width]) {
@@ -64,7 +65,6 @@ export class RoburButton extends LitElement {
         max-width: 100%;
         align-items: center;
         justify-content: center;
-        gap: calc(var(--spacing) * 2);
         border: 0;
         border-radius: var(--radius-pill);
         padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 6);
@@ -73,11 +73,24 @@ export class RoburButton extends LitElement {
         line-height: var(--text-title--line-height);
         font-weight: var(--text-title--font-weight);
         letter-spacing: var(--text-title--letter-spacing);
-        overflow-wrap: anywhere;
         cursor: pointer;
         transition-property: color, background-color, border-color, opacity, transform;
         transition-duration: 150ms;
         transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      /* El texto va en su propia caja: una palabra más larga que el botón parte, pero en una fila estrecha
+         «Cancelar» no se corta por la mitad. */
+      .label {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+      /* Con un icono, la caja los separa. */
+      .label.with-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--spacing) * 2);
+        overflow-wrap: anywhere;
       }
       button:active {
         transform: scale(0.98);
@@ -124,9 +137,16 @@ export class RoburButton extends LitElement {
         aria-disabled=${this.loading ? 'true' : nothing}
         @click=${this.#submit}
       >
-        ${this.loading ? 'Guardando…' : html`<slot></slot>`}
+        <span class="label"><slot @slotchange=${this.#onSlotChange}></slot></span>
       </button>
     `
+  }
+
+  /** Desde el Shadow DOM, el CSS no ve lo que hay en el slot: el icono se busca aquí. */
+  #onSlotChange(event: Event) {
+    const slot = event.target as HTMLSlotElement
+    const icon = slot.assignedElements().some((element) => element.matches('robur-icon, svg, [aria-hidden="true"]'))
+    slot.parentElement!.classList.toggle('with-icon', icon)
   }
 
   /** Un `<button>` dentro del Shadow DOM no envía el formulario de fuera: lo hace el componente. */

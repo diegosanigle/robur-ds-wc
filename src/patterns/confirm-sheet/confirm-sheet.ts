@@ -21,7 +21,7 @@ export class RoburConfirmSheet extends LitElement {
   @property() description!: string
   /** Texto del botón que confirma: el verbo de la acción («Borrar sesión»). */
   @property({ attribute: 'confirm-label' }) confirmLabel!: string
-  /** La confirmación está en curso: bloquea los botones. */
+  /** La confirmación está en curso: bloquea los botones y la hoja no se puede cerrar. */
   @property({ type: Boolean, reflect: true }) loading = false
 
   // Un patrón solo dispone y escribe texto: fondos, bordes y radios los ponen los componentes.
@@ -65,6 +65,8 @@ export class RoburConfirmSheet extends LitElement {
   #cancel(event: Event) {
     // El `close` de la hoja de dentro no es de la API de este patrón: se detiene al recibirlo.
     if (event.type === 'close') event.stopPropagation()
+    // La acción ya está en marcha: cerrar la hoja parecería cancelarla.
+    if (this.loading) return
     this.dispatchEvent(new CustomEvent('cancel', { bubbles: true, composed: true }))
   }
 }

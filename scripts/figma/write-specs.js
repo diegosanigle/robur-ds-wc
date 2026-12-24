@@ -19,7 +19,8 @@ if (!page) {
 await figma.setCurrentPageAsync(page)
 
 const MARK = /\[comment:([0-9a-f-]+)\]|\[\/comment:[0-9a-f-]+\]/g
-const strip = (line) => line.replace(MARK, '')
+// Figma devuelve «\<select>» donde se escribió «<select>»: para comparar, es el mismo texto.
+const strip = (line) => line.replace(MARK, '').replace(/\\</g, '<')
 const uuidsIn = (line) => [...line.matchAll(/\[comment:([0-9a-f-]+)\]/g)].map((m) => m[1])
 /** Pone las marcas de los comentarios alrededor del texto de una línea nueva, sin el «- **estado**: ». */
 const wrap = (line, uuids) => {

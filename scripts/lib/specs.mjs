@@ -82,7 +82,8 @@ export function stripComments(markdown) {
 
 /** Lee una spec de Figma: descripción y elementos de cada sección. Lo que no encaja va a problems. */
 export function parseSpec(markdown) {
-  const { text } = stripComments(markdown)
+  // Figma devuelve «\<select>» donde se escribió «<select>»: es el mismo texto.
+  const text = stripComments(markdown).text.replace(/\\</g, '<')
   const spec = { title: null, description: [], sections: {}, problems: [] }
   let current = null
   for (const raw of text.split('\n')) {

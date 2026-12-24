@@ -51,10 +51,10 @@ export class RoburSelect extends LitElement {
       :host {
         display: flex;
         flex-direction: column;
-        gap: calc(var(--spacing) * 1.5);
         overflow-wrap: anywhere;
       }
       label {
+        margin-bottom: calc(var(--spacing) * 1.5);
         color: var(--text-color-primary);
         font-size: var(--text-control);
         line-height: var(--text-control--line-height);
@@ -104,7 +104,7 @@ export class RoburSelect extends LitElement {
         pointer-events: none;
       }
       p {
-        margin: 0;
+        margin: calc(var(--spacing) * 1.5) 0 0;
         color: var(--text-color-tertiary);
         font-size: var(--text-sm);
         line-height: var(--text-sm--line-height);
@@ -135,7 +135,9 @@ export class RoburSelect extends LitElement {
         </select>
         <robur-icon name="chevron-down"></robur-icon>
       </div>
-      ${message ? html`<p id="message" class=${this.error ? 'error' : ''}>${message}</p>` : nothing}
+      <!-- Siempre en la página, también vacía: así el lector de pantalla anuncia el error que llega después. -->
+      <div aria-live="polite">${this.error ? html`<p id="message" class="error">${this.error}</p>` : nothing}</div>
+      ${this.hint && !this.error ? html`<p id="message">${this.hint}</p>` : nothing}
     `
   }
 

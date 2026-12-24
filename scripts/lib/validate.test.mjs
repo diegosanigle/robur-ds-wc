@@ -45,6 +45,17 @@ test('sin nada obsoleto no hay avisos de obsoleto', () => {
   assert.equal(issues.filter((i) => i.rule.startsWith('deprecated-')).length, 0)
 })
 
+test('una etiqueta o un botón vacíos dan error: el control se queda sin nombre', () => {
+  const empty = (code) => validate(code, real()).filter((i) => i.rule === 'empty-name').length
+  assert.equal(empty('<robur-input label=""></robur-input>'), 1)
+  assert.equal(empty('<robur-input label=" "></robur-input>'), 1)
+  assert.equal(empty('<robur-button></robur-button>'), 1)
+  assert.equal(empty('<robur-button @click=${save}></robur-button>'), 1)
+  assert.equal(empty('<robur-input label="Peso (kg)" hint=""></robur-input>'), 0)
+  assert.equal(empty('<robur-button @click=${save}>Guardar sesión</robur-button>'), 0)
+  assert.equal(empty('<robur-button>${label}</robur-button>'), 0)
+})
+
 // Token sugerido: el validador propone, no decide.
 const real = () => JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
 const message = (code, rule) => validate(code, real()).find((i) => i.rule === rule)?.message ?? ''
