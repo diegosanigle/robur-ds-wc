@@ -82,13 +82,13 @@ export class RoburFormLayout extends LitElement {
     this.dispatchEvent(new CustomEvent('submit', { bubbles: true, composed: true }))
   }
 
-  /** Intro en un campo de una línea envía, como en un formulario nativo. */
+  /** Intro en un campo de una línea envía, como en un formulario nativo. Con un envío en curso, no. */
   #onKeyDown(event: KeyboardEvent) {
     if (event.key !== 'Enter' || event.isComposing) return
     const field = event.composedPath()[0]
     if (field instanceof HTMLInputElement && field.type !== 'checkbox') {
       event.preventDefault()
-      this.form.requestSubmit()
+      if (!this.submitting) this.form.requestSubmit()
     }
   }
 
