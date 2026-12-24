@@ -35,7 +35,8 @@ Trabaja en dos fases y **para entre una y otra**.
    los formularios y la caja de la etiqueta. Declara la etiqueta en `HTMLElementTagNameMap`.
 2. `<nombre>.stories.ts`: `component: 'robur-<nombre>'`, título `Componentes/<Nombre>`,
    `tags: ['autodocs']`, un `render` con una plantilla `html` de Lit, una story por variante y
-   por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use con el foco puesto a mano (`userEvent.tab()` no entra en el Shadow DOM) y `userEvent.keyboard()`; `check-stories` lo comprueba. Los tests entran en
+   por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use con el foco puesto a mano (`userEvent.tab()` no entra en el Shadow DOM) y `userEvent.keyboard()`; `check-stories` lo comprueba. Si es interactivo, también una story `CasosLimite`:
+   texto muy largo a 320 px, valores vacíos, doble clic y dónde queda el foco al cambiar de estado. Los tests entran en
    el Shadow DOM con `inside()` de `src/stories/shadow.ts`.
 3. `index.ts` y la exportación en `src/index.ts`.
 4. Añade el componente a `src/foundations/sampler.ts`, para que se pruebe en los dos temas.
@@ -45,4 +46,6 @@ Trabaja en dos fases y **para entre una y otra**.
 ## Al terminar
 
 - Resume: ficheros creados, tokens añadidos y resultado de los tests.
+- Propón revisarlo en una sesión nueva, que intente romperlo sin arreglar nada: quien lo escribe
+  repite sus puntos ciegos.
 - Recuerda que falta llevarlo a Figma con `/sincronizar-figma`, que escribe también su spec. No lo hagas sin que te lo pidan.

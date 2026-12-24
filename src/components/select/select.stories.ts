@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
-import { html } from 'lit'
+import { html, nothing } from 'lit'
 import { expect, userEvent } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburSelect } from './select'
@@ -62,5 +62,42 @@ export const Teclado: Story = {
     await userEvent.selectOptions(select, 'remo')
     await userEvent.keyboard('{Escape}')
     await expect(select).toHaveValue('remo')
+  },
+}
+
+const LARGO =
+  'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Textos largos, también sin espacios, a 320 px, y un error que se vacía al corregirlo. */
+export const CasosLimite: Story = {
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.' },
+  render: (args) => html`
+    <robur-select
+      label=${args.label}
+      .options=${args.options}
+      hint=${args.hint ?? nothing}
+      error=${args.error ?? nothing}
+      @change=${(event: Event) => {
+        ;(event.currentTarget as RoburSelect).error = ''
+      }}
+    ></robur-select>
+  `,
+  play: async ({ canvasElement }) => {
+    const canvas = inside(canvasElement, 'robur-select')
+    const field = canvas.getByLabelText(LARGO)
+    const box = canvasElement.querySelector('robur-select')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+
+    await expect(field).toBeInvalid()
+    await expect(field).toHaveAccessibleDescription(LARGO)
+
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano.
+    field.focus()
+    await expect(getComputedStyle(field).outlineStyle).toBe('none')
+
+    await userEvent.selectOptions(field, 'remo')
+    await expect(field).toBeValid()
+    await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
+    await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
   },
 }

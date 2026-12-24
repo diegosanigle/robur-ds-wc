@@ -52,6 +52,7 @@ export class RoburSelect extends LitElement {
         display: flex;
         flex-direction: column;
         gap: calc(var(--spacing) * 1.5);
+        overflow-wrap: anywhere;
       }
       label {
         color: var(--text-color-primary);

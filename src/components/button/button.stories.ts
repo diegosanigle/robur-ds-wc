@@ -46,7 +46,16 @@ export const Danger: Story = { args: { variant: 'danger', children: 'Borrar sesi
 
 export const Text: Story = { args: { variant: 'text', children: 'Añadir ejercicio' } }
 
-export const Disabled: Story = { args: { disabled: true } }
+/** Un botón deshabilitado no lanza su acción. */
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement, args }) => {
+    const button = inside(canvasElement, 'robur-button').getByRole('button')
+    await expect(button).toBeDisabled()
+    button.click()
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
 
 export const Loading: Story = { args: { loading: true } }
 
@@ -55,7 +64,7 @@ export const FullWidth: Story = {
   parameters: { layout: 'padded' },
 }
 
-/** Comprueba que un clic llama a `onClick` y que un botón deshabilitado no lo hace. */
+/** Comprueba que un clic llama a `onClick`. */
 export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     // El <button> vive dentro del Shadow DOM de <robur-button>: se busca ahí.
@@ -76,5 +85,52 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await userEvent.keyboard(' ')
     await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+const submit = fn()
+
+/** Texto largo, también sin espacios, a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
+export const CasosLimite: Story = {
+  args: {
+    children: 'Guardar la sesión de hoy y copiarla en Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente',
+  },
+  // El botón pasa a `loading` en el propio clic.
+  render: (args) => html`
+    <form
+      style="width: 20rem"
+      @submit=${(event: Event) => {
+        event.preventDefault()
+        submit()
+      }}
+    >
+      <robur-button
+        type="submit"
+        @click=${(event: Event) => {
+          args.onClick(event)
+          ;(event.currentTarget as RoburButton).loading = true
+        }}
+        >${args.children}</robur-button
+      >
+    </form>
+  `,
+  play: async ({ canvasElement, args }) => {
+    submit.mockClear()
+    const button = inside(canvasElement, 'robur-button').getByRole('button')
+    await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth)
+    await expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(320)
+
+    button.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(submit).toHaveBeenCalledOnce()
+    // Si el botón se deshabilita, el navegador le quita el foco al volver a pintar: hay que esperar.
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(canvasElement.querySelector('robur-button')!.shadowRoot!.activeElement).toBe(button)
+
+    await userEvent.dblClick(button)
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await expect(submit).toHaveBeenCalledOnce()
   },
 }

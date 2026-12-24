@@ -53,6 +53,7 @@ export class RoburButton extends LitElement {
       /* La etiqueta es una caja flexible: si una fila la estira, el <button> de dentro la llena. */
       :host {
         display: inline-flex;
+        max-width: 100%;
       }
       :host([full-width]) {
         display: flex;
@@ -60,6 +61,7 @@ export class RoburButton extends LitElement {
       button {
         display: inline-flex;
         min-height: calc(var(--spacing) * 11);
+        max-width: 100%;
         align-items: center;
         justify-content: center;
         gap: calc(var(--spacing) * 2);
@@ -71,6 +73,7 @@ export class RoburButton extends LitElement {
         line-height: var(--text-title--line-height);
         font-weight: var(--text-title--font-weight);
         letter-spacing: var(--text-title--letter-spacing);
+        overflow-wrap: anywhere;
         cursor: pointer;
         transition-property: color, background-color, border-color, opacity, transform;
         transition-duration: 150ms;
@@ -79,7 +82,8 @@ export class RoburButton extends LitElement {
       button:active {
         transform: scale(0.98);
       }
-      button:disabled {
+      button:disabled,
+      button[aria-disabled='true'] {
         cursor: not-allowed;
         opacity: 0.5;
         transform: none;
@@ -110,12 +114,14 @@ export class RoburButton extends LitElement {
   ]
 
   render() {
+    // Al cargar no se usa `disabled`: le quitaría el foco a quien navega con teclado.
     return html`
       <button
         type="button"
         class=${this.variant}
-        ?disabled=${this.disabled || this.loading}
+        ?disabled=${this.disabled}
         aria-busy=${this.loading ? 'true' : nothing}
+        aria-disabled=${this.loading ? 'true' : nothing}
         @click=${this.#submit}
       >
         ${this.loading ? 'Guardando…' : html`<slot></slot>`}
