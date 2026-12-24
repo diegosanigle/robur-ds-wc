@@ -25,7 +25,8 @@ export function propProblems(fromCode, contractProps = []) {
       problems.push(`la prop "${prop.name}" no coincide. Código: ${JSON.stringify(prop)} · Contrato: ${JSON.stringify(declared)}`)
     }
   }
-  for (const { name } of contractProps) {
+  for (const [i, { name }] of contractProps.entries()) {
+    if (contractProps.findIndex((p) => p.name === name) !== i) problems.push(`la prop "${name}" está repetida en el contrato`)
     if (!fromCode.some(({ prop }) => prop.name === name)) problems.push(`la prop "${name}" está en el contrato y no en el código`)
   }
   return problems

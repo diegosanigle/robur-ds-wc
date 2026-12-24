@@ -7,7 +7,7 @@ import '../../components/button'
  * Un formulario: título, campos y acciones en el orden de siempre.
  *
  * El `<form>` vive en el Shadow DOM y los campos llegan por el slot, así que el navegador no
- * los asocia a él. El patrón envía el formulario con su botón y con Intro desde cualquier campo.
+ * los asocia a él. El patrón envía el formulario con su botón y con Intro desde un campo de texto.
  *
  * @summary Formulario.
  * @fires submit - Al enviar el formulario, con el botón o con la tecla Intro.

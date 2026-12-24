@@ -37,3 +37,7 @@ test('una prop que falta en un lado es un problema', () => {
   assert.match(propProblems([{ prop: state }], [])[0], /"state" está en el código y no en el contrato/)
   assert.match(propProblems([], [state])[0], /"state" está en el contrato y no en el código/)
 })
+
+test('una prop repetida en el contrato es un problema, aunque la primera sea correcta', () => {
+  assert.match(propProblems([{ prop: loading }], [loading, { ...loading, default: true }])[0], /"loading" está repetida en el contrato/)
+})

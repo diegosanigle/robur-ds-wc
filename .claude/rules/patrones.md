@@ -16,6 +16,8 @@ paths:
   colores de texto. Fondos, bordes, radios y sombras los ponen los componentes.
 - Las reglas de un patrón hablan de orden, jerarquía y textos: cuál es la acción principal,
   cuántos toques hacen falta, qué se dice y qué no.
+- Cada prop de sí o no (`loading`, `saving`…) tiene una story que la activa y comprueba qué pasa, no
+  solo la enseña. Si el contrato habla de teclas, hay una story que lo usa con el teclado.
 - Si una pantalla necesita algo que ningún patrón cubre y va a repetirse, propón un patrón nuevo.
 - Un evento lleva un solo dato en `detail`. Si el aviso lleva dos, van en un objeto:
   `exercise-change` con `{ id, completed }`.
