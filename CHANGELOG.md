@@ -1,5 +1,15 @@
 # @robur-ds/wc
 
+## 1.0.5
+
+### Patch Changes
+
+- [`6385188`](https://github.com/diegosanigle/robur-ds-wc/commit/6385188ec122d50cc913b44aa656012b3d8fb60b) Thanks [@diegosanigle](https://github.com/diegosanigle)! - En `FormLayout`, la tecla Intro ya no envía el formulario otra vez si hay un envío en curso. Antes, con
+  `submitting`, solo se bloqueaba el botón.
+
+  Los contratos de `ConfirmSheet` y `FormLayout` dicen dos cosas que faltaban: la hoja se cierra y la
+  fila se quita a la vez, y los campos pueden ser también `Select`. No tienes que cambiar nada.
+
 ## 1.0.4
 
 ### Patch Changes
