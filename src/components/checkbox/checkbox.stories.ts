@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburCheckbox } from './checkbox'
 import './checkbox'
@@ -35,7 +35,12 @@ export const Interaccion: Story = {
     const box = inside(canvasElement, 'robur-checkbox')
     await userEvent.click(box.getByText('Flexiones'))
     await expect(box.getByRole('checkbox', { name: 'Flexiones' })).toBeChecked()
-    await expect(canvasElement.querySelector('robur-checkbox')!.checked).toBe(true)
+    const element = canvasElement.querySelector('robur-checkbox')!
+    await expect(element.checked).toBe(true)
+    // Quien escucha `change` puede devolverla a su estado anterior, como con una casilla nativa.
+    element.addEventListener('change', () => (element.checked = true), { once: true })
+    await userEvent.click(box.getByText('Flexiones'))
+    await waitFor(() => expect(box.getByRole('checkbox', { name: 'Flexiones' })).toBeChecked())
   },
 }
 

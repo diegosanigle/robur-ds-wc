@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { live } from 'lit/directives/live.js'
 import { base } from '../../styles/shared'
 
 /**
@@ -116,7 +117,7 @@ export class RoburCheckbox extends LitElement {
           <input
             id="box"
             type="checkbox"
-            .checked=${this.checked}
+            .checked=${live(this.checked)}
             ?disabled=${this.disabled}
             aria-labelledby="label"
             aria-describedby=${this.hint ? 'hint' : nothing}

@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
+import { live } from 'lit/directives/live.js'
 import { base } from '../../styles/shared'
 import '../checkbox'
 
@@ -54,7 +55,7 @@ export class RoburExerciseRow extends LitElement {
   render() {
     return html`
       <div class="row">
-        <robur-checkbox label=${this.name} hint=${this.target ?? ''} .checked=${Boolean(this.completed)} @change=${this.#onChange}></robur-checkbox>
+        <robur-checkbox label=${this.name} hint=${this.target ?? ''} .checked=${live(Boolean(this.completed))} @change=${this.#onChange}></robur-checkbox>
         <div class="fields" ?hidden=${!this.hasFields}>
           <slot @slotchange=${this.#onSlotChange}></slot>
         </div>
@@ -69,6 +70,8 @@ export class RoburExerciseRow extends LitElement {
   #onChange(event: Event) {
     const completed = (event.target as HTMLInputElement).checked
     this.dispatchEvent(new CustomEvent('completed-change', { detail: completed, bubbles: true, composed: true }))
+    // La casilla se marca sola al pulsarla. Si la pantalla no acepta el cambio, vuelve a lo que dice `completed`.
+    this.requestUpdate()
   }
 }
 
