@@ -95,7 +95,8 @@ export const TresToques: Story = {
     const log = canvasElement.querySelector('robur-session-log')!
     // Un lector de pantalla dice cuántos ejercicios hay: son una lista.
     await expect(within(shadowOf(log).getByRole('list')).getAllByRole('listitem')).toHaveLength(2)
-    const chip = [...log.shadowRoot!.querySelectorAll('robur-chip')].find((c) => c.textContent === 'Pierna')!
+    const group = shadowOf(log).getByRole('group', { name: 'Tipo de día' })
+    const chip = [...group.querySelectorAll('robur-chip')].find((c) => c.textContent === 'Pierna')!
     await userEvent.click(shadowOf(chip).getByRole('button', { name: 'Pierna' }))
     await log.updateComplete
     const checkbox = () => inside(log.shadowRoot!, 'robur-exercise-row', 'robur-checkbox').getByRole('checkbox', { name: 'Sentadilla' })
