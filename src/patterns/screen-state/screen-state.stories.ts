@@ -102,3 +102,13 @@ export const ReintentoFallido: Story = {
     await expect(document.body).toHaveFocus()
   },
 }
+
+/** Sin nadie que escuche el reintento, el error se explica y no ofrece un botón que no haría nada. */
+export const SinReintento: Story = {
+  // Sin args: Storybook añade su propio onRetry a los de la story, y aquí no tiene que escuchar nadie.
+  render: () => html`<robur-screen-state state="error"></robur-screen-state>`,
+  play: async ({ canvasElement }) => {
+    await expect(inside(canvasElement, 'robur-screen-state').getByRole('alert')).toHaveTextContent('Comprueba la conexión y vuelve a intentarlo.')
+    await expect(canvasElement.querySelector('robur-screen-state')!.shadowRoot!.querySelector('robur-button')).toBeNull()
+  },
+}

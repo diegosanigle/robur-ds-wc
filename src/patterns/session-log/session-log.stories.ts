@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect, fn, userEvent } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { inside, shadowOf } from '../../stories/shadow'
 import type { RoburSessionLog, SessionExercise } from './session-log'
 import './session-log'
@@ -56,7 +56,16 @@ type Story = StoryObj<Args>
 
 export const Default: Story = {}
 
-export const Guardando: Story = { args: { saving: true } }
+/** Mientras se guarda, el botón no guarda otra vez. */
+export const Guardando: Story = {
+  args: { saving: true },
+  play: async ({ canvasElement, args }) => {
+    const save = inside(canvasElement, 'robur-session-log', 'robur-button').getByRole('button', { name: 'Guardar sesión' })
+    await expect(save).toHaveAttribute('aria-busy', 'true')
+    await userEvent.click(save)
+    await expect(args.onSave).not.toHaveBeenCalled()
+  },
+}
 
 /** Comprueba la regla de los tres toques: tipo de día, ejercicio hecho y guardar. */
 export const TresToques: Story = {
@@ -74,6 +83,7 @@ export const TresToques: Story = {
         }}
         @exercise-change=${(event: CustomEvent<{ id: string; completed: boolean }>) => {
           const { id, completed } = event.detail
+          args.onExerciseChange(event.detail)
           done = completed ? [...done, id] : done.filter((d) => d !== id)
           log(event).exercises = build(log(event).dayType, done)
         }}
@@ -83,6 +93,8 @@ export const TresToques: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const log = canvasElement.querySelector('robur-session-log')!
+    // Un lector de pantalla dice cuántos ejercicios hay: son una lista.
+    await expect(within(shadowOf(log).getByRole('list')).getAllByRole('listitem')).toHaveLength(2)
     const chip = [...log.shadowRoot!.querySelectorAll('robur-chip')].find((c) => c.textContent === 'Pierna')!
     await userEvent.click(shadowOf(chip).getByRole('button', { name: 'Pierna' }))
     await log.updateComplete
@@ -106,5 +118,27 @@ export const CasosLimite: Story = {
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector('[data-testid="caja"]')!
     await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+/** El flujo entero sin ratón: elegir el tipo de día, marcar, desmarcar y guardar. */
+export const Teclado: Story = {
+  render: TresToques.render,
+  play: async ({ canvasElement, args }) => {
+    const log = canvasElement.querySelector('robur-session-log')!
+    const chip = (name: string) => shadowOf([...log.shadowRoot!.querySelectorAll('robur-chip')].find((c) => c.textContent === name)!).getByRole('button', { name })
+    // userEvent.tab() no entra en el Shadow DOM: el foco se pone a mano y las teclas se prueban igual.
+    chip('Pierna').focus()
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(chip('Pierna')).toHaveAttribute('aria-pressed', 'true'))
+    await expect(chip('Empuje')).toHaveAttribute('aria-pressed', 'false')
+    inside(log.shadowRoot!, 'robur-exercise-row', 'robur-checkbox').getByRole('checkbox', { name: 'Sentadilla' }).focus()
+    await userEvent.keyboard(' ')
+    await expect(args.onExerciseChange).toHaveBeenLastCalledWith({ id: 'sentadilla', completed: true })
+    await userEvent.keyboard(' ')
+    await expect(args.onExerciseChange).toHaveBeenLastCalledWith({ id: 'sentadilla', completed: false })
+    inside(log.shadowRoot!, 'robur-button').getByRole('button', { name: 'Guardar sesión' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onSave).toHaveBeenCalledOnce()
   },
 }

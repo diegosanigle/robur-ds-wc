@@ -26,7 +26,8 @@
     "La descripción dice qué se pierde, en una frase y sin dramatizar.",
     "El botón danger repite el verbo: «Borrar sesión», nunca «Sí» o «Aceptar».",
     "Cancelar siempre está, debajo del danger y con el mismo ancho.",
-    "Si la hoja sale de otra hoja, la primera se cierra antes: una sola hoja abierta a la vez."
+    "Si la hoja sale de otra hoja, la primera se cierra antes: una sola hoja abierta a la vez.",
+    "Al terminar una acción con loading, la hoja se cierra y la fila se quita a la vez: si la fila desaparece después, el foco se pierde."
   ],
   "accessibility": [
     "Es una Sheet: diálogo modal con nombre, que se cierra con Escape y devuelve el foco.",

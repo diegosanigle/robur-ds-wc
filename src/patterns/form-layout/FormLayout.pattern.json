@@ -21,7 +21,7 @@
   ],
   "components": ["Button"],
   "rules": [
-    "Los campos son Input o Checkbox del sistema, uno por fila, en el orden en que se rellenan.",
+    "Los campos son Input, Select o Checkbox del sistema, uno por fila, en el orden en que se rellenan.",
     "Como mucho seis campos.",
     "Una sola acción principal, a todo el ancho, y debajo la de cancelar.",
     "El botón principal dice qué pasa: «Guardar ejercicio», no «Enviar».",

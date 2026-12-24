@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { coverage } from './stories.mjs'
+import { coverage, storyId, untestedProps } from './stories.mjs'
 
 const contract = {
   props: [{ name: 'variant', type: 'enum', values: ['primary', 'danger'], default: 'primary' }, { name: 'loading', type: 'boolean' }],
@@ -37,4 +37,24 @@ ${KEYS}`)
 test('un componente sin foco que se cierra con Escape también necesita la story de teclado', () => {
   const sheet = { props: [], states: ['open'], accessibility: ['Se cierra con Escape.'] }
   assert.match(coverage(sheet, file('export const Open: Story = {}'))[0], /teclado/)
+})
+
+test('un patrón necesita una story que active cada prop de sí o no y compruebe algo', () => {
+  const form = { props: [{ name: 'submitting', type: 'boolean', default: false }, { name: 'open', type: 'boolean', required: true }] }
+  const shown = file('export const Enviando: Story = { args: { submitting: true } }')
+  const tested = file(`export const Enviando: Story = { args: { submitting: true }, play: async () => { await expect(save).toHaveAttribute('aria-busy', 'true') } }`)
+  assert.equal(untestedProps(form, shown).length, 1)
+  assert.match(untestedProps(form, shown)[0], /submitting/)
+  assert.deepEqual(untestedProps(form, tested), [])
+})
+
+test('la tecla Intro también es teclado, y escribir con {Enter} la prueba', () => {
+  const form = { props: [], accessibility: ['Es un <form>: se envía también con la tecla Intro.'] }
+  assert.match(coverage(form, file('export const Default: Story = {}'))[0], /teclado/)
+  assert.deepEqual(coverage(form, file(`export const Interaccion: Story = { play: async () => { await userEvent.type(name, 'Sentadilla{Enter}') } }`)), [])
+})
+
+test('el id de una story es el mismo que le da Storybook', () => {
+  assert.equal(storyId('Componentes/HeatmapYear', 'CincuentaYDosSemanas'), 'componentes-heatmapyear--cincuenta-y-dos-semanas')
+  assert.equal(storyId('Patrones/ConfirmSheet', 'ConBoton'), 'patrones-confirmsheet--con-boton')
 })

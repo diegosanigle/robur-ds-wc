@@ -45,6 +45,8 @@ export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement, args }) => {
     const dialog = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    const cancel = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
+    await expect(shadowOf(cancel).getByRole('button', { name: 'Cancelar' })).toBeDisabled()
     await userEvent.click(inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('button', { name: 'Cerrar' }))
     // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
     await expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(false)
@@ -83,7 +85,9 @@ export const ConBoton: Story = {
   },
   play: async ({ canvasElement }) => {
     const trigger = canvasElement.querySelector('robur-button')!
-    await userEvent.click(shadowOf(trigger).getByRole('button', { name: 'Borrar sesión' }))
+    // Con la tecla Intro, sin ratón.
+    shadowOf(trigger).getByRole('button', { name: 'Borrar sesión' }).focus()
+    await userEvent.keyboard('{Enter}')
     const dialog = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('dialog', { name: '¿Borrar esta sesión?' })
     await waitFor(() => expect(dialog).toBeVisible())
     const cancel = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
@@ -143,5 +147,18 @@ export const BorrarFila: Story = {
     // Al cambiar de ventana el navegador también lanza blur: el foco sigue siendo suyo.
     list.dispatchEvent(new FocusEvent('blur'))
     await expect(list).toHaveFocus()
+  },
+}
+
+/** Cerrar la hoja de cualquier forma equivale a cancelar: con el botón Cerrar y con Escape. */
+export const CerrarCancela: Story = {
+  play: async ({ canvasElement, args }) => {
+    const sheet = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet')
+    await expect(inside(canvasElement, 'robur-confirm-sheet').getByText('Se borran también sus ejercicios y deja de contar en el heatmap.')).toBeVisible()
+    await userEvent.click(sheet.getByRole('button', { name: 'Cerrar' }))
+    await expect(args.onCancel).toHaveBeenCalledTimes(1)
+    // Lo que lanza el navegador con Escape.
+    sheet.getByRole('dialog').dispatchEvent(new Event('cancel', { cancelable: true }))
+    await expect(args.onCancel).toHaveBeenCalledTimes(2)
   },
 }

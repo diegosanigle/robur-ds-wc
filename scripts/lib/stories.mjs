@@ -7,8 +7,8 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 // Estados que no se pueden fijar en una story: se ven al usar el componente. Los cubre la
 // story de teclado.
 const LIVE = ['pressed', 'focus']
-// Una story prueba el teclado si lo usa: Tab, flechas, Enter, Espacio o Escape.
-const KEYBOARD = /userEvent\.(keyboard|tab)\(/
+// Una story prueba el teclado si lo usa: Tab, flechas, Enter, Espacio o Escape, también al escribir en un campo.
+const KEYBOARD = /userEvent\.(keyboard|tab)\(|\{(Enter|Escape|Tab)\}/
 
 /** Las stories de un fichero: nombre y texto de cada una, y los args comunes del meta. */
 export function parseStories(source) {
@@ -29,7 +29,7 @@ const declared = (text, key = 'states') => [...(new RegExp(`\\b${key}\\s*:\\s*\\
 
 /** ¿Hay que usarlo con teclado? Si tiene foco o su accesibilidad habla de teclas. */
 export const needsKeyboard = (contract) =>
-  (contract.states ?? []).includes('focus') || (contract.accessibility ?? []).some((line) => /\b(Escape|teclado|Tab|Enter|Espacio|flechas?)\b/.test(line))
+  (contract.states ?? []).includes('focus') || (contract.accessibility ?? []).some((line) => /\b(Escape|teclado|Tab|Enter|Intro|Espacio|flechas?)\b/.test(line))
 
 /** Los huecos de un componente: una frase por cada variante, estado o prueba de teclado que falta. */
 export function coverage(contract, source) {
@@ -60,3 +60,16 @@ export function coverage(contract, source) {
   }
   return gaps
 }
+
+/** Las props de sí o no de un patrón (loading, saving…) que ninguna story activa y comprueba. Enseñarla no basta. */
+export function untestedProps(contract, source) {
+  const { stories } = parseStories(source)
+  return (contract.props ?? [])
+    .filter((prop) => prop.type === 'boolean' && !prop.required)
+    .filter((prop) => !stories.some((s) => new RegExp(`(?<![\\w-])${escape(prop.name)}\\s*[:=]\\s*["'{]*true`).test(s.body) && /\bexpect\(/.test(s.body)))
+    .map((prop) => `ninguna story comprueba qué pasa con ${prop.name}: actívala en una con play y expect()`)
+}
+
+/** El id con el que Storybook publica una story: 'Componentes/Button', 'ConError' → componentes-button--con-error. */
+export const storyId = (title, name) =>
+  `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase()}`
