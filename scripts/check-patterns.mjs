@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { cssOf, cssProblems } from './lib/css.mjs'
+import { propProblems } from './lib/contract-props.mjs'
 import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
@@ -46,8 +47,7 @@ for (const { name, slug, file } of patterns) {
   }
   // Props, eventos (onX) y slot (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode(tag, contract)
-  const inCode = fromCode.map(({ prop }) => prop.name)
-  if (!same(inCode, (contract.props ?? []).map((p) => p.name))) fail(`las props del código [${inCode}] no coinciden con las del contrato`)
+  for (const problem of propProblems(fromCode, contract.props)) fail(problem)
   for (const { prop, description } of fromCode) if (!description) fail(`"${prop.name}" no tiene comentario`)
 }
 

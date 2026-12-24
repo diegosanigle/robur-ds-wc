@@ -37,3 +37,14 @@ test('los patrones del sistema no dan ningún aviso', () => {
   assert.ok(patterns.length >= 5)
   for (const { name, slug, file } of patterns) assert.deepEqual(layerProblems(readFileSync(file(`${slug}.ts`), 'utf8')), [], name)
 })
+
+test('un role que depende de una condición también cuenta, pero no una comparación', () => {
+  assert.equal(layerProblems('html`<div role=${x ? \'button\' : nothing}>Hola</div>`').length, 1)
+  assert.deepEqual(layerProblems('html`<div role=${type === \'button\' ? \'status\' : \'alert\'}>Hola</div>`'), [])
+})
+
+test('un comentario puede nombrar un control, y una dirección no es un comentario', () => {
+  assert.deepEqual(layerProblems('/* Antes era un <button>. */ html`<p>Hola</p>`'), [])
+  assert.deepEqual(layerProblems('// Antes era un <button>.\nhtml`<p>Hola</p>`'), [])
+  assert.equal(layerProblems('html`https://robur.dev <button>Hola</button>`').length, 1)
+})
