@@ -33,13 +33,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2 # la v2 es la que entiende Changesets 3
         with:
-          version: npm run version-packages
-          publish: npm run release
-          title: Versión
-          commit: Versión
-          createGithubReleases: true
+          version-script: npm run version-packages
+          publish-script: npm run release
+          pr-title: Versión
+          commit-message: Versión
+          create-github-releases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
