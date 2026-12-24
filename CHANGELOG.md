@@ -1,5 +1,16 @@
 # @robur-ds/wc
 
+## 1.0.2
+
+### Patch Changes
+
+- [`8f1fc55`](https://github.com/diegosanigle/robur-ds-wc/commit/8f1fc5507108404ca414456b65e9be84e069274b) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Corrige `Button`, `Input` y `Select` en casos límite. No tienes que cambiar nada.
+
+  - `Button` conserva el foco al pasar a `loading`. Mientras carga sigue sin admitir
+    clics ni enviar el formulario.
+  - Una palabra muy larga, sin espacios, parte en líneas en `Button` y en las etiquetas y mensajes de
+    `Input` y `Select`. Antes se salía de la pantalla en un móvil.
+
 ## 1.0.1
 
 ### Patch Changes
