@@ -81,7 +81,10 @@ export class RoburScreenState extends LitElement {
   }
 
   updated(changed: PropertyValues<this>) {
-    if (changed.has('state')) this.#restoreFocus?.()
+    if (!changed.has('state')) return
+    this.#restoreFocus?.()
+    // Si ha vuelto a fallar, el reintento ha terminado.
+    if (this.state === 'error') this.#restoreFocus = undefined
   }
 
   /** @internal */

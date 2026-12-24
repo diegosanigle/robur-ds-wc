@@ -11,14 +11,19 @@ function lost() {
   return !element || element === document.body || element.getClientRects().length === 0
 }
 
-/** Da el foco a un elemento aunque no sea un control. El tabindex se quita al salir de él. */
+/** Da el foco a un elemento aunque no sea un control. El tabindex se quita al salir de él, no al cambiar de ventana. */
 function focusOn(element: HTMLElement) {
   element.focus({ preventScroll: true })
-  if (!lost()) return
+  if (!lost() || element.hasAttribute('tabindex')) return
   element.setAttribute('tabindex', '-1')
   element.focus({ preventScroll: true })
-  if (lost()) element.removeAttribute('tabindex')
-  else element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true })
+  if (lost()) return element.removeAttribute('tabindex')
+  const leave = () => {
+    if ((element.getRootNode() as Document | ShadowRoot).activeElement === element) return
+    element.removeAttribute('tabindex')
+    element.removeEventListener('blur', leave)
+  }
+  element.addEventListener('blur', leave)
 }
 
 /**

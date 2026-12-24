@@ -17,7 +17,13 @@ test('una etiqueta cualquiera que hace de control también lo es', () => {
   }
 })
 
+test('los controles se ven también en una plantilla dentro de otra, y detrás de ella', () => {
+  assert.equal(layerProblems('html`<h2>Hola</h2>${x ? html`<div role="button">Hola</div>` : nothing}`').length, 1)
+  assert.equal(layerProblems('html`${x ? html`<p>Hola</p>` : nothing}<button>Hola</button>`').length, 1)
+})
+
 test('los roles que solo describen no son un problema', () => {
+  assert.deepEqual(layerProblems('html`<div data-role="button">Hola</div>`'), [])
   for (const role of ['status', 'alert', 'group', 'list']) assert.deepEqual(layerProblems(`html\`<div role="${role}">Hola</div>\``), [])
 })
 

@@ -138,6 +138,10 @@ export const BorrarFila: Story = {
     const confirm = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelector('robur-button[variant="danger"]')!
     await userEvent.click(shadowOf(confirm).getByRole('button', { name: 'Borrar sesión' }))
     await expect(trigger.isConnected).toBe(false)
-    await waitFor(() => expect(canvasElement.querySelector('ul')).toHaveFocus())
+    const list = canvasElement.querySelector('ul')!
+    await waitFor(() => expect(list).toHaveFocus())
+    // Al cambiar de ventana el navegador también lanza blur: el foco sigue siendo suyo.
+    list.dispatchEvent(new FocusEvent('blur'))
+    await expect(list).toHaveFocus()
   },
 }

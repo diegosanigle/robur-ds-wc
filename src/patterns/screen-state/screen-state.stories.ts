@@ -74,3 +74,31 @@ export const Reintento: Story = {
     await waitFor(() => expect(section).toHaveFocus())
   },
 }
+
+/** Si vuelve a fallar, el reintento ha terminado: una recarga posterior no mueve el foco de quien ya lo ha soltado. */
+export const ReintentoFallido: Story = {
+  render: () => html`
+    <robur-screen-state
+      state="error"
+      @retry=${(event: Event) => {
+        const screen = event.currentTarget as RoburScreenState
+        screen.state = 'loading'
+        setTimeout(() => (screen.state = 'error'), 200)
+        setTimeout(() => (screen.state = 'loading'), 600)
+      }}
+    ></robur-screen-state>
+  `,
+  play: async ({ canvasElement }) => {
+    const inScreen = inside(canvasElement, 'robur-screen-state')
+    await userEvent.click(inside(canvasElement, 'robur-screen-state', 'robur-button').getByRole('button', { name: 'Reintentar' }))
+    await waitFor(() => expect(inScreen.getByRole('status')).toBeVisible())
+    await waitFor(() => expect(inScreen.getByRole('alert')).toBeVisible())
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(document.body).not.toHaveFocus()
+    // Suelta el foco, y la pantalla vuelve a cargar sola.
+    ;(document.activeElement as HTMLElement).blur()
+    await waitFor(() => expect(inScreen.getByRole('status')).toBeVisible())
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(document.body).toHaveFocus()
+  },
+}
