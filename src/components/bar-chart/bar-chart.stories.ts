@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburBarChart } from './bar-chart'
 import './bar-chart'
@@ -54,5 +54,33 @@ export const CasosLimite: Story = {
     const box = canvasElement.querySelector<HTMLElement>('#caja')!
     await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
     await expect(canvas.getAllByRole('row').map((row) => row.textContent?.replace(/\s+/g, ''))).toEqual(['L2', 'L3', 'M0'])
+  },
+}
+
+const KILOS = [2480, 3120, 2890, 0, 2750, 3310, 2990, 3050, 1980, 3420, 3210, 12600].map((value, i) => ({ label: String(35 + i), value }))
+
+/** Si las cifras no caben, toda la gráfica pasa a miles y lo dice bajo el título. Con sitio, vuelven completas. */
+export const CifrasLargas: Story = {
+  args: { title: 'Volumen semanal (kg), últimas 12 semanas', data: KILOS },
+  render: (args) => html`
+    <div class="caja" style="width: 20rem"><robur-bar-chart .title=${args.title} .data=${args.data}></robur-bar-chart></div>
+  `,
+  play: async ({ canvasElement }) => {
+    const canvas = inside(canvasElement, 'robur-bar-chart')
+    const box = canvasElement.querySelector<HTMLElement>('.caja')!
+    const figures = () => [...canvasElement.querySelector('robur-bar-chart')!.shadowRoot!.querySelectorAll('.figure')]
+    const texts = () => figures().map((figure) => figure.textContent?.trim())
+    await waitFor(() => expect(canvas.getByText('En miles')).toBeVisible())
+    await expect(texts()).toEqual(['2,5', '3,1', '2,9', '', '2,8', '3,3', '3', '3,1', '2', '3,4', '3,2', '13'])
+    const boxes = figures().filter((figure) => figure.textContent?.trim()).map((figure) => figure.getBoundingClientRect())
+    for (const [i, rect] of boxes.slice(1).entries()) await expect(boxes[i].right).toBeLessThanOrEqual(rect.left)
+    // La tabla oculta conserva la cifra exacta.
+    await expect(canvas.getByRole('row', { name: '35 2.480' })).toBeInTheDocument()
+    box.style.width = '48rem'
+    await waitFor(() => expect(canvas.queryByText('En miles')).toBeNull())
+    await expect(texts()[0]).toBe('2.480')
+    await expect(texts()[11]).toBe('12.600')
+    box.style.width = '20rem'
+    await waitFor(() => expect(canvas.getByText('En miles')).toBeVisible())
   },
 }

@@ -18,6 +18,7 @@ Gráfica de barras en una tarjeta: una cifra por periodo, con su valor encima.
 - Una barra a cero no se dibuja ni lleva cifra; su etiqueta sí aparece.
 - Si todas valen cero, el área queda vacía con las etiquetas debajo.
 - Una etiqueta que no cabe bajo su barra se corta con «…».
+- Si las cifras no caben sobre sus barras, toda la gráfica pasa a miles o a millones y lo dice bajo el título; la tabla oculta conserva la cifra exacta.
 
 ## Errores
 
