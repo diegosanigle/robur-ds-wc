@@ -56,7 +56,7 @@ type Story = StoryObj<Args>
 
 export const Default: Story = {}
 
-/** Mientras se guarda, el botón no guarda otra vez. */
+/** Mientras se guarda, el botón no guarda otra vez y no se aceptan cambios. */
 export const Guardando: Story = {
   args: { saving: true },
   play: async ({ canvasElement, args }) => {
@@ -64,6 +64,14 @@ export const Guardando: Story = {
     await expect(save).toHaveAttribute('aria-busy', 'true')
     await userEvent.click(save)
     await expect(args.onSave).not.toHaveBeenCalled()
+    // Lo que se ve es lo que se está guardando: ni el tipo de día ni los ejercicios cambian.
+    const log = canvasElement.querySelector('robur-session-log')!.shadowRoot!
+    await userEvent.click(shadowOf(log.querySelectorAll('robur-chip')[1]).getByRole('button', { name: 'Tirón' }))
+    const checkbox = inside(log, 'robur-exercise-row', 'robur-checkbox').getByRole('checkbox', { name: 'Press de hombro' })
+    await userEvent.click(checkbox)
+    await waitFor(() => expect(checkbox).not.toBeChecked())
+    await expect(args.onDayTypeChange).not.toHaveBeenCalled()
+    await expect(args.onExerciseChange).not.toHaveBeenCalled()
   },
 }
 
@@ -152,5 +160,28 @@ export const CambioRechazado: Story = {
     await expect(args.onExerciseChange).toHaveBeenCalledOnce()
     await expect(args.onExerciseChange).toHaveBeenLastCalledWith({ id: 'press', completed: true })
     await waitFor(() => expect(checkbox).not.toBeChecked())
+  },
+}
+
+/** Ni barra de progreso ni recuento, y un ejercicio sin marcar no se señala: fuera solo se oye `exercise-change`. */
+export const SinObjetivos: Story = {
+  args: { exercises: build('Empuje', ['press']) },
+  play: async ({ canvasElement, args }) => {
+    const leaked = fn()
+    canvasElement.addEventListener('completed-change', leaked)
+    const log = canvasElement.querySelector('robur-session-log')!.shadowRoot!
+    // Las filas pintan sus textos dentro: aquí se ve solo lo que pone el patrón.
+    await expect(log).toHaveTextContent(/^Registrar sesión\s*Empuje\s*Tirón\s*Pierna\s*Guardar sesión$/)
+    await expect(log.querySelectorAll('[role="progressbar"], progress, meter')).toHaveLength(0)
+    const [, pending] = log.querySelectorAll('robur-exercise-row')
+    await expect(shadowOf(pending).queryByRole('alert')).toBeNull()
+    await expect(pending.shadowRoot!.querySelector('robur-checkbox')!.hint).toBe('3 series × 15 reps')
+    // Guardar es la única acción principal y ocupa todo el ancho.
+    const save = inside(log, 'robur-button').getByRole('button', { name: 'Guardar sesión' })
+    await expect(getComputedStyle(save).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    await expect(Math.round(save.getBoundingClientRect().width)).toBe(Math.round(canvasElement.querySelector('robur-session-log')!.getBoundingClientRect().width))
+    await userEvent.click(inside(log, 'robur-exercise-row', 'robur-checkbox').getByRole('checkbox', { name: 'Press de hombro' }))
+    await expect(args.onExerciseChange).toHaveBeenCalledOnce()
+    await expect(leaked).not.toHaveBeenCalled()
   },
 }

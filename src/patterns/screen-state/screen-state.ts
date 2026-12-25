@@ -72,7 +72,7 @@ export class RoburScreenState extends LitElement {
     return html`
       <div role="alert" class="error">
         <h2>No se han podido cargar los datos</h2>
-        <p>${this.message ?? 'Comprueba la conexión y vuelve a intentarlo.'}</p>
+        <p>${this.message || 'Comprueba la conexión y vuelve a intentarlo.'}</p>
         ${this.#retryable()
           ? html`<div class="action"><robur-button variant="secondary" @click=${this.#retry}>Reintentar</robur-button></div>`
           : nothing}

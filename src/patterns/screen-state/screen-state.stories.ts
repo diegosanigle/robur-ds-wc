@@ -112,3 +112,15 @@ export const SinReintento: Story = {
     await expect(canvasElement.querySelector('robur-screen-state')!.shadowRoot!.querySelector('robur-button')).toBeNull()
   },
 }
+
+/** Con un mensaje vacío explica el error igual que sin mensaje: no deja un hueco. */
+export const MensajeVacio: Story = {
+  args: { state: 'error', message: '', onRetry: fn() },
+  play: async ({ canvasElement }) => {
+    const screen = inside(canvasElement, 'robur-screen-state')
+    await expect(screen.getByText('Comprueba la conexión y vuelve a intentarlo.')).toBeVisible()
+    // Reintentar es una acción secundaria: no lleva fondo.
+    const retry = inside(canvasElement, 'robur-screen-state', 'robur-button').getByRole('button', { name: 'Reintentar' })
+    await expect(getComputedStyle(retry).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}

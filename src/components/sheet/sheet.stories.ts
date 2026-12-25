@@ -119,3 +119,34 @@ export const QuitarAbierta: Story = {
     await waitFor(() => expect(canvasElement.querySelector('ul')).toHaveFocus())
   },
 }
+
+/** Es modal, y tocar fuera avisa; tocar dentro, no. */
+export const TocarFuera: Story = {
+  play: async ({ canvasElement, args }) => {
+    const sheet = inside(canvasElement, 'robur-sheet').getByRole<HTMLDialogElement>('dialog', { name: 'Semana 14' })
+    await expect(sheet.matches(':modal')).toBe(true)
+    await userEvent.click(canvasElement.querySelector('robur-sheet p')!)
+    await expect(args.onClose).not.toHaveBeenCalled()
+    // Un toque en el velo le llega al propio <dialog>.
+    await userEvent.click(sheet)
+    await expect(args.onClose).toHaveBeenCalledOnce()
+  },
+}
+
+/** Si la pantalla deja la hoja abierta, cada Escape avisa una sola vez. */
+export const EscapeRepetida: Story = {
+  play: async ({ canvasElement, args }) => {
+    const sheet = inside(canvasElement, 'robur-sheet').getByRole<HTMLDialogElement>('dialog', { name: 'Semana 14' })
+    // Lo que lanza Chrome: la primera Escape se puede impedir; la segunda no, y llegan `cancel` y `close`.
+    for (const times of [1, 3]) {
+      await expect(sheet.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(false)
+      await expect(args.onClose).toHaveBeenCalledTimes(times)
+      sheet.dispatchEvent(new Event('cancel'))
+      sheet.close()
+      await waitFor(() => expect(args.onClose).toHaveBeenCalledTimes(times + 1))
+      await new Promise((done) => setTimeout(done, 50))
+      await expect(args.onClose).toHaveBeenCalledTimes(times + 1)
+      await expect(sheet).toBeVisible()
+    }
+  },
+}

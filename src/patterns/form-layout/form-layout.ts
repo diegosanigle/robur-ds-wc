@@ -7,7 +7,7 @@ import '../../components/button'
  * Un formulario: título, campos y acciones en el orden de siempre.
  *
  * El `<form>` vive en el Shadow DOM y los campos llegan por el slot, así que el navegador no
- * los asocia a él. El patrón envía el formulario con su botón y con Intro desde un campo de texto.
+ * los asocia a él. El patrón envía el formulario con su botón y con Intro desde un campo.
  *
  * @summary Formulario.
  * @fires submit - Al enviar el formulario, con el botón o con la tecla Intro.
@@ -22,7 +22,7 @@ export class RoburFormLayout extends LitElement {
   @property({ attribute: 'submit-label' }) submitLabel!: string
   /** Texto del botón para salir sin guardar. Si no se pasa, no hay botón. */
   @property({ attribute: 'cancel-label' }) cancelLabel?: string
-  /** El envío está en curso: bloquea el botón principal. */
+  /** El envío está en curso: bloquea los dos botones. */
   @property({ type: Boolean, reflect: true }) submitting = false
 
   /** @internal */
@@ -69,7 +69,7 @@ export class RoburFormLayout extends LitElement {
         <div class="actions">
           <robur-button type="submit" full-width ?loading=${this.submitting}>${this.submitLabel}</robur-button>
           ${this.cancelLabel
-            ? html`<robur-button variant="secondary" full-width @click=${this.#cancel}>${this.cancelLabel}</robur-button>`
+            ? html`<robur-button variant="secondary" full-width ?disabled=${this.submitting} @click=${this.#cancel}>${this.cancelLabel}</robur-button>`
             : nothing}
         </div>
       </form>
@@ -82,11 +82,11 @@ export class RoburFormLayout extends LitElement {
     this.dispatchEvent(new CustomEvent('submit', { bubbles: true, composed: true }))
   }
 
-  /** Intro en un campo de una línea envía, como en un formulario nativo. Con un envío en curso, no. */
+  /** Intro en un campo, una lista o una casilla envía, como en un formulario nativo. Con un envío en curso, no. */
   #onKeyDown(event: KeyboardEvent) {
     if (event.key !== 'Enter' || event.isComposing) return
     const field = event.composedPath()[0]
-    if (field instanceof HTMLInputElement && field.type !== 'checkbox') {
+    if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
       event.preventDefault()
       if (!this.submitting) this.form.requestSubmit()
     }

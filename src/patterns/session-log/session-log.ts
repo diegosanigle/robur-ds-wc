@@ -29,7 +29,7 @@ export class RoburSessionLog extends LitElement {
   @property({ attribute: 'day-type' }) dayType!: string
   /** Los ejercicios del día elegido. */
   @property({ attribute: false }) exercises!: SessionExercise[]
-  /** El guardado está en curso. */
+  /** El guardado está en curso: no se guarda otra vez ni se aceptan cambios. */
   @property({ type: Boolean, reflect: true }) saving = false
 
   static styles = [
@@ -95,11 +95,14 @@ export class RoburSessionLog extends LitElement {
   }
 
   // Cada evento con su nombre escrito: el manifiesto los lee de aquí.
+  // Mientras se guarda, lo que se ve es lo que se está guardando: los cambios no salen de aquí.
   #dayType(dayType: string) {
+    if (this.saving) return
     this.dispatchEvent(new CustomEvent('day-type-change', { detail: dayType, bubbles: true, composed: true }))
   }
 
   #exercise(id: string, completed: boolean) {
+    if (this.saving) return
     this.dispatchEvent(new CustomEvent('exercise-change', { detail: { id, completed }, bubbles: true, composed: true }))
   }
 

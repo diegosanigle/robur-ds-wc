@@ -66,7 +66,12 @@ export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     await expect(inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet').getByRole('dialog', { name: '¿Borrar esta sesión?' })).toBeVisible()
     const [confirm, cancel] = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelectorAll('robur-button')
-    await userEvent.click(inside(confirm.shadowRoot!).getByRole('button', { name: 'Borrar sesión' }))
+    // Ninguna de las dos lleva fondo; la de borrar va en el color de peligro. Las dos miden lo mismo.
+    const [danger, secondary] = [confirm, cancel].map((button) => shadowOf(button).getByRole('button'))
+    await expect(getComputedStyle(danger).color).not.toBe(getComputedStyle(secondary).color)
+    await expect(danger.offsetWidth).toBe(secondary.offsetWidth)
+    await expect(danger.getBoundingClientRect().top).toBeLessThan(secondary.getBoundingClientRect().top)
+    await userEvent.click(danger)
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(inside(cancel.shadowRoot!).getByRole('button', { name: 'Cancelar' }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
@@ -157,6 +162,8 @@ export const BorrarFila: Story = {
 /** Cerrar la hoja de cualquier forma equivale a cancelar: con el botón Cerrar y con Escape. */
 export const CerrarCancela: Story = {
   play: async ({ canvasElement, args }) => {
+    const leaked = fn()
+    canvasElement.addEventListener('close', leaked)
     const sheet = inside(canvasElement, 'robur-confirm-sheet', 'robur-sheet')
     await expect(inside(canvasElement, 'robur-confirm-sheet').getByText('Se borran también sus ejercicios y deja de contar en el heatmap.')).toBeVisible()
     await userEvent.click(sheet.getByRole('button', { name: 'Cerrar' }))
@@ -164,5 +171,10 @@ export const CerrarCancela: Story = {
     // Lo que lanza el navegador con Escape.
     sheet.getByRole('dialog').dispatchEvent(new Event('cancel', { cancelable: true }))
     await expect(args.onCancel).toHaveBeenCalledTimes(2)
+    // Y tocando fuera: el toque le llega al propio <dialog>.
+    await userEvent.click(sheet.getByRole('dialog'))
+    await expect(args.onCancel).toHaveBeenCalledTimes(3)
+    // El `close` de la hoja de dentro no sale: fuera solo se oye `cancel`.
+    await expect(leaked).not.toHaveBeenCalled()
   },
 }

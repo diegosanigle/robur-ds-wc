@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, type TemplateResult } from 'lit'
 import { expect, fn, userEvent } from 'storybook/test'
 import { inside, shadowOf } from '../../stories/shadow'
+import '../../components/checkbox'
 import '../../components/input'
+import '../../components/select'
 import type { RoburFormLayout } from './form-layout'
 import './form-layout'
 
@@ -67,6 +69,11 @@ export const Enviando: Story = {
     await userEvent.type(name, 'Sentadilla{Enter}')
     await userEvent.click(save)
     await expect(args.onSubmit).not.toHaveBeenCalled()
+    // Salir no detendría el envío: Cancelar espera.
+    const cancel = canvasElement.querySelector('robur-form-layout')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
+    await expect(shadowOf(cancel).getByRole('button', { name: 'Cancelar' })).toBeDisabled()
+    await userEvent.click(shadowOf(cancel).getByRole('button', { name: 'Cancelar' }))
+    await expect(args.onCancel).not.toHaveBeenCalled()
   },
 }
 
@@ -92,11 +99,21 @@ export const CasosLimite: Story = {
   },
 }
 
+/** Una acción principal lleva fondo; una secundaria, solo borde. */
+const filled = (element: Element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)'
+const width = (element: Element) => Math.round(element.getBoundingClientRect().width)
+
 /** Cancelar avisa y no envía. */
 export const Cancelar: Story = {
   play: async ({ canvasElement, args }) => {
     await expect(inside(canvasElement, 'robur-form-layout').getByRole('heading', { name: 'Nuevo ejercicio' })).toBeVisible()
     const cancel = canvasElement.querySelector('robur-form-layout')!.shadowRoot!.querySelector('robur-button[variant="secondary"]')!
+    // Una sola acción principal, con fondo; las dos ocupan todo el ancho.
+    const save = inside(canvasElement, 'robur-form-layout', 'robur-button').getByRole('button', { name: 'Guardar ejercicio' })
+    await expect(filled(save)).toBe(true)
+    await expect(filled(shadowOf(cancel).getByRole('button'))).toBe(false)
+    const form = canvasElement.querySelector('robur-form-layout')!
+    for (const button of [save, shadowOf(cancel).getByRole('button')]) await expect(width(button)).toBe(width(form))
     await userEvent.click(shadowOf(cancel).getByRole('button', { name: 'Cancelar' }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
     await expect(args.onSubmit).not.toHaveBeenCalled()
@@ -114,5 +131,43 @@ export const Teclado: Story = {
     shadowOf(cancel).getByRole('button', { name: 'Cancelar' }).focus()
     await userEvent.keyboard('{Enter}')
     await expect(args.onCancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Intro envía desde cualquier campo: también desde una lista y desde una casilla. */
+export const IntroEnCadaCampo: Story = {
+  render: form(html`
+    <robur-input label="Nombre"></robur-input>
+    <robur-select label="Tipo de día" .options=${[{ value: 'empuje', label: 'Empuje' }, { value: 'tiron', label: 'Tirón' }]}></robur-select>
+    <robur-checkbox label="Favorito"></robur-checkbox>
+  `),
+  play: async ({ canvasElement, args }) => {
+    const field = [
+      inside(canvasElement, 'robur-input').getByLabelText('Nombre'),
+      inside(canvasElement, 'robur-select').getByLabelText('Tipo de día'),
+      inside(canvasElement, 'robur-checkbox').getByRole('checkbox', { name: 'Favorito' }),
+    ]
+    for (const [index, element] of field.entries()) {
+      element.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect(args.onSubmit).toHaveBeenCalledTimes(index + 1)
+    }
+    // Con un envío en curso, desde ninguno.
+    canvasElement.querySelector('robur-form-layout')!.submitting = true
+    for (const element of field) {
+      element.focus()
+      await userEvent.keyboard('{Enter}')
+    }
+    await expect(args.onSubmit).toHaveBeenCalledTimes(3)
+  },
+}
+
+/** Sin texto para cancelar no hay botón, ni siquiera vacío. */
+export const SinCancelar: Story = {
+  args: { cancelLabel: undefined },
+  play: async ({ canvasElement }) => {
+    const buttons = canvasElement.querySelector('robur-form-layout')!.shadowRoot!.querySelectorAll('robur-button')
+    await expect(buttons).toHaveLength(1)
+    await expect(buttons[0]).toHaveTextContent('Guardar ejercicio')
   },
 }

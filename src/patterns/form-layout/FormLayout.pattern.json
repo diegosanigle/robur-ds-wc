@@ -26,7 +26,7 @@
     "Una sola acción principal, a todo el ancho, y debajo la de cancelar.",
     "El botón principal dice qué pasa: «Guardar ejercicio», no «Enviar».",
     "Los errores se muestran en cada campo, con su prop error; no en un aviso general.",
-    "Mientras se envía, el botón principal usa loading: no se deshabilitan los campos."
+    "Mientras se envía, el botón principal usa loading y el de cancelar se deshabilita: salir no detendría el envío. Los campos no se deshabilitan."
   ],
   "accessibility": [
     "Es un <form>: se envía también con la tecla Intro.",

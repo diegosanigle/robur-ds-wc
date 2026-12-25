@@ -24,7 +24,8 @@
     "El tipo de día se elige con Chip: es la primera decisión y va arriba.",
     "Guardar es la única acción principal y siempre está disponible: se puede guardar una sesión con cualquier número de ejercicios marcados.",
     "No hay barra de progreso, porcentaje ni recuento de lo que falta: Robur no tiene objetivos.",
-    "Un ejercicio sin marcar no se señala de ninguna forma."
+    "Un ejercicio sin marcar no se señala de ninguna forma.",
+    "Mientras se guarda, Guardar usa loading y no se aceptan cambios: lo que se ve es lo que se está guardando."
   ],
   "accessibility": [
     "Los chips forman un grupo con nombre: «Tipo de día».",
