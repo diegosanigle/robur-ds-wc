@@ -68,6 +68,7 @@ export const Interaccion: Story = {
     const [confirm, cancel] = canvasElement.querySelector('robur-confirm-sheet')!.shadowRoot!.querySelectorAll('robur-button')
     // Ninguna de las dos lleva fondo; la de borrar va en el color de peligro. Las dos miden lo mismo.
     const [danger, secondary] = [confirm, cancel].map((button) => shadowOf(button).getByRole('button'))
+    for (const button of [danger, secondary]) await expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
     await expect(getComputedStyle(danger).color).not.toBe(getComputedStyle(secondary).color)
     await expect(danger.offsetWidth).toBe(secondary.offsetWidth)
     await expect(danger.getBoundingClientRect().top).toBeLessThan(secondary.getBoundingClientRect().top)
