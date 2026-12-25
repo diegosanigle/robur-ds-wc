@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { storyNameFromExport, toId } from 'storybook/internal/csf'
 import { coverage, storyId, untestedProps } from './stories.mjs'
 
 const contract = {
@@ -57,4 +58,32 @@ test('la tecla Intro también es teclado, y escribir con {Enter} la prueba', () 
 test('el id de una story es el mismo que le da Storybook', () => {
   assert.equal(storyId('Componentes/HeatmapYear', 'CincuentaYDosSemanas'), 'componentes-heatmapyear--cincuenta-y-dos-semanas')
   assert.equal(storyId('Patrones/ConfirmSheet', 'ConBoton'), 'patrones-confirmsheet--con-boton')
+})
+
+test('nombrar algo en un comentario no es enseñarlo ni comprobarlo', () => {
+  const form = { props: [{ name: 'submitting', type: 'boolean', default: false }] }
+  const named = file(`// submitting: true
+export const Enviando: Story = { play: async () => { /* con submitting: true */ await expect(save).toBeEnabled() } }`)
+  assert.equal(untestedProps(form, named).length, 1)
+  const gaps = coverage(contract, file(`/** Con variant: 'danger' y loading: true. */
+export const Ejemplo: Story = {} // userEvent.tab()
+/** states: ['error'] */
+export const Otra: Story = { args: { children: 'https://robur.dev' } }`))
+  assert.equal(gaps.length, 4)
+})
+
+test('una cadena con /* no esconde lo que viene detrás', () => {
+  const stories = file(`export const Danger: Story = { args: { accept: 'image/*', variant: 'danger' } }
+export const Loading: Story = { args: { loading: true, accept: 'video/*' } } /* fin */
+export const ConError: Story = {}
+${KEYS}`)
+  assert.deepEqual(coverage(contract, stories), [])
+})
+
+test('el id coincide con el de Storybook también con números, siglas, guiones y tildes', () => {
+  for (const title of ['Componentes/Heatmap', 'Patrones/Sesión 2.0', 'Fundamentos/Color (claro)']) {
+    for (const name of ['Semanas52', 'Con3Series', 'A11y', 'ConHTML', 'ConHTMLDentro', 'con_guion', 'X2', 'TresToques', 'IntroEnCadaCampo']) {
+      assert.equal(storyId(title, name), toId(title, storyNameFromExport(name)))
+    }
+  }
 })

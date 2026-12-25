@@ -1,5 +1,6 @@
 // Qué variantes y estados de un contrato tienen story, y si el teclado está probado.
 // Lee las stories como texto: vale igual para cualquier tecnología con stories en formato CSF.
+import { withoutComments } from './comments.mjs'
 
 const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase()
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -33,7 +34,8 @@ export const needsKeyboard = (contract) =>
 
 /** Los huecos de un componente: una frase por cada variante, estado o prueba de teclado que falta. */
 export function coverage(contract, source) {
-  const { meta, stories } = parseStories(source)
+  // Nombrar algo en un comentario no es enseñarlo.
+  const { meta, stories } = parseStories(withoutComments(source))
   const gaps = []
 
   // Variantes: cada valor de cada prop enum. El valor por defecto lo enseña cualquier story, y
@@ -63,13 +65,27 @@ export function coverage(contract, source) {
 
 /** Las props de sí o no de un patrón (loading, saving…) que ninguna story activa y comprueba. Enseñarla no basta. */
 export function untestedProps(contract, source) {
-  const { stories } = parseStories(source)
+  const { stories } = parseStories(withoutComments(source))
   return (contract.props ?? [])
     .filter((prop) => prop.type === 'boolean' && !prop.required)
     .filter((prop) => !stories.some((s) => new RegExp(`(?<![\\w-])${escape(prop.name)}\\s*[:=]\\s*["'{]*true`).test(s.body) && /\bexpect\(/.test(s.body)))
     .map((prop) => `ninguna story comprueba qué pasa con ${prop.name}: actívala en una con play y expect()`)
 }
 
+// Los mismos pasos que da Storybook: separa el nombre en palabras (también letras de cifras) y cambia espacios y signos por guiones.
+const words = (name) =>
+  name
+    .replace(/[_\-.]/g, ' ')
+    .replace(/([^\n])([A-Z])([a-z])/g, '$1 $2$3')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-z])([0-9])/gi, '$1 $2')
+    .replace(/([0-9])([a-z])/gi, '$1 $2')
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:'",.<>{}[\]\\/]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+
 /** El id con el que Storybook publica una story: 'Componentes/Button', 'ConError' → componentes-button--con-error. */
-export const storyId = (title, name) =>
-  `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase()}`
+export const storyId = (title, name) => `${slug(title)}--${slug(words(name))}`

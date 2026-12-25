@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { cssOf, cssProblems } from './lib/css.mjs'
 import { propProblems } from './lib/contract-props.mjs'
-import { layerProblems } from './lib/layer.mjs'
+import { codeFiles, layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { root } from './lib/tokens.mjs'
@@ -33,13 +33,14 @@ for (const { name, slug, file } of patterns) {
   if (!code.includes(`export class Robur${name} `)) fail(`la clase no se llama Robur${name}`)
   if (!code.includes(`@customElement('${tag}')`)) fail(`la etiqueta no es ${tag}`)
 
-  const imported = [...code.matchAll(/import (?:[^'"]+ from )?'\.\.\/\.\.\/components\/([\w-]+)'/g)].map((m) => pascal(m[1]))
+  // Todo el código de la carpeta: un segundo fichero cumple las mismas reglas.
+  const files = codeFiles(file('')).map((path) => ({ path, text: readFileSync(file(path), 'utf8') }))
+  const imported = [...new Set(files.flatMap(({ text }) => [...text.matchAll(/import (?:[^'"]+ from )?'(?:\.\.\/)+components\/([\w-]+)'/g)].map((m) => pascal(m[1]))))]
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  for (const problem of layerProblems(code)) fail(problem)
-  const css = cssOf(code)
-  for (const problem of cssProblems(css)) fail(problem)
+  for (const { path, text } of files) for (const problem of layerProblems(text)) fail(`${path}: ${problem}`)
+  for (const { path, text } of files) for (const problem of cssProblems(cssOf(text))) fail(`${path}: ${problem}`)
 
   if (!declarationOf(tag)) {
     fail(`${tag} no está en custom-elements.json: ejecuta npm run cem`)
