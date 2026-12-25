@@ -1,6 +1,6 @@
 {
   "name": "@robur-ds/wc",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Design System de Robur en Web Components (Lit): etiquetas <robur-*>, patrones, tokens y su MCP.",
   "type": "module",
   "repository": {
