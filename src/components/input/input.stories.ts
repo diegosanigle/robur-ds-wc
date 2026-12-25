@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, nothing } from 'lit'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburInput } from './input'
 import './input'
@@ -118,5 +118,41 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Un campo que solo acepta cifras: si la app no acepta lo escrito, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => {
+    let value = ''
+    return html`
+      <robur-input
+        label=${args.label}
+        @input=${(event: Event) => {
+          const field = event.currentTarget as RoburInput
+          onCambio(field.value)
+          if (/^\d*$/.test(field.value)) value = field.value
+          else field.value = value
+        }}
+      ></robur-input>
+    `
+  },
+  play: async ({ canvasElement }) => {
+    const input = inside(canvasElement, 'robur-input').getByLabelText('Nombre del ejercicio')
+    // userEvent recuerda lo tecleado dentro del Shadow DOM aunque el campo cambie: se lanza el evento a mano.
+    const write = (value: string) => fireEvent.input(input, { target: { value } })
+    await write('1')
+    await waitFor(() => expect(input).toHaveValue('1'))
+    // La misma letra dos veces: cada intento se avisa.
+    for (const times of [2, 3]) {
+      await write('1a')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('1a')
+      await waitFor(() => expect(input).toHaveValue('1'))
+    }
+    await write('12')
+    await waitFor(() => expect(input).toHaveValue('12'))
   },
 }

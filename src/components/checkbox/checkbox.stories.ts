@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, fn, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburCheckbox } from './checkbox'
 import './checkbox'
@@ -35,12 +35,7 @@ export const Interaccion: Story = {
     const box = inside(canvasElement, 'robur-checkbox')
     await userEvent.click(box.getByText('Flexiones'))
     await expect(box.getByRole('checkbox', { name: 'Flexiones' })).toBeChecked()
-    const element = canvasElement.querySelector('robur-checkbox')!
-    await expect(element.checked).toBe(true)
-    // Quien escucha `change` puede devolverla a su estado anterior, como con una casilla nativa.
-    element.addEventListener('change', () => (element.checked = true), { once: true })
-    await userEvent.click(box.getByText('Flexiones'))
-    await waitFor(() => expect(box.getByRole('checkbox', { name: 'Flexiones' })).toBeChecked())
+    await expect(canvasElement.querySelector('robur-checkbox')!.checked).toBe(true)
   },
 }
 
@@ -54,5 +49,31 @@ export const Teclado: Story = {
     await expect(checkbox).toBeChecked()
     await userEvent.keyboard(' ')
     await expect(checkbox).not.toBeChecked()
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta el cambio, la casilla sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => html`
+    <robur-checkbox
+      label=${args.label}
+      @change=${(event: Event) => {
+        const field = event.currentTarget as RoburCheckbox
+        onCambio(field.checked)
+        field.checked = false
+      }}
+    ></robur-checkbox>
+  `,
+  play: async ({ canvasElement }) => {
+    const checkbox = inside(canvasElement, 'robur-checkbox').getByRole('checkbox', { name: 'Flexiones' })
+    // Dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.click(checkbox)
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith(true)
+      await waitFor(() => expect(checkbox).not.toBeChecked())
+    }
   },
 }

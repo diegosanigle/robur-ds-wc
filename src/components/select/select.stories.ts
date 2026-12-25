@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, nothing } from 'lit'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, fn, userEvent, waitFor } from 'storybook/test'
 import { inside } from '../../stories/shadow'
 import type { RoburSelect } from './select'
 import './select'
@@ -121,5 +121,39 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta la opción, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => {
+    let value = 'press'
+    return html`
+      <robur-select
+        label=${args.label}
+        .options=${args.options}
+        value="press"
+        @change=${(event: Event) => {
+          const field = event.currentTarget as RoburSelect
+          onCambio(field.value)
+          if (field.value !== 'sentadilla') value = field.value
+          else field.value = value
+        }}
+      ></robur-select>
+    `
+  },
+  play: async ({ canvasElement }) => {
+    const select = inside(canvasElement, 'robur-select').getByRole('combobox', { name: 'Ejercicio' })
+    // La misma opción dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.selectOptions(select, 'sentadilla')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('sentadilla')
+      await waitFor(() => expect(select).toHaveValue('press'))
+    }
+    await userEvent.selectOptions(select, 'remo')
+    await waitFor(() => expect(select).toHaveValue('remo'))
   },
 }

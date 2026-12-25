@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property, query } from 'lit/decorators.js'
+import { live } from 'lit/directives/live.js'
 import { base } from '../../styles/shared'
 
 /**
@@ -129,7 +130,7 @@ export class RoburInput extends LitElement {
       <input
         id="field"
         type=${this.type}
-        .value=${this.value}
+        .value=${live(this.value)}
         name=${this.name || nothing}
         placeholder=${this.placeholder ?? nothing}
         autocomplete=${(this.autocomplete as AutoFill | undefined) ?? nothing}
