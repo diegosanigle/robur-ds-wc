@@ -1,5 +1,15 @@
 # @robur-ds/wc
 
+## 1.0.6
+
+### Patch Changes
+
+- [`4bce000`](https://github.com/diegosanigle/robur-ds-wc/commit/4bce000db0623e6229f8dd7afa5ca3e6c39f7ee6) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Si la pantalla no acepta el cambio, la casilla de `robur-exercise-row` y `robur-session-log` vuelve a lo que
+  dicen los datos. Antes se quedaba marcada.
+
+  En `robur-input` y `robur-checkbox`, quien escucha `input` o `change` ya puede devolver `value` o `checked` a su
+  valor anterior, como en un campo nativo. No tienes que cambiar nada.
+
 ## 1.0.5
 
 ### Patch Changes
