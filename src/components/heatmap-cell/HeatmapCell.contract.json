@@ -22,7 +22,8 @@
     "color.heat.current",
     "color.border.control",
     "color.bg.surface",
-    "radius.xs"
+    "radius.xs",
+    "color.focus.ring"
   ],
   "composes": [],
   "rules": [

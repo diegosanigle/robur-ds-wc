@@ -83,8 +83,8 @@ export const ReintentoFallido: Story = {
       @retry=${(event: Event) => {
         const screen = event.currentTarget as RoburScreenState
         screen.state = 'loading'
-        setTimeout(() => (screen.state = 'error'), 200)
-        setTimeout(() => (screen.state = 'loading'), 600)
+        setTimeout(() => (screen.state = 'error'), 500)
+        setTimeout(() => (screen.state = 'loading'), 1000)
       }}
     ></robur-screen-state>
   `,

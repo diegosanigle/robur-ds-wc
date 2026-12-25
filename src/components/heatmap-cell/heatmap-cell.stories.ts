@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
 import { expect, fn, userEvent } from 'storybook/test'
-import { shadowOf } from '../../stories/shadow'
+import { inside, shadowOf } from '../../stories/shadow'
 import type { RoburHeatmapCell } from './heatmap-cell'
 import './heatmap-cell'
 
@@ -61,5 +61,18 @@ export const Teclado: Story = {
     cell.focus()
     await userEvent.keyboard('{Enter}')
     await expect(onClick).toHaveBeenCalledOnce()
+  },
+}
+
+/** Más sesiones que niveles hay, y la semana en curso con el foco: el contorno cambia al del foco. */
+export const CasosLimite: Story = {
+  args: { sessions: 12, current: true },
+  play: async ({ canvasElement }) => {
+    const cell = inside(canvasElement, 'robur-heatmap-cell').getByRole('button', { name: 'Semana 14, 12 sesiones, semana actual' })
+    await expect(getComputedStyle(cell).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    const before = getComputedStyle(cell).outlineColor
+    cell.focus()
+    await expect(getComputedStyle(cell).outlineStyle).toBe('solid')
+    await expect(getComputedStyle(cell).outlineColor).not.toBe(before)
   },
 }

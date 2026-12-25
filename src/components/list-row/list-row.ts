@@ -46,6 +46,7 @@ export class RoburListRow extends LitElement {
       }
       .main {
         display: flex;
+        min-width: 0;
         min-height: calc(var(--spacing) * 11);
         flex: 1;
         align-items: center;
@@ -70,6 +71,7 @@ export class RoburListRow extends LitElement {
         min-width: 0;
         flex: 1;
         flex-direction: column;
+        overflow-wrap: break-word;
       }
       .title,
       .value {

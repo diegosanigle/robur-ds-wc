@@ -49,8 +49,13 @@ export class RoburStatCard extends LitElement {
         font-weight: var(--text-h1--font-weight);
         letter-spacing: var(--text-h1--letter-spacing);
       }
+      .figure {
+        white-space: nowrap;
+      }
+      .figure:not(:last-child) {
+        margin-right: calc(var(--spacing) * 1);
+      }
       .unit {
-        margin-left: calc(var(--spacing) * 1);
         color: var(--text-color-tertiary);
         font-size: var(--text-title);
         line-height: var(--text-title--line-height);
@@ -74,7 +79,7 @@ export class RoburStatCard extends LitElement {
     return html`
       <robur-card variant=${this.variant}>
         <p class="label">${this.label}</p>
-        <p class="value">${this.value}${this.unit ? html`<span class="unit">${this.unit}</span>` : nothing}</p>
+        <p class="value"><span class="figure">${this.value}</span>${this.unit ? html`<wbr /><span class="unit">${this.unit}</span>` : nothing}</p>
       </robur-card>
     `
   }

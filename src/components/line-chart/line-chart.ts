@@ -82,6 +82,10 @@ export class RoburLineChart extends LitElement {
       .dates {
         display: flex;
         justify-content: space-between;
+        gap: calc(var(--spacing) * 3);
+      }
+      .dates span:last-child:not(:first-child) {
+        text-align: right;
       }
       .range,
       .dates {

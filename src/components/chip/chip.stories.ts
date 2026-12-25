@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
 import { expect, userEvent } from 'storybook/test'
-import { shadowOf } from '../../stories/shadow'
+import { inside, shadowOf } from '../../stories/shadow'
 import type { RoburChip } from './chip'
 import './chip'
 
@@ -68,5 +68,19 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(chip('Pierna')).toHaveAttribute('aria-pressed', 'true')
     await expect(chip('Empuje')).toHaveAttribute('aria-pressed', 'false')
+  },
+}
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un texto largo a 320 px: parte en líneas y el chip crece en alto. */
+export const CasosLimite: Story = {
+  render: () => html`<div id="caja" style="width: 20rem"><robur-chip>${LARGO}</robur-chip></div>`,
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('#caja')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    const chip = inside(canvasElement, 'robur-chip').getByRole('button')
+    await expect(chip.scrollWidth).toBeLessThanOrEqual(chip.clientWidth)
+    await expect(chip.offsetHeight).toBeGreaterThan(44)
   },
 }

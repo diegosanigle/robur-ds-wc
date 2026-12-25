@@ -9,7 +9,7 @@
 import { numberFormatIssues } from './numbers.mjs'
 import { colorHint, pixels, stepHint } from './suggest.mjs'
 
-const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
+const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Select o Chip', textarea: 'Input', dialog: 'Sheet' }
 // Clases que en otros sistemas pintan (Tailwind): aquí no existen. Una pieza o var(--…) en su lugar.
 const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
 const NEUTRAL = {
@@ -45,6 +45,22 @@ function scaleHint(property, px, data) {
   if (/radius$/.test(property)) return stepHint(px, Object.entries(data.scale.radii).map(([name, value]) => ({ name: `var(${name})`, px: value })))
   if (property === 'font-size') return stepHint(px, data.textStyles.map((t) => ({ name: `var(${t.variable})`, px: parseFloat(t.size) })))
   return ''
+}
+
+// Una etiqueta cualquiera también puede hacer de control: <div role="button">, o con tabindex y clic. Qué pieza usar en su lugar.
+const ROLE = { button: 'Button', checkbox: 'Checkbox', switch: 'Checkbox', tab: 'Tabs', radio: 'Chip', textbox: 'Input', searchbox: 'Input', spinbutton: 'Input', combobox: 'Select', listbox: 'Select', option: 'Select', dialog: 'Sheet' }
+const ROLE_NAMES = Object.keys(ROLE).join('|')
+// El valor de role: entre comillas, en una expresión o suelto. Dentro de una expresión, una comparación (=== 'button') no cuenta.
+const ROLE_VALUE = /(?<![\w-])role\]?\s*=\s*("[^"]*"|'[^']*'|\$?\{(?:[^{}]|\{[^{}]*\})*\}|[\w-]+)/i
+const PLAIN = new RegExp(`^["']?(${ROLE_NAMES})["']?$`, 'i')
+const QUOTED = new RegExp(`(?<![=!]=\\s*)(["'\`])(${ROLE_NAMES})\\1(?!\\s*[=!]=)`)
+const CLICK = /(?<![\w-])(?:onclick|@click|\(click\)|v-on:click)[\w.]*\s*=/i
+/** De qué hace una etiqueta que no es un control, o nada. */
+function disguise(attributes) {
+  const value = ROLE_VALUE.exec(attributes)?.[1] ?? ''
+  const role = (PLAIN.exec(value)?.[1] ?? QUOTED.exec(value)?.[2])?.toLowerCase()
+  if (role) return `con role="${role}" hace de control: usa ${ROLE[role]}.`
+  if (/(?<![\w-])tabindex\]?\s*=/i.test(attributes) && CLICK.test(attributes)) return 'con tabindex y clic hace de botón: usa Button o ListRow.'
 }
 
 /** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
@@ -190,7 +206,11 @@ export function validate(source, data, { level = 'screen' } = {}) {
       add('no-raw-control', 'error', `<${tag.name}> dibujado a mano: usa ${RAW[tag.name]} (<${tagOf(RAW[tag.name].split(' ')[0])}>).`, tag.index)
       continue
     }
-    if (!tag.name.includes('-')) continue
+    if (!tag.name.includes('-')) {
+      const fake = disguise(tag.attributes)
+      if (fake) add('no-raw-control', 'error', `<${tag.name}> ${fake}`, tag.index)
+      continue
+    }
     // 6. Piezas, props, eventos y valores que no existen.
     const piece = byTag[tag.name]
     if (!piece) {

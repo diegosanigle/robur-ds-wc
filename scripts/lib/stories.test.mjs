@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { storyNameFromExport, toId } from 'storybook/internal/csf'
-import { coverage, storyId, untestedProps } from './stories.mjs'
+import { coverage, missingLimits, storyId, untestedProps } from './stories.mjs'
 
 const contract = {
   props: [{ name: 'variant', type: 'enum', values: ['primary', 'danger'], default: 'primary' }, { name: 'loading', type: 'boolean' }],
@@ -86,4 +86,11 @@ test('el id coincide con el de Storybook también con números, siglas, guiones 
       assert.equal(storyId(title, name), toId(title, storyNameFromExport(name)))
     }
   }
+})
+
+test('la story CasosLimite tiene que existir y comprobar algo; nombrarla en un comentario no vale', () => {
+  assert.match(missingLimits(file(KEYS))[0], /falta la story CasosLimite/)
+  assert.match(missingLimits(file(`// export const CasosLimite: Story = { play: async () => { await expect(1).toBe(1) } }\n${KEYS}`))[0], /falta/)
+  assert.match(missingLimits(file('export const CasosLimite: Story = {}'))[0], /no comprueba nada/)
+  assert.deepEqual(missingLimits(file('export const CasosLimite: Story = { play: async () => { await expect(1).toBe(1) } }')), [])
 })

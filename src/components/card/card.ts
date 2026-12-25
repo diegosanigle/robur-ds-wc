@@ -24,6 +24,7 @@ export class RoburCard extends LitElement {
       /* Dentro de una rejilla, la tarjeta se estira a la altura de la fila, como un <div>. */
       div {
         height: 100%;
+        overflow-wrap: break-word;
         border-radius: var(--radius-lg);
         padding: calc(var(--spacing) * 5);
       }

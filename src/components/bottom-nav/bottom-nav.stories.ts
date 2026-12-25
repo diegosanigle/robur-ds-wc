@@ -60,3 +60,26 @@ export const Teclado: Story = {
     await expect(onClick).toHaveBeenCalledOnce()
   },
 }
+
+/** Cinco secciones con nombres largos a 320 px: cada texto parte dentro de su enlace, centrado, y no pisa al de al lado. */
+export const CasosLimite: Story = {
+  args: {
+    items: ITEMS.map((item, i) => ({ ...item, label: ['Inicio', 'Mis entrenamientos', 'Ejercicios favoritos', 'Estadísticas', 'Configuración'][i] })),
+    value: 'sesion',
+  },
+  render: (args) => html`
+    <div id="caja" style="width: 20rem"><robur-bottom-nav .items=${args.items} value=${args.value}></robur-bottom-nav></div>
+  `,
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('#caja')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    // El nombre corto no se parte aunque los demás aprieten.
+    const short = inside(canvasElement, 'robur-bottom-nav').getByText('Inicio')
+    await expect(short.offsetHeight).toBeLessThan(inside(canvasElement, 'robur-bottom-nav').getByText('Mis entrenamientos').offsetHeight / 2 + 1)
+    await expect(short.getBoundingClientRect().width).toBeGreaterThan(30)
+    for (const link of inside(canvasElement, 'robur-bottom-nav').getAllByRole('link')) {
+      await expect(link.scrollWidth).toBeLessThanOrEqual(link.clientWidth)
+      await expect(getComputedStyle(link).textAlign).toBe('center')
+    }
+  },
+}

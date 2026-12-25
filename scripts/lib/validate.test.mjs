@@ -84,3 +84,12 @@ test('una medida a mano propone el paso de la escala', () => {
   assert.match(message(style('border-radius: 15px;'), 'no-arbitrary'), /var\(--radius-md\) \(16 px\)/)
   assert.match(message(style('font-size: 15px;'), 'no-arbitrary'), /var\(--text-title\) o var\(--text-body\) \(16 px\)/)
 })
+
+test('una etiqueta cualquiera que hace de control da el mismo error que dibujarlo a mano', () => {
+  const raw = (code) => validate(code, data()).filter((i) => i.rule === 'no-raw-control').length
+  assert.equal(raw('const t = html`<div role="button" @click=${save}>Guardar</div>`'), 1)
+  assert.equal(raw('const t = html`<span role="checkbox">x</span>`'), 1)
+  assert.equal(raw('const t = html`<div tabindex="0" @click=${go}>x</div>`'), 1)
+  assert.equal(raw('const t = html`<div role="group">a</div>`'), 0)
+  assert.equal(raw('const t = html`<li @click=${go}>x</li>`'), 0)
+})

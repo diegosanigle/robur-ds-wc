@@ -24,6 +24,8 @@ export class RoburSheet extends LitElement {
   @query('dialog') private dialog!: HTMLDialogElement
   /** @internal Si quien la abrió ya no existe al cerrar, el foco va a lo más cercano que lo contenía. */
   #restoreFocus?: () => void
+  /** Quien pulsa dentro y suelta fuera, como al seleccionar un texto, no está tocando fuera. */
+  #pressedInside = false
 
   static styles = [
     base,
@@ -94,7 +96,7 @@ export class RoburSheet extends LitElement {
 
   render() {
     return html`
-      <dialog aria-labelledby="title" @cancel=${this.#onNativeCancel} @close=${this.#onNativeClose} @click=${this.#onClick}>
+      <dialog aria-labelledby="title" @cancel=${this.#onNativeCancel} @close=${this.#onNativeClose} @pointerdown=${this.#onPointerDown} @click=${this.#onClick}>
         <div class="content">
           <div class="handle" aria-hidden="true"></div>
           <header>
@@ -150,9 +152,13 @@ export class RoburSheet extends LitElement {
     this.#requestClose()
   }
 
+  #onPointerDown(event: PointerEvent) {
+    this.#pressedInside = event.target !== this.dialog
+  }
+
   /** Un toque en el velo llega al propio `<dialog>`, no a su contenido. */
   #onClick(event: MouseEvent) {
-    if (event.target === this.dialog) this.#requestClose()
+    if (event.target === this.dialog && !this.#pressedInside) this.#requestClose()
   }
 }
 

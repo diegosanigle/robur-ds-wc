@@ -71,6 +71,10 @@ export class RoburHeatmapCell extends LitElement {
         outline: 2px solid var(--color-heat-current);
         outline-offset: 2px;
       }
+      /* Con el foco, la semana en curso enseña el contorno del foco, como las demás. */
+      :host([current]) button:focus-visible {
+        outline-color: var(--color-focus-ring);
+      }
     `,
   ]
 

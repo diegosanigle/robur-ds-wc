@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html, nothing } from 'lit'
 import type { TemplateResult } from 'lit'
 import { expect, fn, userEvent } from 'storybook/test'
-import { inside } from '../../stories/shadow'
+import { inside, shadowOf } from '../../stories/shadow'
 import type { RoburListRow } from './list-row'
 import '../button'
 import './list-row'
@@ -65,5 +65,27 @@ export const Teclado: Story = {
     title.focus()
     await userEvent.keyboard('{Enter}')
     await expect(args.onSelect).toHaveBeenCalledOnce()
+  },
+}
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Título y detalle largos, también sin espacios, con cifra y dos acciones: el texto parte y lo demás se queda a la derecha. */
+export const CasosLimite: Story = {
+  args: { title: LARGO, detail: LARGO, value: '12 kg' },
+  render: (args) => html`
+    <robur-list-row .title=${args.title} .detail=${args.detail} .value=${args.value} @select=${() => {}}></robur-list-row>
+    <robur-list-row .title=${args.title} .detail=${args.detail} .value=${args.value}><robur-button variant="text">Editar</robur-button><robur-button variant="text">Quitar</robur-button></robur-list-row>
+  `,
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('ul')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    const values = [...canvasElement.querySelectorAll('robur-list-row')].map((row) => shadowOf(row).getByText('12 kg'))
+    await expect(values).toHaveLength(2)
+    for (const value of values) {
+      const title = value.previousElementSibling!
+      await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth)
+      await expect(value.getBoundingClientRect().left).toBeGreaterThanOrEqual(title.getBoundingClientRect().right)
+    }
   },
 }

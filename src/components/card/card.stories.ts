@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite'
 import { html } from 'lit'
+import { expect } from 'storybook/test'
 import type { RoburCard } from './card'
 import './card'
 
@@ -31,3 +32,14 @@ export const Surface: Story = {}
 export const Inverse: Story = { args: { variant: 'inverse' } }
 
 export const PaddingLg: Story = { args: { padding: 'lg' } }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un texto con una palabra más larga que la tarjeta parte en líneas: no se sale. */
+export const CasosLimite: Story = {
+  render: () => html`<div id="caja" style="width: 20rem"><robur-card><p style="margin: 0">${LARGO}</p></robur-card></div>`,
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('#caja')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}

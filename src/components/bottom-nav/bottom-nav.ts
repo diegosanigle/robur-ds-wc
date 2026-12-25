@@ -48,6 +48,7 @@ export class RoburBottomNav extends LitElement {
         border-radius: var(--radius-md);
         padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
         color: var(--text-color-tertiary);
+        text-align: center;
         text-decoration: none;
         font-size: var(--text-label);
         line-height: var(--text-label--line-height);
@@ -61,6 +62,11 @@ export class RoburBottomNav extends LitElement {
       [aria-current='page'] {
         background-color: var(--background-color-page);
         color: var(--text-color-primary);
+      }
+      /* Si aprieta, el texto ocupa también el margen del enlace antes de partir una palabra. */
+      .label {
+        max-width: calc(100% + var(--spacing) * 5);
+        overflow-wrap: break-word;
       }
       .icon,
       .icon svg {
@@ -78,7 +84,7 @@ export class RoburBottomNav extends LitElement {
           (item) => html`
             <a href=${item.href} aria-current=${item.value === this.value ? 'page' : nothing}>
               <span class="icon" aria-hidden="true">${item.icon}</span>
-              ${item.label}
+              <span class="label">${item.label}</span>
             </a>
           `,
         )}

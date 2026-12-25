@@ -63,6 +63,13 @@ export function coverage(contract, source) {
   return gaps
 }
 
+/** La story CasosLimite que le falta a un componente que se usa con teclado o a un patrón. Tiene que comprobar algo. */
+export function missingLimits(source) {
+  const story = parseStories(withoutComments(source)).stories.find((s) => s.name === 'CasosLimite')
+  if (!story) return ['falta la story CasosLimite: textos muy largos, valores vacíos y dónde queda el foco']
+  return /\bexpect\(/.test(story.body) ? [] : ['la story CasosLimite no comprueba nada: añade un play con expect()']
+}
+
 /** Las props de sí o no de un patrón (loading, saving…) que ninguna story activa y comprueba. Enseñarla no basta. */
 export function untestedProps(contract, source) {
   const { stories } = parseStories(withoutComments(source))

@@ -44,10 +44,12 @@ export class RoburTabs extends LitElement {
       }
       [role='tab'] {
         min-height: calc(var(--spacing) * 11);
+        min-width: 0;
         flex: 1;
+        overflow-wrap: break-word;
         border: 0;
         border-radius: var(--radius-pill);
-        padding: 0 calc(var(--spacing) * 4);
+        padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
         background: transparent;
         color: var(--text-color-tertiary);
         font-family: inherit;
@@ -73,20 +75,26 @@ export class RoburTabs extends LitElement {
     `,
   ]
 
+  /** La posición de la pestaña activa, o -1 si `value` no es de ninguna. */
+  get #active() {
+    return (this.tabs ?? []).findIndex((tab) => tab.value === this.value)
+  }
+
   render() {
     const tabs = this.tabs ?? []
+    const index = this.#active
     return html`
       <div role="tablist" aria-label=${this.label} @keydown=${this.#onKeyDown}>
-        ${tabs.map((tab) => {
-          const active = tab.value === this.value
+        ${tabs.map((tab, i) => {
+          const active = i === index
           return html`
             <button
               type="button"
               role="tab"
-              id=${`tab-${tab.value}`}
+              id=${`tab-${i}`}
               aria-selected=${active ? 'true' : 'false'}
               aria-controls=${active && this.hasPanel ? 'panel' : nothing}
-              tabindex=${active ? 0 : -1}
+              tabindex=${i === Math.max(index, 0) ? 0 : -1}
               @click=${() => this.#choose(tab.value)}
             >
               ${tab.label}
@@ -94,7 +102,7 @@ export class RoburTabs extends LitElement {
           `
         })}
       </div>
-      <div role="tabpanel" id="panel" aria-labelledby=${`tab-${this.value}`} tabindex="0" ?hidden=${!this.hasPanel} @change=${this.#stopNativeChange}>
+      <div role="tabpanel" id="panel" aria-labelledby=${index < 0 ? nothing : `tab-${index}`} tabindex="0" ?hidden=${!this.hasPanel} @change=${this.#stopNativeChange}>
         <slot @slotchange=${this.#onSlotChange}></slot>
       </div>
     `
@@ -106,11 +114,13 @@ export class RoburTabs extends LitElement {
 
   /** Patrón de pestañas de WAI-ARIA: las flechas mueven el foco y la selección a la vez. */
   #onKeyDown(event: KeyboardEvent) {
+    // Con Alt, Ctrl o Cmd, la flecha es del navegador: por ejemplo, volver atrás.
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     const tabs = this.tabs ?? []
-    const index = tabs.findIndex((tab) => tab.value === this.value)
+    const index = this.#active
     const next = ({
       ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      ArrowLeft: index > 0 ? index - 1 : tabs.length - 1,
       Home: 0,
       End: tabs.length - 1,
     } as Record<string, number>)[event.key]
