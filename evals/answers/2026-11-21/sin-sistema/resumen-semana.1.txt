@@ -12,12 +12,12 @@
 </invoke>
 
 <invoke name="Read">
-<parameter name="file_path">/Users/diegosanigle/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-ATGqM9/memory/MEMORY.md</parameter>
+<parameter name="file_path">~/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-ATGqM9/memory/MEMORY.md</parameter>
 </invoke>
 
 <invoke name="Glob">
 <parameter name="pattern">**/*</parameter>
-<parameter name="path">/Users/diegosanigle/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-ATGqM9/memory</parameter>
+<parameter name="path">~/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-ATGqM9/memory</parameter>
 </invoke>
 
 <invoke name="Bash">

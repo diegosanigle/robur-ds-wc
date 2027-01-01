@@ -17,7 +17,7 @@
 // Las respuestas se guardan en evals/answers/<fecha>/: así se puede volver a puntuar lo que se publica.
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { visibleTexts } from '../scripts/lib/numbers.mjs'
@@ -149,7 +149,8 @@ if (process.argv[1] === import.meta.filename) {
             // Un reintento: una petición colgada de vez en cuando no debe tirar una ejecución entera.
             const { answer, turns, cost } = await ask(condition, testCase).catch(() => ask(condition, testCase))
             const name = `${testCase.id}.${i + 1}.${answer.kind === 'text' ? 'txt' : 'ts'}`
-            writeFileSync(join(dir, name), answer.body)
+            // Las respuestas se publican: sin la ruta de la carpeta de usuario, que el agente a veces escribe.
+            writeFileSync(join(dir, name), answer.body.replaceAll(homedir(), '~'))
             meta[`${condition}/${name}`] = { turns, cost }
             process.stdout.write('.')
           } catch (error) {
