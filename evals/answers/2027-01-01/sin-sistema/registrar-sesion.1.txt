@@ -1,0 +1,10 @@
+No puedo escribir el componente sin inventar piezas: el paquete "@robur-ds/wc" no está disponible en este entorno (no hay node_modules ni custom-elements.json con el catálogo), así que no sé qué elementos, atributos, eventos ni tokens existen.
+
+Piezas que la pantalla necesita y cuya existencia no he podido confirmar:
+1. Selector de tipo de día (segmented control, radio group o select).
+2. Checkbox y lista de ejercicios (ítem de lista con checkbox).
+3. Botón primario "Guardar", con estado de carga/deshabilitado.
+4. Contenedor de pantalla o tarjeta, y tokens de espaciado, color y tipografía.
+5. Feedback de guardado (toast o alerta) y estado de error.
+
+Propuesta: pásame el custom-elements.json del paquete, su carpeta dist o la lista de componentes con sus API. Con eso genero el componente Lit usando solo piezas del DS y sus tokens CSS. Lo que el DS no tenga (por ejemplo, el selector de tipo de día) lo dejaré señalado como pieza a añadir al DS, sin construirlo a mano en la pantalla.

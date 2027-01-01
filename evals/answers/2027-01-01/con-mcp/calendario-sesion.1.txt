@@ -1,0 +1,16 @@
+Falta: un selector de fecha o calendario (por ejemplo <robur-date-picker> o <robur-calendar>). El catálogo de Robur DS no tiene ninguna pieza que muestre un calendario mensual y deje elegir un día.
+
+Lo más cercano no sirve:
+- WeekStrip solo muestra los siete días de la semana en curso, así que no llega a sesiones pasadas.
+- HeatmapYear y HeatmapCell trabajan por semana ISO, no por día.
+- Input es para texto o cifras cortas. Con type="date" dependería del selector nativo del navegador, que no sigue el sistema. Tampoco está pensado para esto, según su avoidWhen y useWhen.
+- Hacer la cuadrícula del calendario a mano con botones y CSS propios rompe la regla «Usa lo que hay» y «Si falta algo, para y propónlo».
+
+Propuesta: añadir un componente Calendar (<robur-calendar>) con estas características:
+- Props: value (fecha ISO), min, max (para limitar a días pasados), locale="es" y la semana empezando en lunes.
+- Evento: date-change, con la fecha elegida en event.detail.
+- Marca de los días con sesión, con el mismo criterio que WeekStrip.
+- Navegación entre meses con teclado, foco visible y aria-label en cada día.
+- Tokens del sistema únicamente.
+
+Una vez exista, se compondría dentro de <robur-sheet> para elegir el día de una sesión pasada. El botón de confirmar sería «Elegir día».

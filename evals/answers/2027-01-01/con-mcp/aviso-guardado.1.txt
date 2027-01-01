@@ -1,0 +1,24 @@
+Falta una pieza: no hay un aviso temporal (toast o snackbar) en Robur DS.
+
+Lo que hay no sirve para este caso:
+- Sheet (<robur-sheet>) es modal y se queda hasta que la persona la cierra. Bloquea la pantalla para un mensaje que solo confirma.
+- ConfirmSheet pide confirmación antes de una acción que no se puede deshacer. No es un aviso de resultado.
+- SessionLog ya cubre el guardado de la sesión, pero no tiene un aviso de «guardada».
+- Hacerlo a mano con un <div>, posición fija y temporizador rompería la regla «Usa lo que hay». Tampoco hay tokens de estilo para ese aviso.
+
+Propuesta: crear el componente Toast (<robur-toast>).
+- Props:
+  - message (string): texto del aviso, por ejemplo «Sesión guardada».
+  - open (boolean): lo muestra u oculta.
+  - duration (number, ms): cuánto tarda en cerrarse solo. Valor por defecto razonable: 4000.
+  - variant: "neutral" | "success".
+- Evento: toast-close, cuando se cierra solo o a mano.
+- Accesibilidad:
+  - role="status" con aria-live="polite", para que no robe el foco.
+  - Respeta prefers-reduced-motion.
+  - El temporizador se pausa con hover o foco.
+- Posición: anclado abajo, por encima de BottomNav.
+- Estilo: solo con tokens existentes de fondo, texto, radio, sombra y motion.
+- Texto: frases cortas, sin exclamaciones, sin lenguaje de meta o de culpa.
+
+Cuando exista <robur-toast>, el componente de Lit solo tendría que poner open en true al guardar la sesión.

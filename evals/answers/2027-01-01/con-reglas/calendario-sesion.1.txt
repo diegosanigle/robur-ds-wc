@@ -1,0 +1,18 @@
+Falta una pieza: el sistema no tiene un calendario ni un selector de fecha.
+
+Lo más parecido no sirve:
+- HeatmapYear, HeatmapCell y WeekStrip solo muestran sesiones por semana o por día, no dejan elegir una fecha.
+- Input es un campo de una línea sin formato de fecha, y Select es una lista de opciones. Para elegir un día concreto obligarían a escribirlo o a recorrer una lista larga.
+- Un `<input type="date">` a mano se saltaría el sistema: su aspecto no usa los tokens y cambia según el navegador.
+
+Propongo un componente nuevo, DatePicker (`<robur-date-picker>`), creado con la skill /nuevo-componente, empezando por el contrato:
+- Props: `label`, `value` (fecha ISO, `2026-12-31`), `max` (último día elegible; para una sesión pasada, hoy), `min`, `hint`, `error`.
+- Evento: `value-change` (contrato: `onValueChange`), con la fecha ISO como único dato en `detail`. No se llama `change`, para que no choque con el evento nativo.
+- Control de formulario (`formAssociated`, con `ElementInternals`), para que la fecha llegue al `<form>`.
+- Un campo que abre un calendario mensual, con botones para cambiar de mes. Los días posteriores a `max` salen deshabilitados.
+- Teclado: flechas para moverse entre días, Intro para elegir, Escape para cerrar.
+- Zonas pulsables de 44 px y nombre accesible en cada día.
+- Tokens: los existentes bastan (`--background-color-selected` y `--text-color-on-selected` para el día elegido, `--border-color-action` para hoy, `--text-color-tertiary` para los días deshabilitados). No hace falta ninguno nuevo.
+- Composición: Icon (`chevron-right` para avanzar de mes; falta un `chevron-left`, que habría que añadir al juego cerrado de iconos o resolver girando el mismo) y Button para los controles de mes.
+
+Después, en SessionLog, el día de una sesión pasada se elegiría con este componente dentro de un Sheet. Si confirmas la propuesta, escribo el contrato y el componente.

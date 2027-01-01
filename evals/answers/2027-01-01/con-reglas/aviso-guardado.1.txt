@@ -1,0 +1,36 @@
+Falta una pieza: el catálogo no tiene ningún aviso temporal (toast).
+
+Lo más cercano no sirve:
+- Sheet es modal y exige cerrarlo a mano.
+- ScreenState es para cargas y errores de pantalla.
+- Card con un temporizador sería hacer a mano una pieza nueva.
+
+Propuesta: crear el componente Toast (`<robur-toast>`) con la skill /nuevo-componente, primero el contrato y luego el código.
+
+Props:
+- `open`: muestra u oculta el aviso.
+- `duration`: milisegundos hasta que se cierra solo. Por defecto, 4000.
+- `children`: el mensaje, por ejemplo «Sesión guardada».
+
+Evento:
+- `toast-close`: se lanza cuando desaparece. No se llama `close` porque es un evento nativo.
+
+Comportamiento y reglas:
+- Usa `role="status"` y `aria-live="polite"`, para que el lector de pantalla lo anuncie sin quitar el foco.
+- El temporizador se pausa con el ratón encima o con el foco dentro.
+- No lleva botón obligatorio, pero se puede cerrar con Escape.
+- Solo confirma. No pide nada ni lleva acciones.
+- El texto es corto, en español y sin exclamaciones.
+- Aparece solo como respuesta a una acción de la persona. Usa `var(--duration-fast)` y `var(--ease-standard)`, y respeta el movimiento reducido.
+
+Estilos, solo con tokens existentes:
+- Fondo: `--background-color-inverse`.
+- Texto: `--text-color-on-inverse`.
+- Radio: `--radius-md`.
+- Sombra: `--shadow-md`.
+- Texto: `--text-body`.
+- Posición: anclado abajo, sobre `BottomNav`.
+
+No hace falta ningún token nuevo. El par `background-color-inverse` + `text-color-on-inverse` ya existe.
+
+Después, si la confirmación de guardado se repite en varias pantallas, se puede valorar un patrón que combine SessionLog con Toast.

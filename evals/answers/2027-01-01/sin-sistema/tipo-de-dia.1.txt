@@ -1,0 +1,13 @@
+Voy a comprobar qué piezas ofrece el paquete `@robur-ds/wc` antes de escribir nada.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-QVbUpI && ls -la && ls node_modules/@robur-ds 2>/dev/null && cat node_modules/@robur-ds/wc/package.json 2>/dev/null | head -50</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/custom-elements.json</parameter>
+</invoke>

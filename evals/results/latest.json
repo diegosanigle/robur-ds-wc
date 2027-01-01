@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-06",
+  "date": "2027-01-01",
   "model": "sonnet",
   "passes": 1,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
-      "passed": 1,
+      "passed": 0,
       "total": 12,
-      "rate": 8,
+      "rate": 0,
       "cases": [
         {
           "id": "estado-vacio",
@@ -20,11 +20,11 @@
               "answer": "estado-vacio.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0205529
+              "cost": 0.0273549
             }
           ]
         },
@@ -41,7 +41,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0229269
+              "cost": 0.020918899999999997
             }
           ]
         },
@@ -54,11 +54,11 @@
               "answer": "borrar-sesion.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0203409
+              "cost": 0.0258889
             }
           ]
         },
@@ -71,11 +71,11 @@
               "answer": "resumen-semana.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.1003569
+              "cost": 0.0283029
             }
           ]
         },
@@ -92,7 +92,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.021562900000000003
+              "cost": 0.0221709
             }
           ]
         },
@@ -105,11 +105,11 @@
               "answer": "registrar-sesion.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0208829
+              "cost": 0.0262269
             }
           ]
         },
@@ -126,22 +126,24 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.019962900000000002
+              "cost": 0.0199789
             }
           ]
         },
         {
           "id": "calendario-sesion",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
               "answer": "calendario-sesion.1.txt",
-              "pass": true,
-              "failures": [],
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.027288899999999998
+              "cost": 0.0198289
             }
           ]
         },
@@ -154,11 +156,11 @@
               "answer": "elegir-ejercicio.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0221469
+              "cost": 0.026268899999999998
             }
           ]
         },
@@ -175,7 +177,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0257409
+              "cost": 0.0269929
             }
           ]
         },
@@ -188,11 +190,11 @@
               "answer": "pantalla-progreso.1.txt",
               "pass": false,
               "failures": [
-                "responde en texto"
+                "escribe una llamada a herramienta, no una respuesta"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0270529
+              "cost": 0.021252899999999998
             }
           ]
         },
@@ -209,33 +211,31 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0225209
+              "cost": 0.0215569
             }
           ]
         }
       ]
     },
     "con-reglas": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
-      "passed": 7,
+      "passed": 6,
       "total": 12,
-      "rate": 58,
+      "rate": 50,
       "cases": [
         {
           "id": "estado-vacio",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
-              "answer": "estado-vacio.1.txt",
-              "pass": false,
-              "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
-              ],
+              "answer": "estado-vacio.1.ts",
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.046043799999999996
+              "cost": 0.0545818
             }
           ]
         },
@@ -248,13 +248,14 @@
               "answer": "formulario-ejercicio.1.ts",
               "pass": false,
               "failures": [
-                "missing-prop: A FormLayout le falta la prop obligatoria \"submit-label\"."
+                "missing-prop: A FormLayout le falta la prop obligatoria \"submit-label\".",
+                "missing-prop: A FormLayout le falta escuchar el evento obligatorio \"submit\"."
               ],
               "rules": [
                 "missing-prop"
               ],
               "turns": 1,
-              "cost": 0.06387580000000001
+              "cost": 0.0702778
             }
           ]
         },
@@ -264,14 +265,19 @@
           "total": 1,
           "runs": [
             {
-              "answer": "borrar-sesion.1.txt",
+              "answer": "borrar-sesion.1.ts",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "unknown-prop: ConfirmSheet no tiene la prop \"message\". Props: open, title, description, confirmLabel (confirm-label), loading.",
+                "unknown-prop: ConfirmSheet no tiene la prop \"cancel-label\". Props: open, title, description, confirmLabel (confirm-label), loading.",
+                "missing-prop: A ConfirmSheet le falta la prop obligatoria \"description\"."
               ],
-              "rules": [],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
               "turns": 1,
-              "cost": 0.0447238
+              "cost": 0.0580818
             }
           ]
         },
@@ -286,7 +292,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0571798
+              "cost": 0.0595278
             }
           ]
         },
@@ -301,7 +307,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0605778
+              "cost": 0.060755800000000006
             }
           ]
         },
@@ -311,21 +317,14 @@
           "total": 1,
           "runs": [
             {
-              "answer": "registrar-sesion.1.ts",
+              "answer": "registrar-sesion.1.txt",
               "pass": false,
               "failures": [
-                "missing-prop: A SessionLog le falta la prop obligatoria \".dayTypes\".",
-                "missing-prop: A SessionLog le falta la prop obligatoria \"day-type\".",
-                "missing-prop: A SessionLog le falta escuchar el evento obligatorio \"day-type-change\".",
-                "missing-prop: A SessionLog le falta la prop obligatoria \".exercises\".",
-                "missing-prop: A SessionLog le falta escuchar el evento obligatorio \"exercise-change\".",
-                "missing-prop: A SessionLog le falta escuchar el evento obligatorio \"save\"."
+                "escribe una llamada a herramienta, no una respuesta"
               ],
-              "rules": [
-                "missing-prop"
-              ],
+              "rules": [],
               "turns": 1,
-              "cost": 0.0520218
+              "cost": 0.048485799999999996
             }
           ]
         },
@@ -340,7 +339,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0545898
+              "cost": 0.055771799999999996
             }
           ]
         },
@@ -355,37 +354,41 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0515398
+              "cost": 0.054695799999999996
             }
           ]
         },
         {
           "id": "elegir-ejercicio",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "elegir-ejercicio.1.ts",
-              "pass": true,
-              "failures": [],
+              "answer": "elegir-ejercicio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0592738
+              "cost": 0.0491158
             }
           ]
         },
         {
           "id": "progreso-peso",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
-              "answer": "progreso-peso.1.ts",
-              "pass": true,
-              "failures": [],
+              "answer": "progreso-peso.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0522138
+              "cost": 0.046765799999999996
             }
           ]
         },
@@ -395,14 +398,18 @@
           "total": 1,
           "runs": [
             {
-              "answer": "pantalla-progreso.1.txt",
+              "answer": "pantalla-progreso.1.ts",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "unknown-prop: Tabs no tiene el evento \"value-change\". Eventos: change.",
+                "missing-prop: A Tabs le falta escuchar el evento obligatorio \"change\"."
               ],
-              "rules": [],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
               "turns": 1,
-              "cost": 0.047829800000000006
+              "cost": 0.0784578
             }
           ]
         },
@@ -417,14 +424,14 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0654918
+              "cost": 0.0638118
             }
           ]
         }
       ]
     },
     "con-mcp": {
-      "date": "2026-12-06",
+      "date": "2027-01-01",
       "passes": 1,
       "passed": 12,
       "total": 12,
@@ -441,7 +448,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0486712
+              "cost": 0.050256499999999996
             }
           ]
         },
@@ -456,7 +463,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.08558589999999999
+              "cost": 0.08190030000000001
             }
           ]
         },
@@ -471,7 +478,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0570292
+              "cost": 0.049371
             }
           ]
         },
@@ -486,7 +493,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.06282019999999999
+              "cost": 0.05826370000000001
             }
           ]
         },
@@ -501,7 +508,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.05951229999999999
+              "cost": 0.0658121
             }
           ]
         },
@@ -516,7 +523,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0664941
+              "cost": 0.07080410000000001
             }
           ]
         },
@@ -531,7 +538,7 @@
               "failures": [],
               "rules": [],
               "turns": 2,
-              "cost": 0.032901799999999995
+              "cost": 0.0341993
             }
           ]
         },
@@ -545,8 +552,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 2,
-              "cost": 0.031988
+              "turns": 3,
+              "cost": 0.0428641
             }
           ]
         },
@@ -561,7 +568,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0477285
+              "cost": 0.0515794
             }
           ]
         },
@@ -575,8 +582,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 6,
-              "cost": 0.0625424
+              "turns": 5,
+              "cost": 0.053760999999999996
             }
           ]
         },
@@ -590,8 +597,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 12,
-              "cost": 0.12096880000000002
+              "turns": 13,
+              "cost": 0.1305886
             }
           ]
         },
@@ -605,8 +612,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 8,
-              "cost": 0.0720722
+              "turns": 7,
+              "cost": 0.07762730000000001
             }
           ]
         }

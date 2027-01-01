@@ -1,0 +1,12 @@
+Falta: no puedo generar el componente sin inventar piezas del Design System.
+
+No tengo acceso al catálogo de @robur-ds/wc. El paquete no está instalado en el directorio de trabajo y no hay ningún manifiesto de componentes ni tokens que consultar. No sé si existe una pieza para mostrar una cifra con etiqueta y unidad (tipo "stat" o "metric"), ni una tarjeta o contenedor, ni tokens de tipografía, color y espaciado. Si escribiera el CSS a mano o adivinara nombres como <robur-stat>, estaría haciendo justo lo que pides evitar.
+
+Qué propongo:
+1. Confirmar si @robur-ds/wc incluye una pieza de estadística (valor + etiqueta + unidad). Si existe, paso su nombre, sus propiedades y la ruta de importación, o instalo el paquete en el proyecto, y escribo el componente.
+2. Si no existe, añadir al DS un <robur-stat> con:
+   - propiedades: label, value, unit;
+   - una variante de énfasis (por ejemplo emphasis="primary") para que las sesiones destaquen sobre volumen total y peso máximo.
+3. Si no hay contenedor adecuado, añadir también un <robur-card> o una pieza equivalente para agrupar las tres cifras.
+
+Con eso, el resumen semanal será un componente Lit que solo compone piezas del DS: Sesiones (primary, sin unidad), Volumen total (kg) y Peso máximo (kg).

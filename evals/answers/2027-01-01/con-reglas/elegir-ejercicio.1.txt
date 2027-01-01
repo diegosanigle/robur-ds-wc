@@ -1,0 +1,5 @@
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-ndglF0/src/components/select/Select.contract.json</parameter>
+</invoke>
+ique

@@ -1,0 +1,12 @@
+Falta información para hacerlo sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/wc". El directorio de trabajo no contiene el paquete, ni su documentación, ni su manifiesto de componentes (custom-elements.json). No puedo confirmar cómo se llaman ni qué API tienen las piezas que necesita esta hoja:
+
+- Hoja / bottom sheet / modal (p. ej. <robur-sheet>): apertura, cierre, evento de cierre, slots.
+- Botón con variante destructiva (p. ej. <robur-button variant="danger">) y botón secundario para cancelar.
+- Tokens de diseño (color, espaciado, tipografía) para el texto de título y descripción.
+
+Si el DS no incluye una hoja o un botón destructivo, no los construiría a mano con CSS propio.
+
+Propuesta:
+1. Comparte el custom-elements.json del paquete, su README o la lista de componentes y tokens. También sirve instalar "@robur-ds/wc" en este directorio.
+2. Con eso escribo <robur-delete-session-sheet> en Lit, con las propiedades `open` y `sessionName` y los eventos `confirm` y `cancel`. Compondré solo piezas del DS.
+3. Si el DS no tiene hoja o botón destructivo, lo correcto es pedirlos al equipo del Design System antes de implementar este componente.

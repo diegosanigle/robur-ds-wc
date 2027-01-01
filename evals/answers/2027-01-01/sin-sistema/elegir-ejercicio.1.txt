@@ -1,0 +1,14 @@
+Falta una pieza del Design System: no puedo confirmar que "@robur-ds/wc" tenga un selector con búsqueda (combobox/autocompletado) para listas largas. No tengo acceso al catálogo del paquete ni a su documentación, y no he encontrado nada en el proyecto que lo indique.
+
+Con 40 ejercicios, un select plano obliga a hacer scroll y un campo a mano duplicaría lógica de accesibilidad (teclado, ARIA, foco) que debe vivir en el DS. Por eso no lo construyo a mano.
+
+Propuesta:
+1. Añadir al DS un componente <robur-combobox> (o <robur-select searchable>) con:
+   - propiedades: label, value, options [{value, label}], placeholder, disabled, error, helper text
+   - filtrado por texto mientras se escribe
+   - navegación con teclado y roles ARIA (combobox/listbox/option)
+   - evento "change" con el valor elegido
+   - estado vacío ("Sin resultados")
+2. Cuando exista, crear <robur-exercise-picker> que lo envuelva, reciba los 40 ejercicios guardados y emita "exercise-selected".
+
+Si el DS ya tiene esa pieza, indícame su nombre y su API y escribo el componente con ella.

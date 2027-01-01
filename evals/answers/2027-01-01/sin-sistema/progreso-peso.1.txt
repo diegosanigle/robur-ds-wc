@@ -1,0 +1,16 @@
+Falta: un componente de gráfica de líneas/tendencia en @robur-ds/wc (por ejemplo <robur-line-chart>) para mostrar la evolución del peso máximo en press banca a lo largo de los últimos 12 registros.
+
+No he podido comprobar el catálogo del paquete en este entorno (no hay node_modules ni código del proyecto), así que parto de que no existe. Dibujar la gráfica a mano con SVG o canvas rompería la regla de no construir piezas que el Design System no tiene, y por eso no lo hago.
+
+Propuesta:
+1. Añadir <robur-line-chart> al DS con:
+   - `series`: [{ label: string, points: { x: string | Date, y: number }[] }]
+   - `unit` ("kg"), `min` y `max` opcionales del eje Y
+   - tokens de color del DS, estado vacío y etiqueta accesible (aria-label con el resumen de la tendencia)
+2. Opcional: un <robur-stat-delta> para mostrar la variación entre el primer y el último registro (+X kg / +Y %).
+3. Cuando exista la pieza, el componente de la pantalla sería una envoltura fina, <robur-bench-press-progress>, que:
+   - recibe `records: { date: string; maxWeightKg: number }[]`
+   - toma los últimos 12 ordenados por fecha
+   - los pasa a <robur-line-chart> y muestra el delta con <robur-stat-delta>.
+
+Si el paquete ya incluye una gráfica (o confirmas su nombre y API), escribo el componente con ella de inmediato.

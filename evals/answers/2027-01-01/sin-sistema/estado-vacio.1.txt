@@ -1,0 +1,14 @@
+No puedo escribir el componente sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/wc" (ni su manifiesto de custom elements, ni tokens, ni nombres de etiquetas) y el directorio de trabajo no contiene el paquete. Si lo escribiera ahora, tendría que adivinar los tags y sus atributos, o montar a mano el estado vacío y el botón, justo lo que hay que evitar.
+
+Piezas que necesita esta pantalla:
+1. Estado vacío (ilustración/icono + título + texto descriptivo + slot de acción). Probable: <robur-empty-state>.
+2. Botón primario para "Registrar sesión". Probable: <robur-button variant="primary">.
+3. Icono o ilustración de entrenamiento/calendario, si el estado vacío lo admite.
+4. Tokens de espaciado y color para el contenedor del historial.
+
+Qué propongo:
+- Opción A (preferida): me indicas el nombre exacto de estas piezas o me dejas acceso a node_modules/@robur-ds/wc (custom-elements.json o README). Con eso escribo el componente Lit usando solo esas piezas.
+- Opción B: si <robur-empty-state> no existe, propongo añadirlo al Design System (props: heading, description, icon; slot "action") antes de crear esta pantalla, en lugar de construirlo dentro de la app.
+- Opción C: si el botón existe pero el estado vacío no, el componente de historial solo compondría el botón del DS y dejaría el estado vacío pendiente de la Opción B.
+
+Textos previstos: título "Sin sesiones esta semana", descripción "Aún no has entrenado esta semana. Registra tu primera sesión.", acción "Registrar sesión" (emite un evento `robur-log-session` para que la pantalla padre navegue).
