@@ -1,5 +1,16 @@
 # @robur-ds/wc
 
+## 1.1.0
+
+### Minor Changes
+
+- [`fbf6014`](https://github.com/diegosanigle/robur-ds-wc/commit/fbf60140ff32f33c9060680ef2d8ef3b90fa6e2a) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Dos variables de movimiento: `--duration-fast` (150 ms) y `--ease-standard`. Las usan los siete componentes
+  que se animan, con los mismos valores de antes: nada cambia a la vista.
+
+  El validador marca como error una duración o una curva escrita a mano en el CSS. Cámbiala por estas variables.
+
+  El MCP las enseña en `get_tokens`, en el grupo `motion`.
+
 ## 1.0.9
 
 ### Patch Changes
