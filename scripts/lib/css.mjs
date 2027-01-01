@@ -13,7 +13,7 @@ export const detectors = {}
 for (const name of Object.keys(themes.light)) detectors[name] = exact(cssVariable(name))
 for (const name of Object.keys(typography)) detectors[name] = new RegExp(`var\\(\\s*--text-${name.slice(5)}(--[a-z-]+)?\\s*[,)]`)
 for (const name of Object.keys(primitives)) {
-  if (name.startsWith('radius.') || name.startsWith('shadow.')) detectors[name] = exact(`--${name.replace('.', '-')}`)
+  if (/^(radius|shadow|duration|ease)\./.test(name)) detectors[name] = exact(`--${name.replace('.', '-')}`)
 }
 
 /** Los tokens que usa un CSS. */

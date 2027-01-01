@@ -47,3 +47,15 @@ export function cssVariable(name) {
 }
 
 export const primitiveVariable = (name) => `--${name.split('.').slice(name.startsWith('color.') ? 1 : 0).join('-')}`
+
+/** Tokens de movimiento: la duración y la curva de las transiciones, con la variable CSS de cada uno. */
+export const motionTokens = (tokens) =>
+  Object.entries(tokens)
+    .filter(([name]) => /^(duration|ease)\./.test(name))
+    .map(([name, t]) => ({
+      token: name,
+      variable: `--${name.replace('.', '-')}`,
+      value: Array.isArray(t.value) ? `cubic-bezier(${t.value.join(', ')})` : t.value,
+      description: t.description ?? '',
+    }))
+export const motion = motionTokens(primitives)

@@ -93,3 +93,13 @@ test('una etiqueta cualquiera que hace de control da el mismo error que dibujarl
   assert.equal(raw('const t = html`<div role="group">a</div>`'), 0)
   assert.equal(raw('const t = html`<li @click=${go}>x</li>`'), 0)
 })
+
+test('una duración o una curva a mano se rechaza; los tokens de movimiento, no', () => {
+  const found = (css) => validate(`css\`.x { ${css} }\``, data(), { level: 'component' }).filter((i) => i.rule === 'no-arbitrary')
+  assert.match(found('transition: transform 300ms;')[0].message, /var\(--duration-fast\) y var\(--ease-standard\)/)
+  assert.equal(found('transition-duration: .2s;').length, 1)
+  assert.equal(found('transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);').length, 1)
+  assert.equal(found('transition: opacity var(--duration-fast) ease-in-out;').length, 1)
+  assert.equal(found('transition: transform var(--duration-fast) var(--ease-standard);').length, 0)
+  assert.equal(found('transition: none; animation-duration: 0s;').length, 0)
+})

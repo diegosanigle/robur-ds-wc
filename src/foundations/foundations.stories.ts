@@ -120,3 +120,28 @@ export const RadiosYSombras: Story = {
         })}
     </ul>`,
 }
+
+/** Duración y curva de las transiciones. Pasa el ratón por el cuadro para verlas. */
+export const Movimiento: Story = {
+  render: () => html`${styles}
+    <style>
+      .moves {
+        transition: transform var(--duration-fast) var(--ease-standard);
+      }
+      .moves:hover {
+        transform: scale(0.95);
+      }
+    </style>
+    <ul class="ds-f type">
+      <li><span class="box moves"></span></li>
+      ${primitiveTokens.filter((token) => /^(duration|ease)\./.test(token.name)).map(
+        (token) => html`
+          <li>
+            <p class="name">--${token.name.replace('.', '-')}</p>
+            <p class="meta">${Array.isArray(token.value) ? `cubic-bezier(${token.value.join(', ')})` : String(token.value)}</p>
+            <p class="meta">${token.description}</p>
+          </li>
+        `,
+      )}
+    </ul>`,
+}

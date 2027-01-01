@@ -59,8 +59,8 @@ export class RoburTabs extends LitElement {
         letter-spacing: var(--text-control--letter-spacing);
         cursor: pointer;
         transition-property: color, background-color, transform;
-        transition-duration: 150ms;
-        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: var(--duration-fast);
+        transition-timing-function: var(--ease-standard);
       }
       [role='tab']:active {
         transform: scale(0.95);

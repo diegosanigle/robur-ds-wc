@@ -17,7 +17,9 @@
     "color.text.tertiary",
     "radius.md",
     "shadow.sm",
-    "text.label"
+    "text.label",
+    "duration.fast",
+    "ease.standard"
   ],
   "composes": [],
   "rules": [

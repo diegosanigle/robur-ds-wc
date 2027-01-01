@@ -29,7 +29,9 @@
     "color.bg.selected",
     "color.text.on-selected",
     "radius.pill",
-    "text.control"
+    "text.control",
+    "duration.fast",
+    "ease.standard"
   ],
   "composes": [],
   "rules": ["Texto de una o dos palabras.", "En un grupo de selección única, solo un chip está selected."],

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { components, patterns } from './lib/system.mjs'
-import { cssVariable, primitiveVariable, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
+import { cssVariable, motion, primitiveVariable, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
 import { nativeAttributes } from './lib/wc-meta.mjs'
 import { contrast } from './check-contrast.mjs'
 
@@ -71,6 +71,7 @@ const data = {
   textStyles,
   radii,
   shadows,
+  motion,
   // Los pasos en px, para que el validador proponga el más cercano a una medida a mano.
   scale: {
     spacing: parseFloat(primitives['space.unit'].value),
@@ -82,6 +83,7 @@ const data = {
     ...textStyles.flatMap((t) => [t.variable, `${t.variable}--line-height`, `${t.variable}--font-weight`, `${t.variable}--letter-spacing`]),
     ...radii,
     ...shadows,
+    ...motion.map((m) => m.variable),
     '--spacing',
     '--font-sans',
   ],

@@ -7,6 +7,7 @@ import '../components/card'
 import '../components/stat-card'
 
 type App = null | { files: number; filesUsingSystem: number; rawControls: number; classesOutsideSystem: number; hexColors: number; arbitraryValues: number }
+type Action = { metric: string; reason: string; action: string }
 type Row = { date: string; components: number; stories: number; figmaParity: number; evalsWithMcp: number | null; appRawControls: number | null }
 
 const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true }))
@@ -59,6 +60,18 @@ export class RoburMetricsView extends LitElement {
           grid-template-columns: repeat(4, minmax(0, 1fr));
         }
       }
+      ul {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        flex-direction: column;
+        gap: calc(var(--spacing) * 4);
+        list-style: none;
+      }
+      code {
+        color: var(--text-color-primary);
+        overflow-wrap: break-word;
+      }
       .wide {
         grid-column: span 2;
       }
@@ -93,8 +106,26 @@ export class RoburMetricsView extends LitElement {
           .map(([name, value]) => ({ name, rate: (value as { rate: number }).rate }))
       : null
     const app = metrics.app as App
+    // Lo que va mal, con su motivo y su siguiente paso. Lo calcula npm run metrics.
+    const actions = metrics.actions as Action[]
     return html`
       <p class="date">Medición del ${metrics.date}</p>
+      <section>
+        <h2>Qué hacer ahora</h2>
+        ${actions.length
+          ? html`<ul>
+              ${actions.map(
+                (item) => html`<li>
+                  <robur-card>
+                    <p class="title">${item.metric}</p>
+                    <p class="note">${item.reason}</p>
+                    <p class="note">Siguiente paso: <code>${item.action}</code></p>
+                  </robur-card>
+                </li>`,
+              )}
+            </ul>`
+          : html`<p class="note">Nada: ninguna métrica pide un cambio.</p>`}
+      </section>
       <section>
         <h2>Tamaño del sistema</h2>
         <div class="grid">

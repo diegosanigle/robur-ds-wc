@@ -48,7 +48,7 @@ Cada pieza es una etiqueta del navegador. Se registra al importar `src/index.ts`
 
 ## Tokens
 
-Variables CSS disponibles. Se usan con `var()` en el CSS de un componente; no existe ningún otro color, radio, sombra o tamaño de texto.
+Variables CSS disponibles. Se usan con `var()` en el CSS de un componente; no existe ningún otro color, radio, sombra, duración, curva o tamaño de texto.
 
 | Para | Variables |
 |---|---|
@@ -61,6 +61,7 @@ Variables CSS disponibles. Se usan con `var()` en el CSS de un componente; no ex
 | Estilos de texto | `--text-display` `--text-h1` `--text-h2` `--text-h3` `--text-title` `--text-body` `--text-sm` `--text-control` `--text-label`. Cada uno con `--line-height`, `--font-weight` y `--letter-spacing`: `--text-h1--line-height` |
 | Radios | `--radius-xs` `--radius-sm` `--radius-md` `--radius-lg` `--radius-xl` `--radius-pill` |
 | Sombras | `--shadow-sm` `--shadow-md` |
+| Movimiento | `--duration-fast` `--ease-standard` |
 | Espacio | `calc(var(--spacing) * N)`: múltiplos de 4px |
 
 Qué texto puede ir sobre qué fondo: `tokens/contrast.json`.

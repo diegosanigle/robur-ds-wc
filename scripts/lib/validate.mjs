@@ -11,7 +11,7 @@ import { colorHint, pixels, stepHint } from './suggest.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Select o Chip', textarea: 'Input', dialog: 'Sheet' }
 // Clases que en otros sistemas pintan (Tailwind): aquí no existen. Una pieza o var(--…) en su lugar.
-const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
+const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke|duration|ease)-(.+)$/
 const NEUTRAL = {
   text: /^(left|center|right|justify|wrap|nowrap|balance|pretty|ellipsis|clip)$/,
   bg: /^(transparent|current|inherit|none)$/,
@@ -22,6 +22,8 @@ const NEUTRAL = {
   outline: /^(\d+|none|hidden|dashed|dotted|offset-\d+)$/,
   fill: /^(none|current)$/,
   stroke: /^(none|current|\d+)$/,
+  duration: /^initial$/,
+  ease: /^initial$/,
 }
 // Atributos que valen en cualquier etiqueta y que no son props de la pieza.
 const HOST = /^(class|id|slot|part|role|hidden|tabindex|lang|dir|inert|aria-[\w-]+|data-[\w-]+)$/
@@ -167,6 +169,12 @@ export function validate(source, data, { level = 'screen' } = {}) {
       if (length && !(length[2] === 'px' && Number(length[1]) <= 3)) {
         add('no-arbitrary', 'error', `Valor a mano «${declaration.trim()}»: usa calc(var(--spacing) * N) o la variable de un token.${scaleHint(property, pixels(length[0]), data)}`, at)
       }
+    }
+    // Movimiento a mano: una duración (salvo 0) o una curva. Las dos son tokens.
+    for (const d of text.matchAll(/(?<![\w-])((?:transition|animation)(?:-duration|-timing-function)?)\s*:\s*([^;{}]+);/g)) {
+      const bare = d[2].replace(/var\([^)]*\)/g, '')
+      const byHand = /(?<![\w.-])(?!0+(?:\.0+)?m?s\b)\d*\.?\d+m?s\b/.test(bare) || /(?<![\w-])(?:cubic-bezier\(|steps\(|(?:ease(?:-in|-out|-in-out)?|linear)(?![\w-]))/.test(bare)
+      if (byHand) add('no-arbitrary', 'error', `Movimiento a mano «${d[0].trim()}»: usa ${data.motion.map((m) => `var(${m.variable})`).join(' y ')}.`, offset + d.index)
     }
     for (const v of text.matchAll(/var\(\s*(--[\w-]+)/g)) {
       if (primitives.has(v[1])) add('unknown-token', 'error', `${v[1]} es un primitivo: usa el token semántico de ese uso (get_tokens).`, offset + v.index)

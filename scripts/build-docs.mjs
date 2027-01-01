@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { exampleStory } from './lib/docs.mjs'
 import { lifecycleNote } from './lib/lifecycle.mjs'
 import { components, patterns } from './lib/system.mjs'
-import { cssVariable, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
+import { cssVariable, motion, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
 
 const site = join(root, 'site')
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
@@ -131,6 +131,14 @@ ${Object.entries(typography).map(([name, t]) => `| \`--text-${name.slice(5)}\` |
 | Variable | Valor |
 |---|---|
 ${Object.entries(primitives).filter(([n]) => /^(radius|shadow)\./.test(n)).map(([n, t]) => `| \`--${n.replace('.', '-')}\` | \`${t.value}\` |`).join('\n')}
+
+## Movimiento
+
+Con \`prefers-reduced-motion\` no hay transiciones.
+
+| Variable | Valor | Uso |
+|---|---|---|
+${motion.map((m) => `| \`${m.variable}\` | \`${m.value}\` | ${esc(m.description)} |`).join('\n')}
 
 ## Espaciado
 

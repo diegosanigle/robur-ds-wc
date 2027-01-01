@@ -2,7 +2,7 @@
 // Uso: node scripts/build-tokens.mjs
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { cssVariable, primitiveVariable, primitives, reference, root, themes, typography } from './lib/tokens.mjs'
+import { cssVariable, motion, primitiveVariable, primitives, reference, root, themes, typography } from './lib/tokens.mjs'
 
 const rem = (px) => `${parseFloat(px) / 16}rem`
 const lines = (entries) => entries.map(([k, v]) => `  ${k}: ${v};`).join('\n')
@@ -30,12 +30,13 @@ const light = semantic('light')
 // En los bloques de tema solo van los tokens cuyo valor cambia entre temas.
 const changes = (theme) => semantic(theme).filter(([, value], i) => value !== semantic(theme === 'dark' ? 'light' : 'dark')[i][1])
 
-// 4. Medidas, sombras y tipografía.
+// 4. Medidas, sombras, movimiento y tipografía.
 const scale = [
   ['--spacing', rem(primitives['space.unit'].value)],
   ['--font-sans', primitives['font.sans'].value.map((f) => (f.includes(' ') ? `"${f}"` : f)).join(', ')],
   ...Object.entries(primitives).filter(([n]) => n.startsWith('radius.')).map(([n, t]) => [`--radius-${n.slice(7)}`, t.value]),
   ...Object.entries(primitives).filter(([n]) => n.startsWith('shadow.')).map(([n, t]) => [`--shadow-${n.slice(7)}`, t.value]),
+  ...motion.map((m) => [m.variable, m.value]),
 ]
 const text = Object.entries(typography).flatMap(([name, t]) => {
   const v = `--text-${name.slice(5)}`

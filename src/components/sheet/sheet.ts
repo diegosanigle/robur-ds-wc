@@ -82,7 +82,7 @@ export class RoburSheet extends LitElement {
         background: transparent;
         color: var(--text-color-tertiary);
         cursor: pointer;
-        transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform var(--duration-fast) var(--ease-standard);
       }
       .close:active {
         transform: scale(0.95);

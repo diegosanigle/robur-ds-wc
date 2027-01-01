@@ -43,7 +43,7 @@ export class RoburHeatmapCell extends LitElement {
         border: 0;
         border-radius: var(--radius-xs);
         cursor: pointer;
-        transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform var(--duration-fast) var(--ease-standard);
       }
       button:active {
         transform: scale(0.95);

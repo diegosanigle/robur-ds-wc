@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { components, patterns } from './lib/system.mjs'
-import { cssVariable, primitives, root, themes, typography } from './lib/tokens.mjs'
+import { cssVariable, motion, primitives, root, themes, typography } from './lib/tokens.mjs'
 
 const props = (c) =>
   c.props
@@ -44,7 +44,7 @@ Cada pieza es una etiqueta del navegador. Se registra al importar \`src/index.ts
 
 ## Tokens
 
-Variables CSS disponibles. Se usan con \`var()\` en el CSS de un componente; no existe ningún otro color, radio, sombra o tamaño de texto.
+Variables CSS disponibles. Se usan con \`var()\` en el CSS de un componente; no existe ningún otro color, radio, sombra, duración, curva o tamaño de texto.
 
 | Para | Variables |
 |---|---|
@@ -52,6 +52,7 @@ ${Object.entries(groups).map(([group, names]) => `| ${GROUP[group]} | ${names.ma
 | Estilos de texto | ${Object.keys(typography).map((n) => `\`--${n.replace('.', '-')}\``).join(' ')}. Cada uno con \`--line-height\`, \`--font-weight\` y \`--letter-spacing\`: \`--text-h1--line-height\` |
 | Radios | ${Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => `\`--${n.replace('.', '-')}\``).join(' ')} |
 | Sombras | ${Object.keys(primitives).filter((n) => n.startsWith('shadow.')).map((n) => `\`--${n.replace('.', '-')}\``).join(' ')} |
+| Movimiento | ${motion.map((m) => `\`${m.variable}\``).join(' ')} |
 | Espacio | \`calc(var(--spacing) * N)\`: múltiplos de ${primitives['space.unit'].value} |
 
 Qué texto puede ir sobre qué fondo: \`tokens/contrast.json\`.

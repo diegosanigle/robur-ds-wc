@@ -33,7 +33,9 @@
     "color.text.action",
     "color.border.danger",
     "radius.pill",
-    "text.title"
+    "text.title",
+    "duration.fast",
+    "ease.standard"
   ],
   "composes": [],
   "rules": [

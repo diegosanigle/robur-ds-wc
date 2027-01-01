@@ -44,10 +44,10 @@ src/
   styles/tokens.css      GENERADO desde tokens/: variables CSS que atraviesan el Shadow DOM
   styles/index.css       estilos base
   index.ts               todo lo que el sistema exporta
-docs/                    auditoría, arquitectura, accesibilidad y catálogo (generado)
+docs/                    auditoría, arquitectura, accesibilidad, correcciones y catálogo (generado)
 site/                    web de documentación (generada con npm run docs)
 .claude/rules/           reglas por zona del repo
-.claude/skills/          procedimientos: nuevo componente, nueva pantalla, sincronizar Figma
+.claude/skills/          procedimientos: nuevo componente, nueva pantalla, sincronizar Figma, no otra vez…
 .storybook/              configuración de Storybook
 .github/workflows/       publicación automática
 ```
@@ -71,6 +71,7 @@ así que el CSS de cada componente las usa con `var()`:
 | `color.border.control` | `var(--border-color-control)` |
 | `color.heat.2`, `color.data.1`, `color.focus.ring` | `var(--color-heat-2)`, `var(--color-data-1)`, `var(--color-focus-ring)` |
 | `radius.md`, `shadow.sm` | `var(--radius-md)`, `var(--shadow-sm)` |
+| `duration.fast`, `ease.standard` | `var(--duration-fast)`, `var(--ease-standard)` |
 | `text.h1` | `var(--text-h1)`, `var(--text-h1--line-height)`, `var(--text-h1--font-weight)`, `var(--text-h1--letter-spacing)` |
 | `space.unit` | `calc(var(--spacing) * 4)` |
 
@@ -99,4 +100,6 @@ la comprobación de contratos solo admite las variables de los tokens semántico
 | Al cambiar tokens o componentes | `/sincronizar-figma`, que renueva la foto de Figma |
 | Cada semana | `npm run metrics -- <carpeta de la app>` y subir el resultado. Mirar si la deuda de la app baja |
 | Cada mes, o al cambiar contratos, reglas o descripciones del MCP | `npm run evals` y después `npm run metrics` |
+| Cuando corriges a un agente | Una fila en `docs/correcciones.md` |
+| Cada mes | `/no-otra-vez`: las correcciones repetidas pasan a comprobación, regla o skill |
 | Cuando un agente se equivoca de una forma nueva | Un caso nuevo en `evals/cases.json` |

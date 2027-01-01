@@ -85,6 +85,8 @@
   --radius-pill: 999px;
   --shadow-sm: 0 1px 2px rgb(21 17 14 / 0.06);
   --shadow-md: 0 4px 16px rgb(21 17 14 / 0.08);
+  --duration-fast: 150ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
   --text-display: 3.5rem;
   --text-display--line-height: 0.95;

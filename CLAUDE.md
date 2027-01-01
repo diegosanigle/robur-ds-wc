@@ -36,9 +36,15 @@ cero es un dato, no un error.
 - **Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.
 - Texto de la interfaz en español. Código y nombres de props en inglés.
 
+**Qué decide una persona.** Presenta opciones, recomienda una y espera un sí antes de crear o
+quitar un token, una variante o un componente; cambiar un color de marca; saltarte una
+comprobación o añadir una excepción; aceptar cambios que vienen de Figma; y publicar.
+
 Las reglas de cada zona del repo están en `.claude/rules/` y se cargan solas al tocar
 esos ficheros. Los procedimientos largos son skills: `/nuevo-componente`,
-`/nueva-pantalla`, `/sincronizar-figma`, `/revisar-specs` y `/nota-de-cambio`.
+`/nueva-pantalla`, `/sincronizar-figma`, `/revisar-specs`, `/nota-de-cambio` y `/no-otra-vez`.
+
+Si una persona te corrige, apúntalo en `docs/correcciones.md` en cuanto lo arregles.
 
 ## Contexto
 

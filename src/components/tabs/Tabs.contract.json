@@ -22,7 +22,9 @@
     "color.text.on-selected",
     "color.text.tertiary",
     "radius.pill",
-    "text.control"
+    "text.control",
+    "duration.fast",
+    "ease.standard"
   ],
   "composes": [],
   "rules": ["Entre dos y cuatro pestañas, con etiquetas de una palabra.", "Siempre hay una pestaña activa."],

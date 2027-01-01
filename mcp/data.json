@@ -164,7 +164,9 @@
     "color.text.tertiary",
     "radius.md",
     "shadow.sm",
-    "text.label"
+    "text.label",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -291,7 +293,9 @@
     "color.text.action",
     "color.border.danger",
     "radius.pill",
-    "text.title"
+    "text.title",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -636,7 +640,9 @@
     "color.bg.selected",
     "color.text.on-selected",
     "radius.pill",
-    "text.control"
+    "text.control",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -875,7 +881,9 @@
     "color.border.control",
     "color.bg.surface",
     "radius.xs",
-    "color.focus.ring"
+    "color.focus.ring",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -1481,7 +1489,9 @@
     "color.text.tertiary",
     "color.border.default",
     "text.title",
-    "text.sm"
+    "text.sm",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [
     "Icon"
@@ -1759,7 +1769,9 @@
     "radius.xl",
     "radius.pill",
     "shadow.md",
-    "text.h3"
+    "text.h3",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -1987,7 +1999,9 @@
     "color.text.on-selected",
     "color.text.tertiary",
     "radius.pill",
-    "text.control"
+    "text.control",
+    "duration.fast",
+    "ease.standard"
    ],
    "composes": [],
    "rules": [
@@ -3054,6 +3068,20 @@
   "--shadow-sm",
   "--shadow-md"
  ],
+ "motion": [
+  {
+   "token": "duration.fast",
+   "variable": "--duration-fast",
+   "value": "150ms",
+   "description": "Respuesta de un control: se pulsa, se selecciona o cambia de color."
+  },
+  {
+   "token": "ease.standard",
+   "variable": "--ease-standard",
+   "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "description": "Arranca y frena suave. La curva de todo lo que se mueve o cambia de color."
+  }
+ ],
  "scale": {
   "spacing": 4,
   "radii": {
@@ -3146,6 +3174,8 @@
   "--radius-pill",
   "--shadow-sm",
   "--shadow-md",
+  "--duration-fast",
+  "--ease-standard",
   "--spacing",
   "--font-sans"
  ],

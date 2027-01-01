@@ -23,4 +23,6 @@ paths:
   cada una y espera la decisión.
 - Antes de añadir un token, comprueba que ninguno existente sirve. Un token por componente
   (`button-bg`) es señal de que falta un rol compartido.
+- Movimiento: una duración (`duration.fast`) y una curva (`ease.standard`). Otra duración se propone
+  con el caso que la necesita. En Figma no existen: se quedan en el código.
 - Después de cambiar tokens: `npm test`, y después la skill `/sincronizar-figma`.

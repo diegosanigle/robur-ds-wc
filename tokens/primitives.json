@@ -64,6 +64,14 @@
     "sm": { "$value": "0 1px 2px rgb(21 17 14 / 0.06)" },
     "md": { "$value": "0 4px 16px rgb(21 17 14 / 0.08)" }
   },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": "150ms", "$description": "Respuesta de un control: se pulsa, se selecciona o cambia de color." }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.4, 0, 0.2, 1], "$description": "Arranca y frena suave. La curva de todo lo que se mueve o cambia de color." }
+  },
   "font": {
     "sans": { "$type": "fontFamily", "$value": ["Inter", "system-ui", "-apple-system", "sans-serif"] }
   }

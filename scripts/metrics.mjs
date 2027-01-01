@@ -1,9 +1,11 @@
 // Mide el sistema y guarda la medición: metrics/latest.json y una fila por día en metrics/history.json.
 // Uso: node scripts/metrics.mjs [carpeta de la app]   (o la variable ROBUR_APP)
 // Con la carpeta de la app mide además cuánta interfaz suya sigue fuera del sistema.
+// Por cada métrica que va mal guarda el motivo y el siguiente paso (scripts/lib/actions.mjs).
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { findActions } from './lib/actions.mjs'
 import { components, patterns } from './lib/system.mjs'
 import { primitives, root, themes, typography } from './lib/tokens.mjs'
 
@@ -16,7 +18,8 @@ const today = new Date().toISOString().slice(0, 10)
 const percent = (part, total) => (total ? Math.round((part / total) * 100) : 0)
 const pieces = [...components, ...patterns]
 const stories = pieces.reduce((sum, p) => sum + p.stories.length, 0)
-const props = pieces.flatMap((p) => p.props.filter((prop) => prop.name !== 'children').map((prop) => p.propDocs[prop.name]))
+const props = pieces.flatMap((p) => p.props.filter((prop) => prop.name !== 'children').map((prop) => ({ name: `${p.name}.${prop.name}`, doc: p.propDocs[prop.name] })))
+const missingInFigma = components.filter((c) => !library.components[c.name]).map((c) => c.name)
 
 // Margen de contraste: la pareja que pasa más justa. Si baja, alguien está apurando.
 const tightest = data.contrast
@@ -36,8 +39,8 @@ const metrics = {
   },
   coverage: {
     contracts: percent(pieces.length, pieces.length), // npm run check lo exige: si no fuera 100, no habría medición
-    documentedProps: percent(props.filter(Boolean).length, props.length),
-    figmaParity: percent(components.filter((c) => library.components[c.name]).length, components.length),
+    documentedProps: percent(props.filter((p) => p.doc).length, props.length),
+    figmaParity: percent(components.length - missingInFigma.length, components.length),
     figmaSnapshotAgeDays: Math.round((Date.parse(today) - Date.parse(library.date)) / 86_400_000),
   },
   accessibility: {
@@ -74,17 +77,26 @@ if (appDir) {
   }
 }
 
-writeFileSync(join(root, 'metrics', 'latest.json'), `${JSON.stringify(metrics, null, 2)}\n`)
 const history = (read('metrics/history.json') ?? []).filter((row) => row.date !== today)
+// Lo que va mal, con su motivo y su siguiente paso. Se compara con el último día medido, no con la última ejecución.
+metrics.actions = findActions(metrics, history.at(-1), {
+  missingInFigma,
+  undocumentedProps: props.filter((p) => !p.doc).map((p) => p.name),
+  failedCases: (evals?.conditions['con-mcp']?.cases ?? []).filter((c) => c.passed < c.total).map((c) => c.id),
+})
+writeFileSync(join(root, 'metrics', 'latest.json'), `${JSON.stringify(metrics, null, 2)}\n`)
 history.push({
   date: today,
   components: metrics.system.components,
   patterns: metrics.system.patterns,
   stories,
   figmaParity: metrics.coverage.figmaParity,
+  contrastMargin: tightest.margin,
   evalsWithMcp: metrics.evals?.['con-mcp']?.rate ?? null,
   appRawControls: metrics.app?.rawControls ?? null,
   appClassesOutsideSystem: metrics.app?.classesOutsideSystem ?? null,
 })
 writeFileSync(join(root, 'metrics', 'history.json'), `${JSON.stringify(history, null, 2)}\n`)
 console.log(`Métricas del ${today}: ${pieces.length} piezas, ${stories} stories, paridad ${metrics.coverage.figmaParity} %, evals ${metrics.evals ? `${metrics.evals['con-mcp']?.rate} % con MCP` : 'sin ejecutar'}${metrics.app ? `, app con ${metrics.app.rawControls} controles a mano` : ''}`)
+for (const { metric, reason, action } of metrics.actions) console.log(`→ ${metric}: ${reason}\n  ${action}`)
+if (!metrics.actions.length) console.log('Nada que hacer.')

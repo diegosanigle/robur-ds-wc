@@ -54,7 +54,7 @@ export class RoburBottomNav extends LitElement {
         line-height: var(--text-label--line-height);
         font-weight: var(--text-label--font-weight);
         letter-spacing: var(--text-label--letter-spacing);
-        transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform var(--duration-fast) var(--ease-standard);
       }
       a:active {
         transform: scale(0.95);

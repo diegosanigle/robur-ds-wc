@@ -61,7 +61,7 @@ export class RoburListRow extends LitElement {
         font: inherit;
         text-align: left;
         cursor: pointer;
-        transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform var(--duration-fast) var(--ease-standard);
       }
       button.main:active {
         transform: scale(0.99);

@@ -23,7 +23,9 @@
     "color.border.control",
     "color.bg.surface",
     "radius.xs",
-    "color.focus.ring"
+    "color.focus.ring",
+    "duration.fast",
+    "ease.standard"
   ],
   "composes": [],
   "rules": [

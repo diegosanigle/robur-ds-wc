@@ -68,8 +68,8 @@ export function createServer() {
     'get_tokens',
     {
       title: 'Variables de diseño disponibles',
-      description: 'Las variables CSS que existen en Robur DS, con su uso: se usan con var() en el CSS. No existe ningún otro color, radio, sombra ni tamaño de texto, y los primitivos (--orange-500) no se usan. Los espacios son calc(var(--spacing) * N).',
-      inputSchema: { group: z.enum(['text', 'bg', 'border', 'focus', 'heat', 'data', 'typography', 'radius', 'shadow']).optional().describe('Grupo que interesa. Sin él, se devuelven todos.') },
+      description: 'Las variables CSS que existen en Robur DS, con su uso: se usan con var() en el CSS. No existe ningún otro color, radio, sombra, duración, curva ni tamaño de texto, y los primitivos (--orange-500) no se usan. Los espacios son calc(var(--spacing) * N).',
+      inputSchema: { group: z.enum(['text', 'bg', 'border', 'focus', 'heat', 'data', 'typography', 'radius', 'shadow', 'motion']).optional().describe('Grupo que interesa. Sin él, se devuelven todos.') },
     },
     async ({ group }) => {
       const colors = (g) => data.tokens.filter((t) => t.group === g).map((t) => ({ variable: t.variable, use: t.description }))
@@ -78,6 +78,7 @@ export function createServer() {
         typography: data.textStyles,
         radius: data.radii,
         shadow: data.shadows,
+        motion: data.motion.map((m) => ({ variable: m.variable, value: m.value, use: m.description })),
       }
       return text(group ? all[group] : all)
     },

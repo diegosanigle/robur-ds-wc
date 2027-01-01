@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2027-01-01",
   "system": {
     "components": 18,
     "patterns": 5,
@@ -7,13 +7,13 @@
     "primitiveColors": 31,
     "textStyles": 9,
     "themes": 2,
-    "stories": 97
+    "stories": 152
   },
   "coverage": {
     "contracts": 100,
     "documentedProps": 100,
     "figmaParity": 100,
-    "figmaSnapshotAgeDays": 20
+    "figmaSnapshotAgeDays": 8
   },
   "accessibility": {
     "contrastPairs": 64,
@@ -42,5 +42,12 @@
       "rate": 100
     }
   },
-  "app": null
+  "app": null,
+  "actions": [
+    {
+      "metric": "Adopción",
+      "reason": "No se ha medido ninguna app.",
+      "action": "npm run metrics -- <carpeta del código de la app>"
+    }
+  ]
 }

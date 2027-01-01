@@ -20,7 +20,15 @@
     { "name": "children", "since": "1.0.0", "type": "node" }
   ],
   "states": ["default", "pressed", "focus"],
-  "tokens": ["color.text.primary", "color.text.tertiary", "color.border.default", "text.title", "text.sm"],
+  "tokens": [
+    "color.text.primary",
+    "color.text.tertiary",
+    "color.border.default",
+    "text.title",
+    "text.sm",
+    "duration.fast",
+    "ease.standard"
+  ],
   "composes": ["Icon"],
   "rules": [
     "Va siempre dentro de una lista (<ul>): las filas se separan con una línea, y la última no la lleva.",
